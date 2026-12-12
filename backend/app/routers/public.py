@@ -35,7 +35,7 @@ def jee(rank: int = Query(gt=0, lt=2_000_000), category: str = "OPEN", gender: s
             return {"summary": f"With rank {rank} ({category}), we found {c['Safe']} safe, {c['Target']} target and {c['Reach']} reach "
                                "seat groups in the last three JoSAA final rounds.",
                     "tips": ["Fill reach options first, then targets, then safe choices — JoSAA allots the highest preference you clear.",
-                             "Lock at least 5 safe options so you are guaranteed a seat.",
+                             "Add at least 5 safe options so you are very likely to get some seat.",
                              "Check home-state quota seats at NITs in your state; they often close at higher ranks."]}
         out = get_router().generate("admission_plan", "Explain admission chances to an Indian JEE aspirant in plain words. Use only the "
                                     "numbers given. Give at most 4 practical choice-filling tips. Never promise admission.",

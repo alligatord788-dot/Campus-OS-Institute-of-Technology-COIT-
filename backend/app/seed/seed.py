@@ -1,7 +1,7 @@
 """Deterministic synthetic institute (BLUEPRINT §12).
 
 Generative process (documented for the docs' Dataset section):
-  ability a ~ N(0,1) per student; preparation p in 1..5 drawn from a;
+  ability a ~ N(0,1) per student, clipped to [-1.6, 2.2]; preparation p in 1..5 drawn from a;
   attendance% = clip(76 + 9a + 3(p-3) + N(0,6), 40, 100);
   assessment% = 100 * sigmoid(0.85 + 0.5a - 0.6d + 0.15(p-3) + 0.015(att-80) + N(0,0.35)), d ~ N(0,0.35) per course.
 Run:  python -m app.seed.seed  (drops and recreates the database)
@@ -124,7 +124,7 @@ def build(db: Session, seed: int = 42) -> dict:
                         name = f"{rng.choice(C.FIRST)} {rng.choice(C.LAST)}"
                         if name not in used_names and name != "Riya Verma":
                             break
-                    a = max(-2.2, min(2.2, rng.gauss(0, 1)))
+                    a = max(-1.6, min(2.2, rng.gauss(0, 1)))  # floor keeps CGPAs in a plausible range
                 used_names.add(name)
                 prep = max(1, min(5, round(3 + 0.9 * a + rng.gauss(0, 0.7))))
                 cur_sem = {2023: 7, 2024: 5, 2025: 3, 2026: 1}[by]
