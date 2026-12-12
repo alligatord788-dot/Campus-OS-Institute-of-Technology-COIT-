@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import pickle
+from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -185,28 +186,48 @@ class Forecast:
     factors: list[dict]
 
 
+def _kind_for(features: dict) -> str:
+    return "full" if features.get("internal_pct") is not None and features.get("_coverage", 1.0) >= 0.5 else "early"
+
+
+def predict_many(db: Session, rows_in: list[dict], cohort_means: dict | None = None) -> list[Forecast | None]:
+    """Batch version of predict_one: one model call per model kind for all students and their what-if rows."""
+    out: list[Forecast | None] = [None] * len(rows_in)
+    by_kind: dict[str, list[int]] = defaultdict(list)
+    for i, f in enumerate(rows_in):
+        by_kind[_kind_for(f)].append(i)
+    for kind, idxs in by_kind.items():
+        ch = champion(db, kind) or champion(db, "early")
+        if ch is None:
+            continue
+        version, art = ch
+        feats = art["features"]
+        ref = cohort_means or {f: art["baseline"][f]["mean"] for f in feats}
+        matrix, spans = [], []
+        for i in idxs:
+            base_row = [rows_in[i].get(f) for f in feats]
+            present = [f for f in feats if rows_in[i].get(f) is not None]
+            start = len(matrix)
+            matrix.append(base_row)
+            # One what-if row per present feature, swapped to the reference (class) value.
+            matrix += [[ref.get(g, art["baseline"][g]["mean"]) if g == f else v for g, v in zip(feats, base_row)] for f in present]
+            spans.append((i, start, present))
+        preds = art["model"].predict(pd.DataFrame(matrix, columns=feats, dtype=float))
+        for i, start, present in spans:
+            pred = float(np.clip(preds[start], 0, 100))
+            factors = []
+            for j, f in enumerate(present, start=1):
+                factors.append({"feature": f, "label": LABELS[f], "value": round(float(rows_in[i][f]), 1), "unit": UNITS[f],
+                                "reference": round(float(ref.get(f, art["baseline"][f]["mean"])), 1),
+                                "impact": round(pred - float(preds[start + j]), 1)})
+            factors.sort(key=lambda d: -abs(d["impact"]))
+            out[i] = Forecast(round(pred, 1), band(pred), version, art["kind"], factors[:3])
+    return out
+
+
 def predict_one(db: Session, features: dict, cohort_means: dict | None = None) -> Forecast | None:
     """features: dict with FEATURES['full'] keys (internal_pct may be None -> early model)."""
-    kind = "full" if features.get("internal_pct") is not None and features.get("_coverage", 1.0) >= 0.5 else "early"
-    ch = champion(db, kind) or champion(db, "early")
-    if ch is None:
-        return None
-    version, art = ch
-    feats = art["features"]
-    x = pd.DataFrame([[features.get(f) for f in feats]], columns=feats, dtype=float)
-    pred = float(np.clip(art["model"].predict(x)[0], 0, 100))
-    ref = cohort_means or {f: art["baseline"][f]["mean"] for f in feats}
-    factors = []
-    for f in feats:
-        if features.get(f) is None:
-            continue
-        x2 = x.copy()
-        x2[f] = ref.get(f, art["baseline"][f]["mean"])
-        delta = pred - float(art["model"].predict(x2)[0])
-        factors.append({"feature": f, "label": LABELS[f], "value": round(float(features[f]), 1), "unit": UNITS[f],
-                        "reference": round(float(ref.get(f, art["baseline"][f]["mean"])), 1), "impact": round(delta, 1)})
-    factors.sort(key=lambda d: -abs(d["impact"]))
-    return Forecast(round(pred, 1), band(pred), version, art["kind"], factors[:3])
+    return predict_many(db, [features], cohort_means)[0]
 
 
 def psi(expected: np.ndarray, actual: np.ndarray, edges: list[float]) -> float:

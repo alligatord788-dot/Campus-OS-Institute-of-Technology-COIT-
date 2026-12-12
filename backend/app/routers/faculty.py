@@ -22,7 +22,7 @@ from ..services import feedback as FB
 from ..services import grading as G
 from ..services import opportunities as OP
 from ..services.audit import audit
-from ..services.students import class_means, course_features, forecast
+from ..services.students import class_means, course_features, forecast, offering_ctx, offering_forecasts
 
 router = APIRouter(prefix="/api/faculty", tags=["faculty"])
 fac = require_role("faculty")
@@ -52,10 +52,8 @@ def courses(scope: Scope = Depends(fac), db: Session = Depends(get_db)) -> dict:
             continue
         roster = _roster(db, o)
         att = A.attendance_map(db, o.id)
-        means = class_means(db, o)
         bands = {"at_risk": 0, "watch": 0, "on_track": 0}
-        for s in roster:
-            f = forecast(db, s, o, means)
+        for f in offering_forecasts(db, o).values():
             if f:
                 bands[f["band"]] += 1
         pcts = [v["pct"] for v in att.values() if v["pct"] is not None]
@@ -76,10 +74,12 @@ def course_detail(oid: int, scope: Scope = Depends(fac), db: Session = Depends(g
     cg = A.cgpa_map(db, [s.id for s in roster])
     att = A.attendance_map(db, o.id)
     totals = A.totals_for_offering(db, o.id, [s.id for s in roster])
-    means = class_means(db, o)
+    octx = offering_ctx(db, o)
+    means = class_means(db, o, octx)
+    fmap = offering_forecasts(db, o)
     rows = []
     for s in roster:
-        f = forecast(db, s, o, means)
+        f = fmap.get(s.id)
         fg = A.published_grade(db, o.id, s.id)
         rows.append({**A.student_label(s, cg.get(s.id)), "attendance_pct": att.get(s.id, {}).get("pct"), "grade": fg.grade_label if fg else None,
                      "total_so_far": totals.get(s.id), "forecast": f["predicted_pct"] if f else None, "band": f["band"] if f else None,

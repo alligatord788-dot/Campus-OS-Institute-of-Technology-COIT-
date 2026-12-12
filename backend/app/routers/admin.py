@@ -23,7 +23,7 @@ from ..services import admission as AD
 from ..services import fees as FE
 from ..services import opportunities as OP
 from ..services.audit import audit
-from ..services.students import class_means, current_offerings, forecast, student_context
+from ..services.students import current_offerings, offering_forecasts, student_context
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 adm = require_role("admin")
@@ -47,9 +47,7 @@ def overview(scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict
     # Risk across current offerings (computed live from the champion model).
     risk = Counter()
     for o in db.scalars(select(Offering).where(Offering.term_id == term.id)):
-        means = class_means(db, o)
-        for sid in A.enrolled_ids(db, o.id):
-            f = forecast(db, db.get(Student, sid), o, means)
+        for f in offering_forecasts(db, o).values():
             if f:
                 risk[(o.course.department.code, f["band"])] += 1
     risk_rows = [{"department": d.code, "at_risk": risk[(d.code, "at_risk")], "watch": risk[(d.code, "watch")],

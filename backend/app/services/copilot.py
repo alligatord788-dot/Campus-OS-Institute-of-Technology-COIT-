@@ -31,16 +31,13 @@ def context_for(db: Session, scope: Scope, page: dict | None) -> dict:
         offs = [db.get(Offering, oid) for oid in sorted(scope.offering_ids)]
         courses = []
         term = A.current_term(db)
-        from .students import forecast, class_means
+        from .students import offering_forecasts
         for o in offs:
             if o is None or o.term_id != term.id:
                 continue
-            means = class_means(db, o)
-            ids = A.enrolled_ids(db, o.id)
-            risk = 0
-            for sid in ids:
-                f = forecast(db, db.get(Student, sid), o, means)
-                risk += bool(f and f["band"] == "at_risk")
+            fmap = offering_forecasts(db, o)
+            ids = list(fmap)
+            risk = sum(1 for f in fmap.values() if f and f["band"] == "at_risk")
             courses.append({"offering_id": o.id, "code": o.course.code, "title": o.course.title, "students": len(ids), "at_risk": risk})
         posts = db.scalars(select(Opportunity).where(Opportunity.id.in_(scope.posting_ids))).all() if scope.posting_ids else []
         return {"role": "faculty", "name": scope.principal.name, "courses": courses,

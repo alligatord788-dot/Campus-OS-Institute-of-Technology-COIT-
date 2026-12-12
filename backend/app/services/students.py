@@ -16,13 +16,20 @@ def current_offerings(db: Session, student_id: int) -> list[Offering]:
                            .order_by(Offering.id)))
 
 
-def course_features(db: Session, student: Student, offering: Offering, cg: float | None = None) -> dict:
+def offering_ctx(db: Session, offering: Offering) -> dict:
+    """Per-offering data shared by every student's feature row (avoids N repeated queries)."""
     conducted = A.conducted_assessments(db, offering.id)
     all_asmts = list(db.scalars(select(Assessment).where(Assessment.offering_id == offering.id)))
-    total_w = sum(a.weight_pct for a in all_asmts) or 100.0
-    cov = sum(a.weight_pct for a in conducted) / total_w
-    m = A.score_matrix(db, offering.id).get(student.id, {})
+    return {"conducted": conducted, "total_w": sum(a.weight_pct for a in all_asmts) or 100.0,
+            "matrix": A.score_matrix(db, offering.id), "att": A.attendance_map(db, offering.id)}
+
+
+def course_features(db: Session, student: Student, offering: Offering, cg: float | None = None, octx: dict | None = None) -> dict:
     from .grading import AssessmentSpec, weighted_total
+    c = octx or offering_ctx(db, offering)
+    conducted, total_w = c["conducted"], c["total_w"]
+    cov = sum(a.weight_pct for a in conducted) / total_w
+    m = c["matrix"].get(student.id, {})
     specs = [AssessmentSpec(a.id, a.max_marks, a.weight_pct) for a in conducted]
     by_date = sorted(conducted, key=lambda a: (a.held_on is None, a.held_on))
     early_specs, acc = [], 0.0
@@ -31,33 +38,52 @@ def course_features(db: Session, student: Student, offering: Offering, cg: float
             break
         early_specs.append(AssessmentSpec(a.id, a.max_marks, a.weight_pct))
         acc += a.weight_pct
-    att = A.attendance_map(db, offering.id).get(student.id, {}).get("pct")
+    att = c["att"].get(student.id, {}).get("pct")
     return {"attendance_pct": att, "early_pct": weighted_total(early_specs, m) if early_specs else None,
             "internal_pct": weighted_total(specs, m) if specs else None, "prep_level": student.prep_level,
             "prior_cgpa": cg if cg is not None else A.cgpa(db, student.id), "_coverage": round(cov, 2)}
 
 
-def class_means(db: Session, offering: Offering) -> dict:
+def class_means(db: Session, offering: Offering, octx: dict | None = None) -> dict:
     ids = A.enrolled_ids(db, offering.id)
     students = {s.id: s for s in db.scalars(select(Student).where(Student.id.in_(ids)))}
     cg = A.cgpa_map(db, ids)
+    c = octx or offering_ctx(db, offering)
     vals: dict[str, list[float]] = {}
     for sid, s in students.items():
-        f = course_features(db, s, offering, cg.get(sid))
+        f = course_features(db, s, offering, cg.get(sid), c)
         for k, v in f.items():
             if v is not None and not k.startswith("_"):
                 vals.setdefault(k, []).append(float(v))
     return {k: sum(v) / len(v) for k, v in vals.items() if v}
 
 
-def forecast(db: Session, student: Student, offering: Offering, means: dict | None = None) -> dict | None:
-    feats = course_features(db, student, offering)
+def forecast(db: Session, student: Student, offering: Offering, means: dict | None = None, octx: dict | None = None,
+             cg: float | None = None) -> dict | None:
+    feats = course_features(db, student, offering, cg, octx)
     fc = ML.predict_one(db, feats, means)
     if fc is None:
         return None
     return {"predicted_pct": fc.predicted_pct, "band": fc.band, "model_version": fc.model_version, "model_kind": fc.kind,
             "factors": fc.factors, "features": {k: v for k, v in feats.items() if not k.startswith("_")},
             "coverage": feats["_coverage"]}
+
+
+def offering_forecasts(db: Session, offering: Offering) -> dict[int, dict | None]:
+    """Forecast every enrolled student of one offering with shared queries and one batched model call."""
+    c = offering_ctx(db, offering)
+    means = class_means(db, offering, c)
+    ids = A.enrolled_ids(db, offering.id)
+    cg = A.cgpa_map(db, ids)
+    studs = {s.id: s for s in db.scalars(select(Student).where(Student.id.in_(ids)))}
+    sids = [sid for sid in ids if sid in studs]
+    feats = [course_features(db, studs[sid], offering, cg.get(sid), c) for sid in sids]
+    out: dict[int, dict | None] = {}
+    for sid, f, fc in zip(sids, feats, ML.predict_many(db, feats, means)):
+        out[sid] = None if fc is None else {
+            "predicted_pct": fc.predicted_pct, "band": fc.band, "model_version": fc.model_version, "model_kind": fc.kind,
+            "factors": fc.factors, "features": {k: v for k, v in f.items() if not k.startswith("_")}, "coverage": f["_coverage"]}
+    return out
 
 
 def skill_vector(db: Session, student: Student) -> dict[str, float]:
