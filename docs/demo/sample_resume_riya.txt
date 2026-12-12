@@ -1,0 +1,20 @@
+Riya Verma
+24che007@campusos.demo | linkedin.com/in/example-demo
+
+EDUCATION
+B.Tech. Chemical Engineering, Campus OS Institute of Technology, 2024-2028, CGPA 8.0
+
+PROJECTS
+- Built a Python model of a shell-and-tube heat exchanger that reduced manual design time by 30%
+- Worked on a HAZOP study for the departmental distillation column
+- Responsible for the process data analytics mini-project on control charts
+
+EXPERIENCE
+- Summer intern, process safety cell (demo company): analysed 12 relief valves against API 520 sizing
+- Helped with the student chapter's plant visit and wrote the trip report
+
+SKILLS
+Python, Excel, Aspen Plus, Heat transfer, Process design, Technical writing
+
+ACHIEVEMENTS
+- Department rank 4 in semester 3

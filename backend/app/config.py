@@ -39,6 +39,11 @@ class Settings:
     registry_dir: Path = BACKEND_DIR / "models" / "registry"
 
     def __post_init__(self) -> None:
+        placeholder = ("generate_", "change_me", "your_", "<")
+        if self.jwt_secret.startswith(placeholder) or len(self.jwt_secret) < 32:
+            self.jwt_secret = ""
+        if self.demo_password.startswith(placeholder):
+            self.demo_password = ""
         if not self.jwt_secret:
             # Dev convenience: sessions reset on restart. Set JWT_SECRET in .env for stable sessions.
             self.jwt_secret = secrets.token_urlsafe(48)
