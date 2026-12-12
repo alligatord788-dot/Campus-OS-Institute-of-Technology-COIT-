@@ -1,5 +1,9 @@
 #!/bin/sh
 # Blocks commits that contain secrets or mentions from the local denylist.
-PY=python; command -v python >/dev/null 2>&1 || PY=python3
+# Prefer the project venv (works on Windows Git Bash and Unix), then system Python.
+if [ -x backend/.venv/Scripts/python.exe ]; then PY=backend/.venv/Scripts/python.exe
+elif [ -x backend/.venv/bin/python ]; then PY=backend/.venv/bin/python
+elif command -v python3 >/dev/null 2>&1; then PY=python3
+else PY=python; fi
 $PY scripts/check_secrets.py --staged || exit 1
 $PY scripts/check_clean_repo.py --staged || exit 1
