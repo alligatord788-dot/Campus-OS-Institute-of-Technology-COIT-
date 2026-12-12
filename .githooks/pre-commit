@@ -1,0 +1,5 @@
+#!/bin/sh
+# Blocks commits that contain secrets or mentions from the local denylist.
+PY=python; command -v python >/dev/null 2>&1 || PY=python3
+$PY scripts/check_secrets.py --staged || exit 1
+$PY scripts/check_clean_repo.py --staged || exit 1

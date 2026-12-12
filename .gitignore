@@ -1,0 +1,41 @@
+# --- secrets (Zero-Leak policy) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*credentials*.json
+*serviceAccount*.json
+google-services.json
+secrets/
+# --- local-only material (cleanliness policy) ---
+.planning/
+examples but have to improve/
+data downloaded by claude/
+*.mp4
+*.mov
+# --- environments / builds ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.next/
+out/
+.pnpm-store/
+*.tsbuildinfo
+# --- data / models generated at runtime ---
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+backend/models/registry/*.pkl
+backend/data/runtime/
+docs/screenshots/_tmp/
+dist/
+*.zip
+.DS_Store
+Thumbs.db

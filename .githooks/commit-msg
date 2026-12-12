@@ -1,0 +1,4 @@
+#!/bin/sh
+PY=python; command -v python >/dev/null 2>&1 || PY=python3
+$PY scripts/check_clean_repo.py --message-file "$1" || exit 1
+if grep -qiE '^co-authored-by:' "$1"; then echo "commit-msg: co-author trailers are not allowed in this repo"; exit 1; fi

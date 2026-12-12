@@ -1,0 +1,1052 @@
+{
+  "version": "1.0",
+  "prepared_on": "2026-12-11",
+  "weight_scale": "1 = useful, 2 = important, 3 = essential",
+  "provenance": "Curated by the team from public job descriptions and the O*NET occupational database (onetonline.org) as the occupational reference. Skill weights are editorial judgement, not O*NET values.",
+  "skills": {
+    "dsa": "Data structures & algorithms",
+    "programming_python_java_cpp": "Programming (Python/Java/C++)",
+    "oop": "Object-oriented programming",
+    "dbms_sql": "DBMS & SQL",
+    "sql": "SQL",
+    "operating_systems": "Operating systems",
+    "computer_networks": "Computer networks",
+    "git": "Git & version control",
+    "system_design_basics": "System design basics",
+    "html_css": "HTML & CSS",
+    "javascript": "JavaScript",
+    "react": "React",
+    "typescript": "TypeScript",
+    "rest_api": "REST APIs",
+    "accessibility": "Accessibility",
+    "responsive_design": "Responsive design",
+    "linux": "Linux",
+    "authentication_security": "Authentication & app security",
+    "excel": "Excel",
+    "statistics": "Statistics",
+    "data_visualization": "Data visualisation",
+    "python_pandas": "Python for data (pandas)",
+    "business_communication": "Business communication",
+    "machine_learning": "Machine learning",
+    "linear_algebra_probability": "Linear algebra & probability",
+    "deep_learning": "Deep learning",
+    "mlops_basics": "MLOps basics",
+    "cloud_basics": "Cloud basics",
+    "data_engineering_basics": "Data pipelines (ETL)",
+    "docker": "Docker",
+    "ci_cd": "CI/CD",
+    "scripting_bash_python": "Scripting (Bash/Python)",
+    "security_tools": "Security tools",
+    "testing": "Software testing",
+    "test_automation": "Test automation",
+    "figma": "Figma",
+    "user_research": "User research",
+    "interaction_design": "Interaction design",
+    "visual_design": "Visual design",
+    "product_thinking": "Product thinking",
+    "prioritization": "Prioritisation",
+    "requirements_analysis": "Requirements analysis",
+    "c_cpp_embedded": "Embedded C/C++",
+    "microcontrollers": "Microcontrollers",
+    "digital_electronics": "Digital electronics",
+    "communication_protocols": "Comm. protocols (UART/SPI/I2C)",
+    "pcb_basics": "PCB basics",
+    "verilog_systemverilog": "Verilog/SystemVerilog",
+    "cmos_vlsi": "CMOS & VLSI",
+    "computer_architecture": "Computer architecture",
+    "cad_modeling": "CAD modelling",
+    "engineering_mechanics": "Engineering mechanics",
+    "materials_manufacturing": "Materials & manufacturing",
+    "fea_cae": "FEA/CAE",
+    "gd_t": "GD&T",
+    "technical_communication": "Technical communication",
+    "structural_analysis": "Structural analysis",
+    "construction_management": "Construction management",
+    "surveying": "Surveying"
+  },
+  "roles": [
+    {
+      "id": "software_engineer",
+      "title": "Software Engineer (SDE)",
+      "family": "Software",
+      "onet_soc_ref": "15-1252.00",
+      "summary": "Designs, builds and maintains software systems; the most common campus-placement role in India.",
+      "core_skills": [
+        {
+          "skill": "dsa",
+          "weight": 3
+        },
+        {
+          "skill": "programming_python_java_cpp",
+          "weight": 3
+        },
+        {
+          "skill": "oop",
+          "weight": 2
+        },
+        {
+          "skill": "dbms_sql",
+          "weight": 2
+        },
+        {
+          "skill": "operating_systems",
+          "weight": 2
+        },
+        {
+          "skill": "computer_networks",
+          "weight": 1
+        },
+        {
+          "skill": "git",
+          "weight": 2
+        },
+        {
+          "skill": "system_design_basics",
+          "weight": 1
+        }
+      ],
+      "nice_to_have": [
+        "testing",
+        "linux",
+        "cloud_basics",
+        "rest_api"
+      ],
+      "tools": [
+        "Git",
+        "VS Code",
+        "LeetCode/Codeforces",
+        "Linux shell"
+      ],
+      "entry_titles": [
+        "SDE-1",
+        "Associate Software Engineer",
+        "Graduate Engineer Trainee (IT)"
+      ],
+      "portfolio_signals": [
+        "300+ solved DSA problems or a Codeforces rating",
+        "2 deployed projects with a README",
+        "Open-source PR"
+      ]
+    },
+    {
+      "id": "frontend_developer",
+      "title": "Frontend Developer",
+      "family": "Software",
+      "onet_soc_ref": "15-1254.00",
+      "summary": "Builds the user-facing parts of web apps with a focus on performance, accessibility and UX.",
+      "core_skills": [
+        {
+          "skill": "html_css",
+          "weight": 3
+        },
+        {
+          "skill": "javascript",
+          "weight": 3
+        },
+        {
+          "skill": "react",
+          "weight": 3
+        },
+        {
+          "skill": "typescript",
+          "weight": 2
+        },
+        {
+          "skill": "rest_api",
+          "weight": 2
+        },
+        {
+          "skill": "git",
+          "weight": 2
+        },
+        {
+          "skill": "accessibility",
+          "weight": 1
+        },
+        {
+          "skill": "responsive_design",
+          "weight": 2
+        }
+      ],
+      "nice_to_have": [
+        "nextjs",
+        "testing",
+        "figma",
+        "web_performance"
+      ],
+      "tools": [
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Chrome DevTools"
+      ],
+      "entry_titles": [
+        "Frontend Developer",
+        "UI Engineer",
+        "Web Developer"
+      ],
+      "portfolio_signals": [
+        "Portfolio site with Lighthouse >90",
+        "A component library or design-system clone"
+      ]
+    },
+    {
+      "id": "backend_developer",
+      "title": "Backend Developer",
+      "family": "Software",
+      "onet_soc_ref": "15-1252.00",
+      "summary": "Builds APIs, services and data layers that power applications.",
+      "core_skills": [
+        {
+          "skill": "programming_python_java_cpp",
+          "weight": 3
+        },
+        {
+          "skill": "rest_api",
+          "weight": 3
+        },
+        {
+          "skill": "dbms_sql",
+          "weight": 3
+        },
+        {
+          "skill": "system_design_basics",
+          "weight": 2
+        },
+        {
+          "skill": "git",
+          "weight": 2
+        },
+        {
+          "skill": "linux",
+          "weight": 2
+        },
+        {
+          "skill": "authentication_security",
+          "weight": 2
+        }
+      ],
+      "nice_to_have": [
+        "docker",
+        "cloud_basics",
+        "caching_redis",
+        "message_queues"
+      ],
+      "tools": [
+        "FastAPI/Django/Spring/Express",
+        "PostgreSQL",
+        "Docker",
+        "Postman"
+      ],
+      "entry_titles": [
+        "Backend Developer",
+        "Software Engineer – Backend"
+      ],
+      "portfolio_signals": [
+        "An API with auth, tests and docs",
+        "Load-tested service"
+      ]
+    },
+    {
+      "id": "full_stack_developer",
+      "title": "Full-Stack Developer",
+      "family": "Software",
+      "onet_soc_ref": "15-1254.00",
+      "summary": "Delivers features end to end across frontend, backend and deployment.",
+      "core_skills": [
+        {
+          "skill": "javascript",
+          "weight": 3
+        },
+        {
+          "skill": "react",
+          "weight": 2
+        },
+        {
+          "skill": "rest_api",
+          "weight": 3
+        },
+        {
+          "skill": "dbms_sql",
+          "weight": 2
+        },
+        {
+          "skill": "html_css",
+          "weight": 2
+        },
+        {
+          "skill": "git",
+          "weight": 2
+        },
+        {
+          "skill": "cloud_basics",
+          "weight": 1
+        },
+        {
+          "skill": "programming_python_java_cpp",
+          "weight": 2
+        }
+      ],
+      "nice_to_have": [
+        "typescript",
+        "docker",
+        "nextjs",
+        "testing"
+      ],
+      "tools": [
+        "React",
+        "Node.js/FastAPI",
+        "PostgreSQL",
+        "Vercel"
+      ],
+      "entry_titles": [
+        "Full-Stack Developer",
+        "Software Engineer"
+      ],
+      "portfolio_signals": [
+        "One deployed full-stack app with real users or a live demo"
+      ]
+    },
+    {
+      "id": "data_analyst",
+      "title": "Data Analyst",
+      "family": "Data",
+      "onet_soc_ref": "15-2051.01",
+      "summary": "Turns business data into dashboards, reports and decisions.",
+      "core_skills": [
+        {
+          "skill": "sql",
+          "weight": 3
+        },
+        {
+          "skill": "excel",
+          "weight": 3
+        },
+        {
+          "skill": "statistics",
+          "weight": 2
+        },
+        {
+          "skill": "data_visualization",
+          "weight": 3
+        },
+        {
+          "skill": "python_pandas",
+          "weight": 2
+        },
+        {
+          "skill": "business_communication",
+          "weight": 2
+        }
+      ],
+      "nice_to_have": [
+        "power_bi_tableau",
+        "ab_testing",
+        "storytelling"
+      ],
+      "tools": [
+        "SQL",
+        "Excel",
+        "Power BI/Tableau",
+        "Python (pandas)"
+      ],
+      "entry_titles": [
+        "Data Analyst",
+        "Business Intelligence Analyst",
+        "Analytics Associate"
+      ],
+      "portfolio_signals": [
+        "3 dashboards on public data with written insights",
+        "SQL case studies"
+      ]
+    },
+    {
+      "id": "data_scientist",
+      "title": "Data Scientist",
+      "family": "Data",
+      "onet_soc_ref": "15-2051.00",
+      "summary": "Builds statistical and ML models to answer business questions and predict outcomes.",
+      "core_skills": [
+        {
+          "skill": "python_pandas",
+          "weight": 3
+        },
+        {
+          "skill": "statistics",
+          "weight": 3
+        },
+        {
+          "skill": "machine_learning",
+          "weight": 3
+        },
+        {
+          "skill": "sql",
+          "weight": 2
+        },
+        {
+          "skill": "data_visualization",
+          "weight": 2
+        },
+        {
+          "skill": "linear_algebra_probability",
+          "weight": 2
+        },
+        {
+          "skill": "business_communication",
+          "weight": 1
+        }
+      ],
+      "nice_to_have": [
+        "deep_learning",
+        "ab_testing",
+        "mlops_basics"
+      ],
+      "tools": [
+        "Python",
+        "scikit-learn",
+        "Jupyter",
+        "SQL"
+      ],
+      "entry_titles": [
+        "Data Scientist",
+        "Associate Data Scientist",
+        "ML Analyst"
+      ],
+      "portfolio_signals": [
+        "End-to-end ML project with proper validation",
+        "Kaggle notebook with a write-up"
+      ]
+    },
+    {
+      "id": "ml_engineer",
+      "title": "Machine Learning Engineer",
+      "family": "AI/ML",
+      "onet_soc_ref": "15-2051.00",
+      "summary": "Ships ML and LLM systems to production with monitoring and reliability.",
+      "core_skills": [
+        {
+          "skill": "python_pandas",
+          "weight": 2
+        },
+        {
+          "skill": "machine_learning",
+          "weight": 3
+        },
+        {
+          "skill": "deep_learning",
+          "weight": 3
+        },
+        {
+          "skill": "mlops_basics",
+          "weight": 3
+        },
+        {
+          "skill": "programming_python_java_cpp",
+          "weight": 2
+        },
+        {
+          "skill": "rest_api",
+          "weight": 2
+        },
+        {
+          "skill": "cloud_basics",
+          "weight": 2
+        },
+        {
+          "skill": "linear_algebra_probability",
+          "weight": 2
+        }
+      ],
+      "nice_to_have": [
+        "llm_apps",
+        "docker",
+        "data_engineering_basics",
+        "gpu_basics"
+      ],
+      "tools": [
+        "PyTorch",
+        "scikit-learn",
+        "Docker",
+        "FastAPI",
+        "MLflow"
+      ],
+      "entry_titles": [
+        "ML Engineer",
+        "AI Engineer",
+        "Applied Scientist (Intern)"
+      ],
+      "portfolio_signals": [
+        "Deployed model with an API and monitoring",
+        "Reproduced a paper result"
+      ]
+    },
+    {
+      "id": "data_engineer",
+      "title": "Data Engineer",
+      "family": "Data",
+      "onet_soc_ref": "15-1243.01",
+      "summary": "Builds pipelines and warehouses that make data reliable and available.",
+      "core_skills": [
+        {
+          "skill": "sql",
+          "weight": 3
+        },
+        {
+          "skill": "python_pandas",
+          "weight": 2
+        },
+        {
+          "skill": "data_engineering_basics",
+          "weight": 3
+        },
+        {
+          "skill": "dbms_sql",
+          "weight": 2
+        },
+        {
+          "skill": "cloud_basics",
+          "weight": 2
+        },
+        {
+          "skill": "linux",
+          "weight": 1
+        }
+      ],
+      "nice_to_have": [
+        "spark",
+        "airflow",
+        "docker",
+        "data_modeling"
+      ],
+      "tools": [
+        "SQL",
+        "Python",
+        "Airflow",
+        "Spark",
+        "dbt"
+      ],
+      "entry_titles": [
+        "Data Engineer",
+        "ETL Developer",
+        "Analytics Engineer"
+      ],
+      "portfolio_signals": [
+        "Scheduled pipeline with tests and a data-quality check"
+      ]
+    },
+    {
+      "id": "devops_cloud_engineer",
+      "title": "DevOps / Cloud Engineer",
+      "family": "Infrastructure",
+      "onet_soc_ref": "15-1244.00",
+      "summary": "Automates build, deploy and operations of systems on cloud platforms.",
+      "core_skills": [
+        {
+          "skill": "linux",
+          "weight": 3
+        },
+        {
+          "skill": "cloud_basics",
+          "weight": 3
+        },
+        {
+          "skill": "docker",
+          "weight": 3
+        },
+        {
+          "skill": "ci_cd",
+          "weight": 3
+        },
+        {
+          "skill": "computer_networks",
+          "weight": 2
+        },
+        {
+          "skill": "scripting_bash_python",
+          "weight": 2
+        },
+        {
+          "skill": "git",
+          "weight": 2
+        }
+      ],
+      "nice_to_have": [
+        "kubernetes",
+        "terraform",
+        "monitoring"
+      ],
+      "tools": [
+        "AWS/Azure/GCP",
+        "Docker",
+        "GitHub Actions",
+        "Terraform"
+      ],
+      "entry_titles": [
+        "DevOps Engineer",
+        "Cloud Support Associate",
+        "Site Reliability Engineer (Intern)"
+      ],
+      "portfolio_signals": [
+        "CI/CD pipeline deploying an app",
+        "Cloud certification (associate level)"
+      ]
+    },
+    {
+      "id": "cybersecurity_analyst",
+      "title": "Cybersecurity Analyst",
+      "family": "Infrastructure",
+      "onet_soc_ref": "15-1212.00",
+      "summary": "Protects systems by monitoring threats, finding vulnerabilities and responding to incidents.",
+      "core_skills": [
+        {
+          "skill": "computer_networks",
+          "weight": 3
+        },
+        {
+          "skill": "linux",
+          "weight": 2
+        },
+        {
+          "skill": "authentication_security",
+          "weight": 3
+        },
+        {
+          "skill": "operating_systems",
+          "weight": 2
+        },
+        {
+          "skill": "scripting_bash_python",
+          "weight": 2
+        },
+        {
+          "skill": "security_tools",
+          "weight": 3
+        }
+      ],
+      "nice_to_have": [
+        "cloud_basics",
+        "incident_response",
+        "cryptography"
+      ],
+      "tools": [
+        "Wireshark",
+        "Nmap",
+        "Burp Suite",
+        "SIEM"
+      ],
+      "entry_titles": [
+        "Security Analyst",
+        "SOC Analyst",
+        "Security Engineer (Intern)"
+      ],
+      "portfolio_signals": [
+        "CTF participation",
+        "Write-ups of lab exercises"
+      ]
+    },
+    {
+      "id": "qa_automation_engineer",
+      "title": "QA / Test Automation Engineer",
+      "family": "Software",
+      "onet_soc_ref": "15-1253.00",
+      "summary": "Designs tests and automation that keep releases reliable.",
+      "core_skills": [
+        {
+          "skill": "testing",
+          "weight": 3
+        },
+        {
+          "skill": "programming_python_java_cpp",
+          "weight": 2
+        },
+        {
+          "skill": "test_automation",
+          "weight": 3
+        },
+        {
+          "skill": "rest_api",
+          "weight": 2
+        },
+        {
+          "skill": "git",
+          "weight": 2
+        },
+        {
+          "skill": "sql",
+          "weight": 1
+        }
+      ],
+      "nice_to_have": [
+        "ci_cd",
+        "performance_testing"
+      ],
+      "tools": [
+        "Playwright/Selenium",
+        "Pytest/JUnit",
+        "Postman"
+      ],
+      "entry_titles": [
+        "QA Engineer",
+        "SDET",
+        "Test Automation Engineer"
+      ],
+      "portfolio_signals": [
+        "Automated test suite for a public web app"
+      ]
+    },
+    {
+      "id": "ui_ux_designer",
+      "title": "UI/UX Designer",
+      "family": "Design",
+      "onet_soc_ref": "15-1255.00",
+      "summary": "Researches users and designs usable, accessible interfaces.",
+      "core_skills": [
+        {
+          "skill": "figma",
+          "weight": 3
+        },
+        {
+          "skill": "user_research",
+          "weight": 3
+        },
+        {
+          "skill": "interaction_design",
+          "weight": 3
+        },
+        {
+          "skill": "visual_design",
+          "weight": 2
+        },
+        {
+          "skill": "accessibility",
+          "weight": 2
+        },
+        {
+          "skill": "business_communication",
+          "weight": 2
+        }
+      ],
+      "nice_to_have": [
+        "html_css",
+        "prototyping",
+        "design_systems"
+      ],
+      "tools": [
+        "Figma",
+        "FigJam",
+        "Maze"
+      ],
+      "entry_titles": [
+        "UI/UX Designer",
+        "Product Designer (Associate)"
+      ],
+      "portfolio_signals": [
+        "3 case studies showing research → design → validation"
+      ]
+    },
+    {
+      "id": "product_manager",
+      "title": "Product Manager (APM)",
+      "family": "Business",
+      "onet_soc_ref": "11-2021.00",
+      "summary": "Decides what to build and why, and aligns teams to ship it.",
+      "core_skills": [
+        {
+          "skill": "product_thinking",
+          "weight": 3
+        },
+        {
+          "skill": "business_communication",
+          "weight": 3
+        },
+        {
+          "skill": "data_visualization",
+          "weight": 1
+        },
+        {
+          "skill": "sql",
+          "weight": 1
+        },
+        {
+          "skill": "user_research",
+          "weight": 2
+        },
+        {
+          "skill": "prioritization",
+          "weight": 3
+        }
+      ],
+      "nice_to_have": [
+        "ab_testing",
+        "figma",
+        "technical_literacy"
+      ],
+      "tools": [
+        "Jira",
+        "Notion",
+        "Mixpanel",
+        "Figma"
+      ],
+      "entry_titles": [
+        "Associate Product Manager",
+        "Product Analyst"
+      ],
+      "portfolio_signals": [
+        "Product teardown documents",
+        "PRD for a real problem"
+      ]
+    },
+    {
+      "id": "business_analyst",
+      "title": "Business Analyst",
+      "family": "Business",
+      "onet_soc_ref": "13-1111.00",
+      "summary": "Bridges business and technology by defining requirements and measuring impact.",
+      "core_skills": [
+        {
+          "skill": "excel",
+          "weight": 3
+        },
+        {
+          "skill": "sql",
+          "weight": 2
+        },
+        {
+          "skill": "business_communication",
+          "weight": 3
+        },
+        {
+          "skill": "requirements_analysis",
+          "weight": 3
+        },
+        {
+          "skill": "data_visualization",
+          "weight": 2
+        },
+        {
+          "skill": "statistics",
+          "weight": 1
+        }
+      ],
+      "nice_to_have": [
+        "power_bi_tableau",
+        "process_modeling"
+      ],
+      "tools": [
+        "Excel",
+        "SQL",
+        "Power BI",
+        "Jira"
+      ],
+      "entry_titles": [
+        "Business Analyst",
+        "Consulting Analyst"
+      ],
+      "portfolio_signals": [
+        "Case-competition results",
+        "Requirements doc plus dashboard for a case"
+      ]
+    },
+    {
+      "id": "embedded_iot_engineer",
+      "title": "Embedded / IoT Engineer",
+      "family": "Electronics",
+      "onet_soc_ref": "17-2072.00",
+      "summary": "Builds firmware and connected devices with microcontrollers and sensors.",
+      "core_skills": [
+        {
+          "skill": "c_cpp_embedded",
+          "weight": 3
+        },
+        {
+          "skill": "microcontrollers",
+          "weight": 3
+        },
+        {
+          "skill": "digital_electronics",
+          "weight": 3
+        },
+        {
+          "skill": "communication_protocols",
+          "weight": 2
+        },
+        {
+          "skill": "linux",
+          "weight": 1
+        },
+        {
+          "skill": "pcb_basics",
+          "weight": 2
+        }
+      ],
+      "nice_to_have": [
+        "rtos",
+        "iot_cloud",
+        "python_pandas"
+      ],
+      "tools": [
+        "Arduino/ESP32/STM32",
+        "Keil/PlatformIO",
+        "Oscilloscope"
+      ],
+      "entry_titles": [
+        "Embedded Engineer",
+        "Firmware Engineer (Trainee)",
+        "IoT Developer"
+      ],
+      "portfolio_signals": [
+        "Working hardware project with a demo video"
+      ]
+    },
+    {
+      "id": "vlsi_design_engineer",
+      "title": "VLSI Design / Verification Engineer",
+      "family": "Electronics",
+      "onet_soc_ref": "17-2072.00",
+      "summary": "Designs and verifies digital chips using HDLs and EDA tools.",
+      "core_skills": [
+        {
+          "skill": "digital_electronics",
+          "weight": 3
+        },
+        {
+          "skill": "verilog_systemverilog",
+          "weight": 3
+        },
+        {
+          "skill": "cmos_vlsi",
+          "weight": 3
+        },
+        {
+          "skill": "computer_architecture",
+          "weight": 2
+        },
+        {
+          "skill": "scripting_bash_python",
+          "weight": 1
+        }
+      ],
+      "nice_to_have": [
+        "uvm",
+        "sta",
+        "fpga"
+      ],
+      "tools": [
+        "Verilog/SystemVerilog",
+        "ModelSim/Questa",
+        "Vivado"
+      ],
+      "entry_titles": [
+        "Design Engineer",
+        "Verification Engineer (Trainee)"
+      ],
+      "portfolio_signals": [
+        "RTL design with a testbench",
+        "FPGA implementation"
+      ]
+    },
+    {
+      "id": "mechanical_design_engineer",
+      "title": "Mechanical Design Engineer",
+      "family": "Core Engineering",
+      "onet_soc_ref": "17-2141.00",
+      "summary": "Designs mechanical components and systems using CAD and analysis.",
+      "core_skills": [
+        {
+          "skill": "cad_modeling",
+          "weight": 3
+        },
+        {
+          "skill": "engineering_mechanics",
+          "weight": 3
+        },
+        {
+          "skill": "materials_manufacturing",
+          "weight": 2
+        },
+        {
+          "skill": "fea_cae",
+          "weight": 2
+        },
+        {
+          "skill": "gd_t",
+          "weight": 2
+        },
+        {
+          "skill": "technical_communication",
+          "weight": 1
+        }
+      ],
+      "nice_to_have": [
+        "python_pandas",
+        "matlab",
+        "ev_systems"
+      ],
+      "tools": [
+        "SolidWorks/CATIA",
+        "ANSYS",
+        "AutoCAD"
+      ],
+      "entry_titles": [
+        "Graduate Engineer Trainee",
+        "Design Engineer"
+      ],
+      "portfolio_signals": [
+        "CAD portfolio",
+        "SAE/Formula student team role"
+      ]
+    },
+    {
+      "id": "civil_site_engineer",
+      "title": "Civil / Structural Engineer",
+      "family": "Core Engineering",
+      "onet_soc_ref": "17-2051.00",
+      "summary": "Plans, designs and supervises construction and infrastructure projects.",
+      "core_skills": [
+        {
+          "skill": "structural_analysis",
+          "weight": 3
+        },
+        {
+          "skill": "cad_modeling",
+          "weight": 2
+        },
+        {
+          "skill": "construction_management",
+          "weight": 3
+        },
+        {
+          "skill": "surveying",
+          "weight": 2
+        },
+        {
+          "skill": "materials_manufacturing",
+          "weight": 2
+        },
+        {
+          "skill": "technical_communication",
+          "weight": 2
+        }
+      ],
+      "nice_to_have": [
+        "bim",
+        "staad_etabs",
+        "project_estimation"
+      ],
+      "tools": [
+        "AutoCAD",
+        "STAAD.Pro/ETABS",
+        "MS Project"
+      ],
+      "entry_titles": [
+        "Site Engineer",
+        "Graduate Engineer Trainee (Civil)",
+        "Structural Design Trainee"
+      ],
+      "portfolio_signals": [
+        "Internship on site",
+        "Design project with drawings and estimates"
+      ]
+    }
+  ]
+}

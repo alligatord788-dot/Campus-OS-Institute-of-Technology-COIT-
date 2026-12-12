@@ -1,0 +1,2005 @@
+{
+ "version": "1.0",
+ "prepared_on": "2026-12-11",
+ "provenance": "Original questions written by the team for offline fallback use. Not copied from any question bank.",
+ "difficulty_scale": "1 = easy, 2 = medium, 3 = hard",
+ "roles_wildcard": "* = applies to every role",
+ "questions": [
+  {
+   "id": "Q001",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Tell me about a project you are most proud of. What was your exact contribution?",
+   "good_answer_signals": [
+    "Names a specific project and their own role, not the team's",
+    "Explains a technical or design decision and why",
+    "Gives a measurable result"
+   ],
+   "follow_ups": [
+    "What would you change if you rebuilt it today?"
+   ]
+  },
+  {
+   "id": "Q002",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Describe a time you missed a deadline or were about to. What did you do?",
+   "good_answer_signals": [
+    "Owns the situation without blaming others",
+    "Communicated early to stakeholders",
+    "Explains what changed in their process afterwards"
+   ],
+   "follow_ups": [
+    "How do you estimate work now?"
+   ]
+  },
+  {
+   "id": "Q003",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Tell me about a disagreement with a teammate. How was it resolved?",
+   "good_answer_signals": [
+    "Describes the other person's view fairly",
+    "Focuses on evidence or the goal, not ego",
+    "Outcome plus what they learned"
+   ],
+   "follow_ups": [
+    "Would you handle it differently now?"
+   ]
+  },
+  {
+   "id": "Q004",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Describe a time you had to learn something new quickly to finish a task.",
+   "good_answer_signals": [
+    "Concrete learning strategy (docs, small experiments, asking for help)",
+    "Timeline and result",
+    "Shows transfer to later work"
+   ],
+   "follow_ups": [
+    "How do you decide what is good enough to start building?"
+   ]
+  },
+  {
+   "id": "Q005",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Tell me about a mistake you made in a project and how you fixed it.",
+   "good_answer_signals": [
+    "A real mistake with consequences",
+    "Root cause, not just the symptom",
+    "A safeguard added afterwards"
+   ],
+   "follow_ups": [
+    "How did you tell others about it?"
+   ]
+  },
+  {
+   "id": "Q006",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Give an example of when you took initiative beyond what was asked.",
+   "good_answer_signals": [
+    "Spotted a problem without being told",
+    "Acted within their authority",
+    "Measurable benefit to the team or users"
+   ],
+   "follow_ups": [
+    "How did you get buy-in?"
+   ]
+  },
+  {
+   "id": "Q007",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Describe a time you received critical feedback. What did you do with it?",
+   "good_answer_signals": [
+    "Accepts feedback without defensiveness",
+    "Specific change made",
+    "Follow-up evidence of improvement"
+   ],
+   "follow_ups": [
+    "What feedback do you still find hard to act on?"
+   ]
+  },
+  {
+   "id": "Q008",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Tell me about a time you led a group, even informally.",
+   "good_answer_signals": [
+    "Clear goal setting and task split",
+    "Handled a weak link or conflict",
+    "Result and lessons on leadership"
+   ],
+   "follow_ups": [
+    "How did you keep people motivated?"
+   ]
+  },
+  {
+   "id": "Q009",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Describe a situation where requirements kept changing. How did you cope?",
+   "good_answer_signals": [
+    "Clarified the underlying goal",
+    "Kept work modular or iterative",
+    "Managed scope with stakeholders"
+   ],
+   "follow_ups": [
+    "When do you push back on a change?"
+   ]
+  },
+  {
+   "id": "Q010",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Tell me about a time you had to explain a technical idea to a non-technical person.",
+   "good_answer_signals": [
+    "Uses an analogy or visual",
+    "Checks understanding",
+    "The person could act on it"
+   ],
+   "follow_ups": [
+    "How would you explain your final-year project to a 12-year-old?"
+   ]
+  },
+  {
+   "id": "Q011",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Describe a time you balanced academics with another major commitment.",
+   "good_answer_signals": [
+    "Prioritisation method",
+    "Trade-offs made consciously",
+    "Outcome on both fronts"
+   ],
+   "follow_ups": [
+    "What did you drop, and why?"
+   ]
+  },
+  {
+   "id": "Q012",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Tell me about a time you failed at something important.",
+   "good_answer_signals": [
+    "Honest about the failure",
+    "Reflection without excuses",
+    "What they did differently next time"
+   ],
+   "follow_ups": [
+    "How do you know you have really improved?"
+   ]
+  },
+  {
+   "id": "Q013",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Describe your contribution to a hackathon or team competition.",
+   "good_answer_signals": [
+    "Specific role under time pressure",
+    "How the team decided scope",
+    "What shipped versus what was planned"
+   ],
+   "follow_ups": [
+    "What would you cut first if you had half the time?"
+   ]
+  },
+  {
+   "id": "Q014",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Tell me about a time you helped a classmate or colleague succeed.",
+   "good_answer_signals": [
+    "Specific help, not vague support",
+    "Respected the other person's ownership",
+    "Result for them"
+   ],
+   "follow_ups": [
+    "What did you learn from teaching?"
+   ]
+  },
+  {
+   "id": "Q015",
+   "roles": [
+    "*"
+   ],
+   "skill": "behavioural",
+   "type": "behavioural",
+   "difficulty": 2,
+   "question": "Describe a time you worked with incomplete data or information.",
+   "good_answer_signals": [
+    "Made assumptions explicit",
+    "Reduced risk with a quick check",
+    "Decision and outcome"
+   ],
+   "follow_ups": [
+    "How do you decide when to wait for more information?"
+   ]
+  },
+  {
+   "id": "Q016",
+   "roles": [
+    "*"
+   ],
+   "skill": "hr",
+   "type": "hr",
+   "difficulty": 1,
+   "question": "Why do you want to work in this role, and why now?",
+   "good_answer_signals": [
+    "Links personal skills and interests to the role",
+    "Shows knowledge of what the job involves",
+    "Realistic about growth areas"
+   ],
+   "follow_ups": [
+    "What would make you leave this role in a year?"
+   ]
+  },
+  {
+   "id": "Q017",
+   "roles": [
+    "*"
+   ],
+   "skill": "hr",
+   "type": "hr",
+   "difficulty": 1,
+   "question": "Where do you see yourself in three years?",
+   "good_answer_signals": [
+    "Growth tied to the role's path",
+    "Mentions skills, not only titles",
+    "Shows commitment"
+   ],
+   "follow_ups": [
+    "What are you doing now to get there?"
+   ]
+  },
+  {
+   "id": "Q018",
+   "roles": [
+    "*"
+   ],
+   "skill": "hr",
+   "type": "hr",
+   "difficulty": 1,
+   "question": "What are your strengths and one real area of improvement?",
+   "good_answer_signals": [
+    "Strength backed by an example",
+    "Genuine weakness, not a disguised strength",
+    "Active plan to improve"
+   ],
+   "follow_ups": [
+    "How has that weakness affected your work?"
+   ]
+  },
+  {
+   "id": "Q019",
+   "roles": [
+    "*"
+   ],
+   "skill": "hr",
+   "type": "hr",
+   "difficulty": 1,
+   "question": "Are you open to relocation and shift-based or on-site work?",
+   "good_answer_signals": [
+    "Clear and honest answer",
+    "Mentions any genuine constraints early"
+   ],
+   "follow_ups": [
+    "What support would you need to relocate?"
+   ]
+  },
+  {
+   "id": "Q020",
+   "roles": [
+    "*"
+   ],
+   "skill": "hr",
+   "type": "hr",
+   "difficulty": 1,
+   "question": "How do you keep your technical skills current?",
+   "good_answer_signals": [
+    "Specific sources and habits",
+    "Recent example of something learned",
+    "Applies learning in projects"
+   ],
+   "follow_ups": [
+    "What is the last thing you learned that changed how you work?"
+   ]
+  },
+  {
+   "id": "Q021",
+   "roles": [
+    "*"
+   ],
+   "skill": "hr",
+   "type": "hr",
+   "difficulty": 1,
+   "question": "Why should we hire you over other candidates with similar grades?",
+   "good_answer_signals": [
+    "Specific evidence beyond marks",
+    "Connects to the team's needs",
+    "Confident without arrogance"
+   ],
+   "follow_ups": [
+    "What would your teammates say about you?"
+   ]
+  },
+  {
+   "id": "Q022",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "dsa",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "Explain the difference between an array and a linked list. When would you choose each?",
+   "good_answer_signals": [
+    "Contiguous vs pointer-based memory",
+    "Access O(1) vs O(n); insert/delete trade-offs",
+    "Cache locality mentioned"
+   ],
+   "follow_ups": [
+    "How would you find the middle of a linked list in one pass?"
+   ]
+  },
+  {
+   "id": "Q023",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "dsa",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How does a hash map work internally, and what happens on a collision?",
+   "good_answer_signals": [
+    "Hash function maps keys to buckets",
+    "Chaining or open addressing",
+    "Load factor and resizing; average O(1), worst O(n)"
+   ],
+   "follow_ups": [
+    "How would you design a good hash for strings?"
+   ]
+  },
+  {
+   "id": "Q024",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "dsa",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Find whether a string has balanced brackets. Walk me through your approach and its complexity.",
+   "good_answer_signals": [
+    "Uses a stack",
+    "Handles mismatched and leftover brackets",
+    "O(n) time, O(n) space"
+   ],
+   "follow_ups": [
+    "How would you return the index of the first error?"
+   ]
+  },
+  {
+   "id": "Q025",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "dsa",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Given an array of integers, find two numbers that add up to a target.",
+   "good_answer_signals": [
+    "Brute force first, then hash map",
+    "O(n) time with a set or map",
+    "Handles duplicates and no-solution case"
+   ],
+   "follow_ups": [
+    "What if the array is sorted? Can you do O(1) extra space?"
+   ]
+  },
+  {
+   "id": "Q026",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "dsa",
+   "type": "technical",
+   "difficulty": 3,
+   "question": "Explain dynamic programming using a problem you have solved.",
+   "good_answer_signals": [
+    "Identifies overlapping subproblems and optimal substructure",
+    "Defines the state and transition clearly",
+    "Discusses memoisation vs tabulation and complexity"
+   ],
+   "follow_ups": [
+    "How would you reduce the memory used?"
+   ]
+  },
+  {
+   "id": "Q027",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "dsa",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "BFS vs DFS: when would you use each? Give a real example.",
+   "good_answer_signals": [
+    "BFS for shortest path in unweighted graphs",
+    "DFS for connectivity, cycles, topological order",
+    "Mentions queue vs stack/recursion and visited set"
+   ],
+   "follow_ups": [
+    "How would you detect a cycle in a directed graph?"
+   ]
+  },
+  {
+   "id": "Q028",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "dsa",
+   "type": "technical",
+   "difficulty": 3,
+   "question": "Design an LRU cache with O(1) get and put.",
+   "good_answer_signals": [
+    "Hash map plus doubly linked list",
+    "Explains eviction on capacity",
+    "Handles update of an existing key"
+   ],
+   "follow_ups": [
+    "How would this change for a multithreaded server?"
+   ]
+  },
+  {
+   "id": "Q029",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer",
+    "frontend_developer",
+    "qa_automation_engineer"
+   ],
+   "skill": "oop",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "Explain encapsulation, inheritance and polymorphism with one small example.",
+   "good_answer_signals": [
+    "Correct definitions",
+    "A single coherent example",
+    "Notes when inheritance is the wrong tool"
+   ],
+   "follow_ups": [
+    "What is composition over inheritance?"
+   ]
+  },
+  {
+   "id": "Q030",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer",
+    "frontend_developer",
+    "qa_automation_engineer"
+   ],
+   "skill": "oop",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What is the difference between an interface and an abstract class?",
+   "good_answer_signals": [
+    "Contract vs partial implementation",
+    "Multiple inheritance of interfaces",
+    "Language-specific nuance (Java/C++/Python)"
+   ],
+   "follow_ups": [
+    "Give a case where you would use each."
+   ]
+  },
+  {
+   "id": "Q031",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "dbms_sql",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "What is normalisation? Explain 1NF, 2NF and 3NF briefly.",
+   "good_answer_signals": [
+    "Removes redundancy and update anomalies",
+    "Correct rule for each normal form",
+    "Mentions when denormalisation is acceptable"
+   ],
+   "follow_ups": [
+    "Where would you denormalise in a reporting system?"
+   ]
+  },
+  {
+   "id": "Q032",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "dbms_sql",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Explain database indexes. When can an index slow things down?",
+   "good_answer_signals": [
+    "B-tree style lookup vs full scan",
+    "Write overhead and storage cost",
+    "Low-selectivity columns gain little"
+   ],
+   "follow_ups": [
+    "How do composite indexes and column order interact?"
+   ]
+  },
+  {
+   "id": "Q033",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "dbms_sql",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What are ACID properties? Give an example of each failing.",
+   "good_answer_signals": [
+    "Atomicity, consistency, isolation, durability defined",
+    "Concrete failure example per property",
+    "Mentions transactions"
+   ],
+   "follow_ups": [
+    "What isolation level would you choose for a bank transfer?"
+   ]
+  },
+  {
+   "id": "Q034",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "sql",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Write a query to find the second highest salary in an Employees table.",
+   "good_answer_signals": [
+    "Uses DISTINCT with ORDER BY/LIMIT OFFSET, or a subquery, or DENSE_RANK",
+    "Handles duplicates",
+    "Handles the no-second-value case"
+   ],
+   "follow_ups": [
+    "Now return the top 3 per department."
+   ]
+  },
+  {
+   "id": "Q035",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "operating_systems",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What is the difference between a process and a thread?",
+   "good_answer_signals": [
+    "Separate vs shared address space",
+    "Context-switch cost",
+    "Synchronisation needs for threads"
+   ],
+   "follow_ups": [
+    "What is a race condition and how do you prevent it?"
+   ]
+  },
+  {
+   "id": "Q036",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "operating_systems",
+   "type": "technical",
+   "difficulty": 3,
+   "question": "Explain deadlock and the four conditions required for it.",
+   "good_answer_signals": [
+    "Mutual exclusion, hold and wait, no preemption, circular wait",
+    "An example",
+    "Prevention or avoidance strategy"
+   ],
+   "follow_ups": [
+    "How does lock ordering help?"
+   ]
+  },
+  {
+   "id": "Q037",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer",
+    "frontend_developer",
+    "qa_automation_engineer"
+   ],
+   "skill": "computer_networks",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "What happens when you type a URL into a browser and press Enter?",
+   "good_answer_signals": [
+    "DNS resolution",
+    "TCP/TLS handshake",
+    "HTTP request/response and rendering"
+   ],
+   "follow_ups": [
+    "Where can caching happen along the way?"
+   ]
+  },
+  {
+   "id": "Q038",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer",
+    "frontend_developer",
+    "qa_automation_engineer"
+   ],
+   "skill": "computer_networks",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "TCP vs UDP: differences and use cases.",
+   "good_answer_signals": [
+    "Connection-oriented, reliable, ordered vs connectionless",
+    "Use cases: web vs streaming/DNS/games",
+    "Overhead trade-off"
+   ],
+   "follow_ups": [
+    "How does TCP handle congestion?"
+   ]
+  },
+  {
+   "id": "Q039",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer",
+    "frontend_developer",
+    "qa_automation_engineer"
+   ],
+   "skill": "git",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "Explain git merge vs git rebase. When would you use each?",
+   "good_answer_signals": [
+    "Merge preserves history with a merge commit",
+    "Rebase rewrites commits for linear history",
+    "Never rebase shared public branches"
+   ],
+   "follow_ups": [
+    "How do you resolve a merge conflict safely?"
+   ]
+  },
+  {
+   "id": "Q040",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "system_design_basics",
+   "type": "technical",
+   "difficulty": 3,
+   "question": "Design a URL shortener. Cover the API, data model and scaling.",
+   "good_answer_signals": [
+    "Clear API and key generation strategy",
+    "Storage choice and read-heavy caching",
+    "Collisions, analytics and rate limiting"
+   ],
+   "follow_ups": [
+    "How would you handle 10x traffic in one day?"
+   ]
+  },
+  {
+   "id": "Q041",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "system_design_basics",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What is caching? Where would you add a cache in a typical web app?",
+   "good_answer_signals": [
+    "Client, CDN, application, database levels",
+    "Invalidation strategy",
+    "Consistency trade-offs"
+   ],
+   "follow_ups": [
+    "What problems can a cache cause?"
+   ]
+  },
+  {
+   "id": "Q042",
+   "roles": [
+    "software_engineer",
+    "backend_developer",
+    "full_stack_developer",
+    "frontend_developer",
+    "qa_automation_engineer"
+   ],
+   "skill": "testing",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "What is the difference between unit, integration and end-to-end tests?",
+   "good_answer_signals": [
+    "Correct scope of each",
+    "Speed and cost trade-off",
+    "Testing pyramid idea"
+   ],
+   "follow_ups": [
+    "What would you test first in a login feature?"
+   ]
+  },
+  {
+   "id": "Q043",
+   "roles": [
+    "frontend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "javascript",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "Explain var, let and const.",
+   "good_answer_signals": [
+    "Function vs block scope",
+    "Hoisting and temporal dead zone",
+    "const prevents reassignment, not mutation"
+   ],
+   "follow_ups": [
+    "What does this print in a loop with setTimeout?"
+   ]
+  },
+  {
+   "id": "Q044",
+   "roles": [
+    "frontend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "javascript",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How does the event loop work in JavaScript?",
+   "good_answer_signals": [
+    "Call stack, task queue, microtask queue",
+    "Promises run before setTimeout callbacks",
+    "Non-blocking I/O"
+   ],
+   "follow_ups": [
+    "Why can a long loop freeze the UI?"
+   ]
+  },
+  {
+   "id": "Q045",
+   "roles": [
+    "frontend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "react",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What are React hooks? Explain useState and useEffect with a pitfall of each.",
+   "good_answer_signals": [
+    "State updates are async/batched",
+    "Effect dependencies and cleanup",
+    "Stale closures or infinite loops"
+   ],
+   "follow_ups": [
+    "When would you use useMemo or useCallback?"
+   ]
+  },
+  {
+   "id": "Q046",
+   "roles": [
+    "frontend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "react",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How would you improve the performance of a slow React page?",
+   "good_answer_signals": [
+    "Measure first (Profiler, Lighthouse)",
+    "Memoisation, virtualisation, code splitting",
+    "Avoid unnecessary re-renders and large bundles"
+   ],
+   "follow_ups": [
+    "How do you know the fix worked?"
+   ]
+  },
+  {
+   "id": "Q047",
+   "roles": [
+    "frontend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "html_css",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "Explain the CSS box model and the difference between flexbox and grid.",
+   "good_answer_signals": [
+    "Content, padding, border, margin; box-sizing",
+    "Flexbox is one-dimensional, grid is two-dimensional",
+    "When to use each"
+   ],
+   "follow_ups": [
+    "How would you centre an element both ways?"
+   ]
+  },
+  {
+   "id": "Q048",
+   "roles": [
+    "frontend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "accessibility",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How do you make a web form accessible?",
+   "good_answer_signals": [
+    "Visible labels tied to inputs",
+    "Keyboard navigation and focus states",
+    "Error messages announced, colour not the only signal"
+   ],
+   "follow_ups": [
+    "How do you test accessibility?"
+   ]
+  },
+  {
+   "id": "Q049",
+   "roles": [
+    "frontend_developer",
+    "full_stack_developer"
+   ],
+   "skill": "rest_api",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Explain how you would handle loading, error and empty states when fetching data.",
+   "good_answer_signals": [
+    "Distinct UI for each state",
+    "Retries or fallbacks",
+    "No raw error text shown to users"
+   ],
+   "follow_ups": [
+    "How do you avoid layout shift while loading?"
+   ]
+  },
+  {
+   "id": "Q050",
+   "roles": [
+    "backend_developer",
+    "full_stack_developer",
+    "software_engineer"
+   ],
+   "skill": "rest_api",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What makes a REST API well designed?",
+   "good_answer_signals": [
+    "Resource naming and correct HTTP verbs",
+    "Status codes and consistent errors",
+    "Versioning, pagination and idempotency"
+   ],
+   "follow_ups": [
+    "How would you make a payment endpoint idempotent?"
+   ]
+  },
+  {
+   "id": "Q051",
+   "roles": [
+    "backend_developer",
+    "full_stack_developer",
+    "software_engineer"
+   ],
+   "skill": "authentication_security",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How would you implement login securely?",
+   "good_answer_signals": [
+    "Password hashing (bcrypt/argon2), never plain text",
+    "Session or JWT with expiry and secure cookies",
+    "Rate limiting and lockout"
+   ],
+   "follow_ups": [
+    "Where should secrets and API keys be stored?"
+   ]
+  },
+  {
+   "id": "Q052",
+   "roles": [
+    "backend_developer",
+    "full_stack_developer",
+    "software_engineer"
+   ],
+   "skill": "authentication_security",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What is SQL injection and how do you prevent it?",
+   "good_answer_signals": [
+    "Untrusted input concatenated into queries",
+    "Parameterised queries / ORM",
+    "Least-privilege DB user and input validation"
+   ],
+   "follow_ups": [
+    "Name another OWASP Top 10 risk and its fix."
+   ]
+  },
+  {
+   "id": "Q053",
+   "roles": [
+    "backend_developer",
+    "full_stack_developer",
+    "software_engineer"
+   ],
+   "skill": "system_design_basics",
+   "type": "technical",
+   "difficulty": 3,
+   "question": "How would you design a system to send 1 lakh notification emails reliably?",
+   "good_answer_signals": [
+    "Queue plus workers",
+    "Retries with backoff and idempotency",
+    "Rate limits and monitoring"
+   ],
+   "follow_ups": [
+    "How do you avoid sending duplicates?"
+   ]
+  },
+  {
+   "id": "Q054",
+   "roles": [
+    "backend_developer",
+    "full_stack_developer",
+    "software_engineer"
+   ],
+   "skill": "linux",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "Which Linux commands do you use to debug a slow server?",
+   "good_answer_signals": [
+    "top/htop, free, df",
+    "Logs via journalctl/tail",
+    "Network tools like ss/netstat or curl"
+   ],
+   "follow_ups": [
+    "How would you find which process is using a port?"
+   ]
+  },
+  {
+   "id": "Q055",
+   "roles": [
+    "data_analyst",
+    "data_scientist",
+    "business_analyst"
+   ],
+   "skill": "sql",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Explain the difference between INNER, LEFT and FULL OUTER joins with an example.",
+   "good_answer_signals": [
+    "Correct row behaviour for each",
+    "Mentions NULLs from unmatched rows",
+    "Realistic example"
+   ],
+   "follow_ups": [
+    "How do duplicates in the join key affect row counts?"
+   ]
+  },
+  {
+   "id": "Q056",
+   "roles": [
+    "data_analyst",
+    "data_scientist",
+    "data_engineer"
+   ],
+   "skill": "sql",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What are window functions? Give a business use case.",
+   "good_answer_signals": [
+    "OVER with PARTITION BY and ORDER BY",
+    "Running totals, ranking, moving averages",
+    "Difference from GROUP BY"
+   ],
+   "follow_ups": [
+    "Compute month-over-month growth with a window function."
+   ]
+  },
+  {
+   "id": "Q057",
+   "roles": [
+    "data_analyst",
+    "business_analyst"
+   ],
+   "skill": "data_visualization",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "How do you choose the right chart for a dataset?",
+   "good_answer_signals": [
+    "Matches chart to question: trend, comparison, distribution, composition",
+    "Avoids misleading axes and 3D",
+    "Considers the audience"
+   ],
+   "follow_ups": [
+    "When is a table better than a chart?"
+   ]
+  },
+  {
+   "id": "Q058",
+   "roles": [
+    "data_analyst",
+    "data_scientist",
+    "business_analyst"
+   ],
+   "skill": "statistics",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Explain mean, median and mode. When is the median better?",
+   "good_answer_signals": [
+    "Correct definitions",
+    "Median robust to outliers and skew",
+    "Example such as salaries"
+   ],
+   "follow_ups": [
+    "How would you summarise a bimodal distribution?"
+   ]
+  },
+  {
+   "id": "Q059",
+   "roles": [
+    "data_scientist",
+    "data_analyst"
+   ],
+   "skill": "statistics",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What is a p-value? What does it not tell you?",
+   "good_answer_signals": [
+    "Probability of data at least as extreme under the null",
+    "Not the probability the null is true",
+    "Effect size and practical significance matter"
+   ],
+   "follow_ups": [
+    "How would you design an A/B test for a signup button?"
+   ]
+  },
+  {
+   "id": "Q060",
+   "roles": [
+    "data_scientist",
+    "ml_engineer"
+   ],
+   "skill": "machine_learning",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "Explain overfitting and how you detect and reduce it.",
+   "good_answer_signals": [
+    "Train vs validation gap",
+    "Regularisation, more data, simpler model, early stopping",
+    "Cross-validation"
+   ],
+   "follow_ups": [
+    "Why is a held-out test set still needed after cross-validation?"
+   ]
+  },
+  {
+   "id": "Q061",
+   "roles": [
+    "data_scientist",
+    "ml_engineer"
+   ],
+   "skill": "machine_learning",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What is data leakage? Give two examples.",
+   "good_answer_signals": [
+    "Information from the target or future enters training",
+    "Examples: target-derived features, preprocessing fit on full data",
+    "Prevention with pipelines and time-based splits"
+   ],
+   "follow_ups": [
+    "How would you check an existing model for leakage?"
+   ]
+  },
+  {
+   "id": "Q062",
+   "roles": [
+    "data_scientist",
+    "ml_engineer"
+   ],
+   "skill": "machine_learning",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Precision vs recall: when would you optimise each?",
+   "good_answer_signals": [
+    "Correct definitions",
+    "Fraud/medical screening vs spam examples",
+    "Threshold tuning and F1/PR curves"
+   ],
+   "follow_ups": [
+    "Why can accuracy mislead on imbalanced data?"
+   ]
+  },
+  {
+   "id": "Q063",
+   "roles": [
+    "data_scientist",
+    "ml_engineer"
+   ],
+   "skill": "machine_learning",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How does a random forest work, and why does it reduce variance?",
+   "good_answer_signals": [
+    "Bagging of decision trees on bootstrap samples",
+    "Random feature subsets",
+    "Averaging reduces variance"
+   ],
+   "follow_ups": [
+    "How would you explain one prediction to a user?"
+   ]
+  },
+  {
+   "id": "Q064",
+   "roles": [
+    "data_scientist",
+    "ml_engineer"
+   ],
+   "skill": "machine_learning",
+   "type": "technical",
+   "difficulty": 3,
+   "question": "How would you predict which students are at risk of failing, and evaluate it fairly?",
+   "good_answer_signals": [
+    "Defines target and early-warning timing",
+    "Avoids leakage from later grades",
+    "Uses recall-focused metrics and checks bias across groups"
+   ],
+   "follow_ups": [
+    "What would you show a teacher alongside the risk score?"
+   ]
+  },
+  {
+   "id": "Q065",
+   "roles": [
+    "ml_engineer"
+   ],
+   "skill": "deep_learning",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Explain backpropagation in simple terms.",
+   "good_answer_signals": [
+    "Chain rule applied layer by layer",
+    "Gradients update weights to reduce loss",
+    "Mentions learning rate"
+   ],
+   "follow_ups": [
+    "What causes vanishing gradients?"
+   ]
+  },
+  {
+   "id": "Q066",
+   "roles": [
+    "ml_engineer"
+   ],
+   "skill": "deep_learning",
+   "type": "technical",
+   "difficulty": 3,
+   "question": "What is attention in transformers, and why did it replace RNNs for many tasks?",
+   "good_answer_signals": [
+    "Query/key/value weighting",
+    "Parallel processing and long-range dependencies",
+    "Cost grows with sequence length"
+   ],
+   "follow_ups": [
+    "How does a model handle context longer than its window?"
+   ]
+  },
+  {
+   "id": "Q067",
+   "roles": [
+    "ml_engineer",
+    "data_scientist"
+   ],
+   "skill": "mlops_basics",
+   "type": "technical",
+   "difficulty": 3,
+   "question": "How would you monitor a model after deployment?",
+   "good_answer_signals": [
+    "Input drift (e.g. PSI) and prediction drift",
+    "Performance on delayed labels",
+    "Alerts, versioning and rollback plan"
+   ],
+   "follow_ups": [
+    "When should a retrained model replace the current one?"
+   ]
+  },
+  {
+   "id": "Q068",
+   "roles": [
+    "ml_engineer"
+   ],
+   "skill": "mlops_basics",
+   "type": "technical",
+   "difficulty": 3,
+   "question": "How would you make an LLM feature reliable when the API can fail or rate-limit?",
+   "good_answer_signals": [
+    "Timeouts, retries with backoff",
+    "Fallback providers or cached responses",
+    "Validating structured output"
+   ],
+   "follow_ups": [
+    "How do you test this before a live demo?"
+   ]
+  },
+  {
+   "id": "Q069",
+   "roles": [
+    "data_engineer"
+   ],
+   "skill": "data_engineering_basics",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "ETL vs ELT: what is the difference and when do you prefer each?",
+   "good_answer_signals": [
+    "Order of transform vs load",
+    "Warehouse compute makes ELT common",
+    "Data quality checks either way"
+   ],
+   "follow_ups": [
+    "How do you make a pipeline idempotent?"
+   ]
+  },
+  {
+   "id": "Q070",
+   "roles": [
+    "data_engineer"
+   ],
+   "skill": "data_engineering_basics",
+   "type": "technical",
+   "difficulty": 3,
+   "question": "Design a daily pipeline that loads attendance and marks from 50 colleges.",
+   "good_answer_signals": [
+    "Ingestion with schema validation",
+    "Deduplication and late-arriving data",
+    "Scheduling, monitoring and backfills"
+   ],
+   "follow_ups": [
+    "How would you handle a college sending a wrong file?"
+   ]
+  },
+  {
+   "id": "Q071",
+   "roles": [
+    "data_analyst",
+    "business_analyst"
+   ],
+   "skill": "excel",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "Explain VLOOKUP vs XLOOKUP vs INDEX-MATCH.",
+   "good_answer_signals": [
+    "Lookup direction limits of VLOOKUP",
+    "XLOOKUP flexibility and defaults",
+    "INDEX-MATCH for older versions"
+   ],
+   "follow_ups": [
+    "How would you build a pivot table for monthly sales by region?"
+   ]
+  },
+  {
+   "id": "Q072",
+   "roles": [
+    "devops_cloud_engineer"
+   ],
+   "skill": "docker",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "What is the difference between a Docker image and a container?",
+   "good_answer_signals": [
+    "Image is a template, container is a running instance",
+    "Layers and caching",
+    "Containers are ephemeral; use volumes for data"
+   ],
+   "follow_ups": [
+    "How do you keep images small?"
+   ]
+  },
+  {
+   "id": "Q073",
+   "roles": [
+    "devops_cloud_engineer"
+   ],
+   "skill": "ci_cd",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Describe a CI/CD pipeline you would set up for a web app.",
+   "good_answer_signals": [
+    "Build, test, lint, security scan",
+    "Deploy to staging then production",
+    "Rollback strategy and secrets in a vault"
+   ],
+   "follow_ups": [
+    "How do you stop secrets leaking into the repo?"
+   ]
+  },
+  {
+   "id": "Q074",
+   "roles": [
+    "devops_cloud_engineer"
+   ],
+   "skill": "cloud_basics",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How would you make a web app highly available on the cloud?",
+   "good_answer_signals": [
+    "Multiple instances across zones",
+    "Load balancer and health checks",
+    "Managed database with backups"
+   ],
+   "follow_ups": [
+    "What would you monitor?"
+   ]
+  },
+  {
+   "id": "Q075",
+   "roles": [
+    "devops_cloud_engineer",
+    "cybersecurity_analyst"
+   ],
+   "skill": "computer_networks",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Explain subnets, CIDR and the difference between public and private IPs.",
+   "good_answer_signals": [
+    "CIDR notation meaning",
+    "Private ranges and NAT",
+    "Security groups / firewalls"
+   ],
+   "follow_ups": [
+    "How many hosts in a /24?"
+   ]
+  },
+  {
+   "id": "Q076",
+   "roles": [
+    "cybersecurity_analyst"
+   ],
+   "skill": "security_tools",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Walk me through how you would investigate a suspicious login alert.",
+   "good_answer_signals": [
+    "Check logs, IP, device, time",
+    "Correlate with other events",
+    "Contain, reset credentials, document"
+   ],
+   "follow_ups": [
+    "How do you reduce false positives?"
+   ]
+  },
+  {
+   "id": "Q077",
+   "roles": [
+    "cybersecurity_analyst"
+   ],
+   "skill": "authentication_security",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Explain symmetric vs asymmetric encryption and where HTTPS uses each.",
+   "good_answer_signals": [
+    "Shared key vs key pair",
+    "Asymmetric for key exchange, symmetric for bulk data",
+    "Certificates and trust"
+   ],
+   "follow_ups": [
+    "What is a man-in-the-middle attack?"
+   ]
+  },
+  {
+   "id": "Q078",
+   "roles": [
+    "cybersecurity_analyst"
+   ],
+   "skill": "authentication_security",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "What is phishing, and how would you train non-technical staff to spot it?",
+   "good_answer_signals": [
+    "Common signs: sender, links, urgency",
+    "Reporting process",
+    "Simulated exercises"
+   ],
+   "follow_ups": [
+    "How do you measure if training worked?"
+   ]
+  },
+  {
+   "id": "Q079",
+   "roles": [
+    "qa_automation_engineer"
+   ],
+   "skill": "test_automation",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How do you decide which tests to automate?",
+   "good_answer_signals": [
+    "Repetitive, stable, high-risk flows first",
+    "Avoid flaky UI-only coverage",
+    "Cost vs benefit"
+   ],
+   "follow_ups": [
+    "How do you fix a flaky test?"
+   ]
+  },
+  {
+   "id": "Q080",
+   "roles": [
+    "qa_automation_engineer"
+   ],
+   "skill": "testing",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Write test cases for a login page.",
+   "good_answer_signals": [
+    "Valid, invalid and empty inputs",
+    "Lockout, password masking, security cases",
+    "Accessibility and browser coverage"
+   ],
+   "follow_ups": [
+    "Which of these would you automate first?"
+   ]
+  },
+  {
+   "id": "Q081",
+   "roles": [
+    "qa_automation_engineer"
+   ],
+   "skill": "testing",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "What is the difference between severity and priority of a bug?",
+   "good_answer_signals": [
+    "Severity is impact, priority is urgency",
+    "Example where they differ"
+   ],
+   "follow_ups": [
+    "Who decides priority?"
+   ]
+  },
+  {
+   "id": "Q082",
+   "roles": [
+    "ui_ux_designer"
+   ],
+   "skill": "user_research",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How would you research why students drop off during course signup?",
+   "good_answer_signals": [
+    "Analytics funnel first",
+    "User interviews and usability tests",
+    "Synthesis into insights and hypotheses"
+   ],
+   "follow_ups": [
+    "How many users is enough for a usability test?"
+   ]
+  },
+  {
+   "id": "Q083",
+   "roles": [
+    "ui_ux_designer"
+   ],
+   "skill": "interaction_design",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Walk me through a design case study from problem to validation.",
+   "good_answer_signals": [
+    "Clear problem statement and users",
+    "Iterations with reasons",
+    "Measured outcome"
+   ],
+   "follow_ups": [
+    "What would you do differently?"
+   ]
+  },
+  {
+   "id": "Q084",
+   "roles": [
+    "ui_ux_designer"
+   ],
+   "skill": "visual_design",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "How do you create visual hierarchy on a dashboard?",
+   "good_answer_signals": [
+    "Size, weight, colour and spacing",
+    "One primary action",
+    "Grouping related information"
+   ],
+   "follow_ups": [
+    "How do you design for dark mode?"
+   ]
+  },
+  {
+   "id": "Q085",
+   "roles": [
+    "ui_ux_designer",
+    "frontend_developer"
+   ],
+   "skill": "accessibility",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How do you check colour contrast and design for colour-blind users?",
+   "good_answer_signals": [
+    "WCAG contrast ratios (4.5:1 for body text)",
+    "Do not rely on colour alone",
+    "Tools to test"
+   ],
+   "follow_ups": [
+    "How would you show a risk level without colour?"
+   ]
+  },
+  {
+   "id": "Q086",
+   "roles": [
+    "product_manager"
+   ],
+   "skill": "product_thinking",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How would you improve attendance tracking for a college?",
+   "good_answer_signals": [
+    "Identifies users: students, faculty, admin",
+    "Pain points and success metric",
+    "Prioritised solution with trade-offs"
+   ],
+   "follow_ups": [
+    "What metric would tell you it worked?"
+   ]
+  },
+  {
+   "id": "Q087",
+   "roles": [
+    "product_manager"
+   ],
+   "skill": "prioritization",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "You have five feature requests and time for two. How do you choose?",
+   "good_answer_signals": [
+    "A framework such as RICE or impact vs effort",
+    "Uses data and user evidence",
+    "Communicates the decision"
+   ],
+   "follow_ups": [
+    "How do you say no to a senior stakeholder?"
+   ]
+  },
+  {
+   "id": "Q088",
+   "roles": [
+    "product_manager",
+    "business_analyst"
+   ],
+   "skill": "product_thinking",
+   "type": "technical",
+   "difficulty": 3,
+   "question": "Daily active users dropped 15% last week. How do you investigate?",
+   "good_answer_signals": [
+    "Check data/instrumentation first",
+    "Segment by platform, region, cohort",
+    "Look for releases or external events"
+   ],
+   "follow_ups": [
+    "What would you do in the first hour?"
+   ]
+  },
+  {
+   "id": "Q089",
+   "roles": [
+    "business_analyst"
+   ],
+   "skill": "requirements_analysis",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How do you gather and document requirements from stakeholders?",
+   "good_answer_signals": [
+    "Interviews and workshops",
+    "User stories with acceptance criteria",
+    "Sign-off and change control"
+   ],
+   "follow_ups": [
+    "How do you handle conflicting requirements?"
+   ]
+  },
+  {
+   "id": "Q090",
+   "roles": [
+    "business_analyst",
+    "data_analyst"
+   ],
+   "skill": "business_communication",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How would you present a finding that goes against what management expects?",
+   "good_answer_signals": [
+    "Lead with evidence",
+    "Acknowledge limitations",
+    "Recommend next steps"
+   ],
+   "follow_ups": [
+    "What if they still disagree?"
+   ]
+  },
+  {
+   "id": "Q091",
+   "roles": [
+    "embedded_iot_engineer"
+   ],
+   "skill": "microcontrollers",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "What is the difference between a microcontroller and a microprocessor?",
+   "good_answer_signals": [
+    "On-chip memory and peripherals vs external",
+    "Use cases",
+    "Power and cost"
+   ],
+   "follow_ups": [
+    "Which microcontroller have you used and why?"
+   ]
+  },
+  {
+   "id": "Q092",
+   "roles": [
+    "embedded_iot_engineer"
+   ],
+   "skill": "communication_protocols",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Compare UART, SPI and I2C.",
+   "good_answer_signals": [
+    "Wires, speed, addressing",
+    "Synchronous vs asynchronous",
+    "When to use each"
+   ],
+   "follow_ups": [
+    "How would you debug an I2C device not responding?"
+   ]
+  },
+  {
+   "id": "Q093",
+   "roles": [
+    "embedded_iot_engineer"
+   ],
+   "skill": "c_cpp_embedded",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What does the volatile keyword do in embedded C?",
+   "good_answer_signals": [
+    "Prevents compiler optimisation of reads/writes",
+    "Used for hardware registers and ISR-shared variables",
+    "Not a substitute for atomicity"
+   ],
+   "follow_ups": [
+    "How do you share data safely between an ISR and main loop?"
+   ]
+  },
+  {
+   "id": "Q094",
+   "roles": [
+    "embedded_iot_engineer"
+   ],
+   "skill": "c_cpp_embedded",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What is an interrupt, and what should an ISR avoid doing?",
+   "good_answer_signals": [
+    "Asynchronous event handling",
+    "Keep ISRs short, avoid blocking and heavy work",
+    "Use flags or queues"
+   ],
+   "follow_ups": [
+    "What is interrupt latency?"
+   ]
+  },
+  {
+   "id": "Q095",
+   "roles": [
+    "vlsi_design_engineer"
+   ],
+   "skill": "digital_electronics",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "Explain setup and hold time.",
+   "good_answer_signals": [
+    "Definitions relative to clock edge",
+    "Violations cause metastability",
+    "How each is fixed"
+   ],
+   "follow_ups": [
+    "How does clock skew affect them?"
+   ]
+  },
+  {
+   "id": "Q096",
+   "roles": [
+    "vlsi_design_engineer"
+   ],
+   "skill": "verilog_systemverilog",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Blocking vs non-blocking assignments in Verilog: when do you use each?",
+   "good_answer_signals": [
+    "= for combinational, <= for sequential",
+    "Race conditions from mixing",
+    "Simulation vs synthesis behaviour"
+   ],
+   "follow_ups": [
+    "Write a 4-bit counter with synchronous reset."
+   ]
+  },
+  {
+   "id": "Q097",
+   "roles": [
+    "vlsi_design_engineer"
+   ],
+   "skill": "cmos_vlsi",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What are the sources of power dissipation in CMOS circuits?",
+   "good_answer_signals": [
+    "Dynamic switching power (CV²f)",
+    "Short-circuit and leakage power",
+    "Reduction techniques like clock gating"
+   ],
+   "follow_ups": [
+    "How does voltage scaling affect delay?"
+   ]
+  },
+  {
+   "id": "Q098",
+   "roles": [
+    "vlsi_design_engineer"
+   ],
+   "skill": "computer_architecture",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "What is pipelining, and what are hazards?",
+   "good_answer_signals": [
+    "Overlapping instruction stages",
+    "Structural, data, control hazards",
+    "Forwarding, stalls, branch prediction"
+   ],
+   "follow_ups": [
+    "How does a cache miss affect the pipeline?"
+   ]
+  },
+  {
+   "id": "Q099",
+   "roles": [
+    "mechanical_design_engineer"
+   ],
+   "skill": "engineering_mechanics",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "Explain stress, strain and the factor of safety.",
+   "good_answer_signals": [
+    "Definitions with units",
+    "Elastic region and Hooke's law",
+    "Why and how the factor of safety is chosen"
+   ],
+   "follow_ups": [
+    "How would you choose material for a lightweight bracket?"
+   ]
+  },
+  {
+   "id": "Q100",
+   "roles": [
+    "mechanical_design_engineer"
+   ],
+   "skill": "gd_t",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Why is GD&T used instead of only plus/minus tolerances?",
+   "good_answer_signals": [
+    "Controls form, orientation, location",
+    "Datum references",
+    "Function-based inspection and cost"
+   ],
+   "follow_ups": [
+    "What is a position tolerance?"
+   ]
+  },
+  {
+   "id": "Q101",
+   "roles": [
+    "mechanical_design_engineer"
+   ],
+   "skill": "fea_cae",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How do you check that an FEA result is trustworthy?",
+   "good_answer_signals": [
+    "Mesh convergence study",
+    "Boundary conditions and loads verified",
+    "Hand calculation sanity check"
+   ],
+   "follow_ups": [
+    "What causes stress singularities?"
+   ]
+  },
+  {
+   "id": "Q102",
+   "roles": [
+    "mechanical_design_engineer"
+   ],
+   "skill": "materials_manufacturing",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How would you choose between casting, machining and 3D printing for a part?",
+   "good_answer_signals": [
+    "Volume, geometry, tolerance, material",
+    "Cost per part vs setup cost",
+    "Lead time"
+   ],
+   "follow_ups": [
+    "What changes for 10 parts vs 10,000?"
+   ]
+  },
+  {
+   "id": "Q103",
+   "roles": [
+    "civil_site_engineer"
+   ],
+   "skill": "structural_analysis",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "Explain the difference between determinate and indeterminate structures.",
+   "good_answer_signals": [
+    "Equilibrium equations sufficient or not",
+    "Examples",
+    "Methods for indeterminate analysis"
+   ],
+   "follow_ups": [
+    "Why are indeterminate structures often preferred?"
+   ]
+  },
+  {
+   "id": "Q104",
+   "roles": [
+    "civil_site_engineer"
+   ],
+   "skill": "construction_management",
+   "type": "technical",
+   "difficulty": 2,
+   "question": "How do you prepare a construction schedule and track delays?",
+   "good_answer_signals": [
+    "Work breakdown and CPM/critical path",
+    "Resources and dependencies",
+    "Monitoring and recovery actions"
+   ],
+   "follow_ups": [
+    "What would you do if a critical activity slips a week?"
+   ]
+  },
+  {
+   "id": "Q105",
+   "roles": [
+    "civil_site_engineer"
+   ],
+   "skill": "materials_manufacturing",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "What tests do you perform on concrete at site?",
+   "good_answer_signals": [
+    "Slump test for workability",
+    "Cube compressive strength",
+    "Curing and sampling frequency"
+   ],
+   "follow_ups": [
+    "What causes low cube strength?"
+   ]
+  },
+  {
+   "id": "Q106",
+   "roles": [
+    "civil_site_engineer"
+   ],
+   "skill": "surveying",
+   "type": "technical",
+   "difficulty": 1,
+   "question": "What is the difference between levelling and contouring?",
+   "good_answer_signals": [
+    "Levelling finds relative heights",
+    "Contours show elevation lines",
+    "Uses in site planning"
+   ],
+   "follow_ups": [
+    "What instrument would you use today and why?"
+   ]
+  }
+ ]
+}
