@@ -45,7 +45,7 @@ def text_of(path: Path) -> str:
 
 def git_files(staged: bool) -> list[str]:
     args = ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"] if staged else ["git", "ls-files"]
-    out = subprocess.run(args, capture_output=True, text=True, cwd=ROOT, check=False).stdout
+    out = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT, check=False).stdout
     return [l for l in out.splitlines() if l.strip()]
 
 

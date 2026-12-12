@@ -25,7 +25,7 @@ RX = [(n, re.compile(p)) for n, p in PATTERNS]
 
 def git_files(staged: bool) -> list[str]:
     args = ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"] if staged else ["git", "ls-files"]
-    out = subprocess.run(args, capture_output=True, text=True, check=False).stdout
+    out = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False).stdout
     return [l for l in out.splitlines() if l.strip()]
 
 
