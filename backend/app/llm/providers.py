@@ -23,8 +23,20 @@ def _keys(env: str) -> list[str]:
     return [k.strip() for k in os.getenv(env, "").split(",") if k.strip()]
 
 
+# Defaults checked against each provider's public model list on 13 Dec 2026; override in backend/.env.
+DEFAULT_MODELS = {
+    "GEMINI_MODELS": "gemini-3.6-flash,gemini-3.5-flash-lite",
+    "GROQ_MODELS": "openai/gpt-oss-120b",
+    "NVIDIA_MODELS": "nvidia/nemotron-3.5-lightning-30b-a3b,z-ai/glm-5.3-flash",
+    "OPENROUTER_MODELS": "google/gemma-4-31b-it:free,nvidia/nemotron-3.5-lightning:free",
+    "ANTHROPIC_MODELS": "claude-haiku-5-5",
+    "OLLAMA_MODELS": "",
+}
+
+
 def _models(env: str) -> list[str]:
-    return [m.strip() for m in os.getenv(env, "").split(",") if m.strip()]
+    raw = os.getenv(env, "").strip() or DEFAULT_MODELS.get(env, "")
+    return [m.strip() for m in raw.split(",") if m.strip()]
 
 
 @dataclass
@@ -71,6 +83,8 @@ class Provider:
 
 
 def _raise_for(r: httpx.Response) -> None:
+    if r.status_code == 400 and "API_KEY_INVALID" in r.text:  # Gemini reports a bad key as 400
+        raise ProviderError(401, retryable=False, auth=True)
     if r.status_code in (401, 403):
         raise ProviderError(r.status_code, retryable=False, auth=True)
     if r.status_code == 429 or r.status_code >= 500:
