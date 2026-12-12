@@ -12,6 +12,7 @@ from ..llm.schemas import CopilotOut
 from ..models import FeeInvoice, FeePayment, FeeWaiver, Offering, Opportunity, Student
 from . import academics as A
 from .students import student_context
+from .fmt import inr
 
 ACTIONS = {
     "student": {"open_page": ["/student", "/student/academics", "/student/careers", "/student/learning", "/student/interview",
@@ -57,7 +58,7 @@ def context_for(db: Session, scope: Scope, page: dict | None) -> dict:
 def _fallback(role: str, ctx: dict, message: str) -> dict:
     m = message.lower()
     if role == "student":
-        weak = [c for c in ctx.get("courses", []) if c.get("band") in ("at_risk", "watch")]
+        weak = [c for c in ctx.get("courses", []) if c.get("band") in ("at_risk", "watch") and not c.get("grade")]
         if any(w in m for w in ("risk", "grade", "marks", "attendance", "course", "exam", "doing")):
             if weak:
                 c = weak[0]
@@ -88,7 +89,7 @@ def _fallback(role: str, ctx: dict, message: str) -> dict:
     f = ctx.get("fees", {})
     over = f.get("overdue", {})
     if any(w in m for w in ("fee", "overdue", "pending", "verify", "waiver")):
-        return {"reply": f"{over.get('count', 0)} invoices are overdue (₹{over.get('outstanding', 0):,} outstanding). "
+        return {"reply": f"{over.get('count', 0)} invoices are overdue ({inr(over.get('outstanding', 0))} outstanding). "
                          f"{ctx.get('pending_verifications', 0)} offline payments await verification and "
                          f"{ctx.get('pending_waivers', 0)} waiver requests await a decision.",
                 "action": {"type": "open_page", "args": {"path": "/admin/fees"}}}

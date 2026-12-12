@@ -2,11 +2,53 @@
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ClipboardPaste } from "lucide-react";
-import { fmt, post, put, type Json } from "@/lib/api";
+import { del, fmt, patch, post, put, type Json } from "@/lib/api";
 import { useApi, useAsync } from "@/lib/hooks";
 import { Card, Field, Loading, Modal, Notice } from "@/components/ui";
 
 type Cell = { score: number | null; excused: boolean };
+const TYPES = ["quiz", "assignment", "lab", "midsem", "endsem", "project"];
+
+function AssessmentEditor({ oid, items, onClose, onChanged }: { oid: string; items: Json[]; onClose: () => void; onChanged: () => void }) {
+  const { busy, run } = useAsync();
+  const [rows, setRows] = useState<Json[]>(items.map((a) => ({ ...a })));
+  const [add, setAdd] = useState({ name: "", type: "quiz", max_marks: "10", weight_pct: "5" });
+  const total = rows.reduce((s, r) => s + Number(r.weight_pct || 0), 0);
+  const saveRow = async (r: Json) => {
+    if (await run(() => patch(`/api/faculty/courses/${oid}/assessments/${r.assessment_id}`, { name: r.name, type: r.type, max_marks: Number(r.max_marks), weight_pct: Number(r.weight_pct) }), "Assessment updated")) onChanged();
+  };
+  const remove = async (r: Json) => {
+    if (await run(() => del(`/api/faculty/courses/${oid}/assessments/${r.assessment_id}`), "Assessment removed")) { setRows(rows.filter((x) => x.assessment_id !== r.assessment_id)); onChanged(); }
+  };
+  const create = async () => {
+    const r = await run(() => post(`/api/faculty/courses/${oid}/assessments`, { ...add, max_marks: Number(add.max_marks), weight_pct: Number(add.weight_pct) }), "Assessment added");
+    if (r) { setRows([...rows, { assessment_id: r.assessment_id, ...add }]); setAdd({ name: "", type: "quiz", max_marks: "10", weight_pct: "5" }); onChanged(); }
+  };
+  return (
+    <Modal title="Assessments" onClose={onClose}>
+      <Notice tone={Math.abs(total - 100) < 0.01 ? "ok" : "warn"}>Weights add up to <span className="mono">{total}%</span>{Math.abs(total - 100) < 0.01 ? "." : " — they should total 100% before you publish."}</Notice>
+      <table className="t compact">
+        <thead><tr><th>Name</th><th>Type</th><th className="num">Max</th><th className="num">Weight %</th><th /></tr></thead>
+        <tbody>{rows.map((r, i) => (
+          <tr key={r.assessment_id}>
+            <td><input className="input" style={{ height: 30 }} value={r.name} onChange={(e) => setRows(rows.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} aria-label="Name" /></td>
+            <td><select className="input" style={{ height: 30 }} value={r.type} onChange={(e) => setRows(rows.map((x, j) => j === i ? { ...x, type: e.target.value } : x))} aria-label="Type">{TYPES.map((t) => <option key={t}>{t}</option>)}</select></td>
+            <td><input className="grid-input" value={r.max_marks} onChange={(e) => setRows(rows.map((x, j) => j === i ? { ...x, max_marks: e.target.value } : x))} aria-label="Max marks" /></td>
+            <td><input className="grid-input" value={r.weight_pct} onChange={(e) => setRows(rows.map((x, j) => j === i ? { ...x, weight_pct: e.target.value } : x))} aria-label="Weight" /></td>
+            <td><div className="row" style={{ flexWrap: "nowrap" }}><button className="btn sm" disabled={busy} onClick={() => saveRow(r)} type="button">Save</button><button className="btn sm ghost danger" disabled={busy} onClick={() => remove(r)} type="button">Delete</button></div></td>
+          </tr>))}</tbody>
+      </table>
+      <div className="row" style={{ alignItems: "flex-end" }}>
+        <Field label="New assessment"><input className="input" value={add.name} onChange={(e) => setAdd({ ...add, name: e.target.value })} placeholder="e.g. Quiz 3" /></Field>
+        <Field label="Type"><select className="input" value={add.type} onChange={(e) => setAdd({ ...add, type: e.target.value })}>{TYPES.map((t) => <option key={t}>{t}</option>)}</select></Field>
+        <Field label="Max"><input className="input mono" style={{ width: 70 }} value={add.max_marks} onChange={(e) => setAdd({ ...add, max_marks: e.target.value })} /></Field>
+        <Field label="Weight %"><input className="input mono" style={{ width: 70 }} value={add.weight_pct} onChange={(e) => setAdd({ ...add, weight_pct: e.target.value })} /></Field>
+        <button className="btn primary" disabled={busy || add.name.trim().length < 2} onClick={create} type="button">Add</button>
+      </div>
+      <p className="small muted">An assessment with recorded marks can't be deleted. Everything is locked while grades are published.</p>
+    </Modal>
+  );
+}
 
 /** Mirrors backend grading.weighted_total: absent = 0, excused leaves the denominator. */
 function weighted(asmts: Json[], cells: Record<number, Cell>, conducted: Set<number>) {
@@ -30,6 +72,7 @@ export default function Marks() {
   const [paste, setPaste] = useState(false);
   const [text, setText] = useState("");
   const [preview, setPreview] = useState<Json>(null);
+  const [editing, setEditing] = useState(false);
 
   useEffect(() => {
     if (data && active === null) {
@@ -68,7 +111,7 @@ export default function Marks() {
 
   return (
     <div className="stack">
-      <Card title="Assessments" actions={<span className="small muted">Weights add up to {data.assessments.reduce((s: number, a: Json) => s + a.weight_pct, 0)}%</span>}>
+      <Card title="Assessments" actions={<><span className="small muted">Weights add up to {data.assessments.reduce((s: number, a: Json) => s + a.weight_pct, 0)}%</span><button className="btn sm" onClick={() => setEditing(true)} type="button">Edit assessments</button></>}>
         <div className="row">
           {data.assessments.map((a: Json) => (
             <button key={a.assessment_id} className={`btn sm ${a.assessment_id === active ? "primary" : ""}`} onClick={() => setActive(a.assessment_id)} type="button">
@@ -124,6 +167,7 @@ export default function Marks() {
           <p className="small muted" style={{ padding: "10px 20px" }}>Type <span className="mono">EX</span> for excused (left out of the total) or leave blank for absent (counts as 0). Enter / arrow keys move down.</p>
         </Card>
       ) : null}
+      {editing ? <AssessmentEditor oid={id} items={data.assessments} onClose={() => setEditing(false)} onChanged={reload} /> : null}
       {paste && asm ? (
         <Modal title={`Paste marks · ${asm.name}`} onClose={() => { setPaste(false); setPreview(null); }}>
           {!preview ? (

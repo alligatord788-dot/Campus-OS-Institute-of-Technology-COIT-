@@ -119,3 +119,16 @@ def test_public_admissions(client):
     assert r["options"] and r["explanation"]["summary"]
     n = client.get("/api/public/admissions/neet?rank=20000").json()
     assert "options" in n
+
+
+def test_assessment_editor(faculty):
+    c = faculty.get("/api/faculty/courses").json()["courses"]
+    oid = next(x["offering_id"] for x in c if x["code"] == "CHL502")
+    r = faculty.post(f"/api/faculty/courses/{oid}/assessments", json={"name": "Surprise quiz", "type": "quiz", "max_marks": 10, "weight_pct": 5}).json()
+    assert r["weight_total"] == 105 and not r["weights_ok"]
+    assert faculty.patch(f"/api/faculty/courses/{oid}/assessments/{r['assessment_id']}",
+                         json={"name": "Surprise quiz", "type": "quiz", "max_marks": 20, "weight_pct": 5}).status_code == 200
+    d = faculty.delete(f"/api/faculty/courses/{oid}/assessments/{r['assessment_id']}").json()
+    assert d["weights_ok"]
+    first = faculty.get(f"/api/faculty/courses/{oid}/marks").json()["assessments"][0]
+    assert faculty.delete(f"/api/faculty/courses/{oid}/assessments/{first['assessment_id']}").status_code == 409

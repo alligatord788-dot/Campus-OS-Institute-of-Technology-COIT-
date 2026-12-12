@@ -90,7 +90,9 @@ def student_context(db: Session, student: Student, page: dict | None = None) -> 
     courses = []
     for o in current_offerings(db, student.id):
         f = forecast(db, student, o)
-        courses.append({"code": o.course.code, "title": o.course.title,
+        fg = A.published_grade(db, o.id, student.id)
+        courses.append({"code": o.course.code, "title": o.course.title, "offering_id": o.id,
+                        "grade": fg.grade_label if fg else None, "final_pct": fg.total_pct if fg else None,
                         "attendance_pct": f["features"]["attendance_pct"] if f else None,
                         "marks_pct": f["features"]["internal_pct"] if f else None,
                         "predicted_pct": f["predicted_pct"] if f else None, "band": f["band"] if f else None,

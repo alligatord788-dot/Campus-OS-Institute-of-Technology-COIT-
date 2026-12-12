@@ -51,14 +51,14 @@ export default function StudentHome() {
       <div className="grid g2">
         <Card title="My courses" actions={<Link className="btn sm ghost" href="/student/academics">Details</Link>}>
           <table className="t compact">
-            <thead><tr><th>Course</th><th className="num">Attendance</th><th className="num">Marks so far</th><th className="num">Forecast</th><th>Band</th></tr></thead>
+            <thead><tr><th>Course</th><th className="num">Attendance</th><th className="num">Marks so far</th><th className="num">Forecast / final</th><th>Status</th></tr></thead>
             <tbody>{data.courses.map((c: Json) => (
               <tr key={c.code}>
                 <td><strong>{c.code}</strong> <span className="small muted">{c.title}</span></td>
                 <td className="num" style={{ color: c.attendance_pct < 75 ? "var(--danger)" : undefined }}>{fmt.pct(c.attendance_pct)}</td>
                 <td className="num">{fmt.pct(c.marks_pct)}</td>
-                <td className="num">{fmt.pct(c.predicted_pct)}</td>
-                <td><BandChip band={c.band} /></td>
+                <td className="num">{c.grade ? fmt.pct(c.final_pct) : fmt.pct(c.predicted_pct)}</td>
+                <td>{c.grade ? <span className="chip ok">Grade {c.grade}</span> : <BandChip band={c.band} />}</td>
               </tr>))}</tbody>
           </table>
         </Card>

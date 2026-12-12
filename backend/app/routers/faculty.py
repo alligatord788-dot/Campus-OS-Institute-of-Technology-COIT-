@@ -80,7 +80,8 @@ def course_detail(oid: int, scope: Scope = Depends(fac), db: Session = Depends(g
     rows = []
     for s in roster:
         f = forecast(db, s, o, means)
-        rows.append({**A.student_label(s, cg.get(s.id)), "attendance_pct": att.get(s.id, {}).get("pct"),
+        fg = A.published_grade(db, o.id, s.id)
+        rows.append({**A.student_label(s, cg.get(s.id)), "attendance_pct": att.get(s.id, {}).get("pct"), "grade": fg.grade_label if fg else None,
                      "total_so_far": totals.get(s.id), "forecast": f["predicted_pct"] if f else None, "band": f["band"] if f else None,
                      "factors": f["factors"] if f else [], "model_version": f["model_version"] if f else None})
     order = {"at_risk": 0, "watch": 1, "on_track": 2, None: 3}
@@ -284,6 +285,68 @@ def save_scores(oid: int, aid: int, body: ScoresIn, scope: Scope = Depends(fac),
     audit(db, scope, "marks.save", "assessment", a.id, saved=saved)
     db.commit()
     return {"saved": saved, "errors": errors}
+
+
+class AssessmentIn(BaseModel):
+    name: str = Field(min_length=2, max_length=60)
+    type: str = Field("quiz", pattern="^(quiz|assignment|lab|midsem|endsem|project)$")
+    max_marks: float = Field(gt=0, le=500)
+    weight_pct: float = Field(gt=0, le=100)
+
+
+def _locked(db: Session, o: Offering) -> None:
+    curve = A.latest_curve(db, o.id)
+    if curve and curve.status == "published":
+        raise HTTPException(409, "Grades are published. Unpublish first to change assessments.")
+
+
+def _weight_note(db: Session, o: Offering) -> dict:
+    total = db.scalar(select(func.coalesce(func.sum(Assessment.weight_pct), 0)).where(Assessment.offering_id == o.id))
+    return {"weight_total": round(total, 2), "weights_ok": abs(total - 100) < 0.01}
+
+
+@router.post("/courses/{oid}/assessments")
+def add_assessment(oid: int, body: AssessmentIn, scope: Scope = Depends(fac), db: Session = Depends(get_db)) -> dict:
+    o = _offering(db, scope, oid)
+    _locked(db, o)
+    a = Assessment(offering_id=o.id, name=body.name.strip(), type=body.type, max_marks=body.max_marks, weight_pct=body.weight_pct)
+    db.add(a)
+    db.flush()
+    audit(db, scope, "assessment.create", "offering", o.id, name=a.name)
+    db.commit()
+    return {"assessment_id": a.id, **_weight_note(db, o)}
+
+
+@router.patch("/courses/{oid}/assessments/{aid}")
+def edit_assessment(oid: int, aid: int, body: AssessmentIn, scope: Scope = Depends(fac), db: Session = Depends(get_db)) -> dict:
+    o = _offering(db, scope, oid)
+    _locked(db, o)
+    a = db.get(Assessment, aid)
+    if a is None or a.offering_id != o.id:
+        raise NOT_FOUND
+    top = db.scalar(select(func.max(AssessmentScore.score)).where(AssessmentScore.assessment_id == a.id))
+    if top is not None and body.max_marks < top:
+        raise HTTPException(400, f"Max marks can't be below the highest recorded score ({top:g})")
+    a.name, a.type, a.max_marks, a.weight_pct = body.name.strip(), body.type, body.max_marks, body.weight_pct
+    audit(db, scope, "assessment.update", "assessment", a.id)
+    db.commit()
+    return {"assessment_id": a.id, **_weight_note(db, o)}
+
+
+@router.delete("/courses/{oid}/assessments/{aid}")
+def delete_assessment(oid: int, aid: int, scope: Scope = Depends(fac), db: Session = Depends(get_db)) -> dict:
+    o = _offering(db, scope, oid)
+    _locked(db, o)
+    a = db.get(Assessment, aid)
+    if a is None or a.offering_id != o.id:
+        raise NOT_FOUND
+    if db.scalar(select(func.count()).select_from(AssessmentScore).where(AssessmentScore.assessment_id == a.id, AssessmentScore.score.is_not(None))):
+        raise HTTPException(409, "This assessment already has marks; clear them before deleting it")
+    db.execute(delete(AssessmentScore).where(AssessmentScore.assessment_id == a.id))
+    db.delete(a)
+    audit(db, scope, "assessment.delete", "offering", o.id)
+    db.commit()
+    return _weight_note(db, o)
 
 
 class PasteIn(BaseModel):

@@ -25,6 +25,7 @@ from ..services import resume as RS
 from ..services.audit import activity, audit
 from ..services.skills import taxonomy
 from ..services.students import class_means, current_offerings, forecast, skill_vector, student_context
+from ..services.fmt import inr
 
 router = APIRouter(prefix="/api/student", tags=["student"])
 stu = require_role("student")
@@ -51,14 +52,14 @@ def home(scope: Scope = Depends(stu), db: Session = Depends(get_db)) -> dict:
     g.pop("heatmap")
     alerts = []
     for c in ctx["courses"]:
-        if c["band"] in ("at_risk", "watch"):
+        if c["band"] in ("at_risk", "watch") and not c["grade"]:
             alerts.append({"kind": "course", "text": f"{c['code']} forecast {c['predicted_pct']}% ({c['band'].replace('_', ' ')})",
                            "href": "/student/academics"})
         if c["attendance_pct"] is not None and c["attendance_pct"] < 75:
             alerts.append({"kind": "attendance", "text": f"{c['code']} attendance {c['attendance_pct']}% is below 75%",
                            "href": "/student/academics"})
     if inv and inv.status in ("overdue", "pending", "partially_waived") and FE.balance(inv) > 0:
-        alerts.append({"kind": "fees", "text": f"Fee balance ₹{FE.balance(inv):,.0f} ({inv.status.replace('_', ' ')}), due {inv.due_date:%d %b}",
+        alerts.append({"kind": "fees", "text": f"Fee balance {inr(FE.balance(inv))} ({inv.status.replace('_', ' ')}), due {inv.due_date:%d %b}",
                        "href": "/student/fees"})
     return {"profile": {k: ctx[k] for k in ("name", "department", "batch", "semester", "cgpa", "career_goal", "prep_level")},
             "roll_no": s.roll_no, "courses": ctx["courses"], "alerts": alerts, "opportunities": top,
@@ -496,7 +497,7 @@ def request_waiver(body: WaiverIn, scope: Scope = Depends(stu), db: Session = De
     if inv is None:
         raise HTTPException(400, "No invoice for the current term")
     if body.requested_amount > FE.balance(inv):
-        raise HTTPException(400, f"You can request at most the outstanding balance (₹{FE.balance(inv):,.0f})")
+        raise HTTPException(400, f"You can request at most the outstanding balance ({inr(FE.balance(inv))})")
     if db.scalar(select(FeeWaiver.id).where(FeeWaiver.student_id == s.id, FeeWaiver.term_id == term.id, FeeWaiver.status == "submitted")):
         raise HTTPException(409, "You already have a waiver request under review")
     w = FeeWaiver(student_id=s.id, term_id=term.id, type=body.type, requested_amount=round(body.requested_amount, 2),

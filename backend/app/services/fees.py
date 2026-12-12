@@ -18,6 +18,7 @@ from ..authz.scope import NOT_FOUND, Scope
 from ..models import FeeInvoice, FeePayment, FeeWaiver, Student
 from ..seed.catalog import INSTITUTE
 from .audit import activity, audit
+from .fmt import inr
 
 SIM_CHANNELS = {"sim_upi": "UPI", "sim_card": "CARD", "sim_challan": "CHLN"}
 OFFLINE_CHANNELS = {"offline_cash": "CASH", "offline_dd": "DD", "offline_neft": "NEFT"}
@@ -104,7 +105,7 @@ def record_offline(db: Session, scope: Scope, invoice_id: int, amount: float, ch
     if inv is None:
         raise NOT_FOUND
     if amount <= 0 or amount > balance(inv) + 0.01:
-        raise HTTPException(400, f"Amount must be between 1 and the balance (₹{balance(inv):,.0f})")
+        raise HTTPException(400, f"Amount must be between 1 and the balance ({inr(balance(inv))})")
     ref = (reference or "").strip()[:30] or _ref(channel)
     if db.scalar(select(FeePayment.id).where(FeePayment.reference == ref)):
         raise HTTPException(409, "A payment with this reference already exists")

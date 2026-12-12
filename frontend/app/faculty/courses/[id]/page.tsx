@@ -33,7 +33,7 @@ export default function CourseOverview() {
                   <td className="num">{s.cgpa?.toFixed(2) ?? "—"}</td>
                   <td className="num" style={{ color: s.attendance_pct < 75 ? "var(--danger)" : undefined }}>{fmt.pct(s.attendance_pct)}</td>
                   <td className="num">{fmt.pct(s.total_so_far)}</td><td className="num">{fmt.pct(s.forecast)}</td>
-                  <td><BandChip band={s.band} /></td>
+                  <td>{s.grade ? <span className="chip ok">Grade {s.grade}</span> : <BandChip band={s.band} />}</td>
                   <td className="small text-2">{neg ? `${neg.label} ${neg.value}${neg.unit} (class ${neg.reference}${neg.unit})` : "—"}</td>
                 </tr>
               );
