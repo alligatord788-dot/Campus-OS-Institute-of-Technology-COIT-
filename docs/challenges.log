@@ -1,0 +1,15 @@
+# Engineering log: problems hit during the build and how they were solved
+
+12 Dec 2026
+- Course codes collided once demo courses were renamed. Switched to a structured scheme {dept}{L|P}{semester}{index}, so codes are unique by construction.
+- Students failed to insert (NOT NULL program_id) because the program row had not been flushed. The seed now flushes parent rows before creating children.
+- The first synthetic history failed about 40% of students, which is unrealistic. The generative model (ability, difficulty, preparation, attendance) was re-tuned to a mean of 64.7%, SD 17.4 and about 6% fails, which keeps the at-risk class learnable without being trivial.
+- Extracting the MCC allotment PDFs ran out of memory on large files. Extraction now runs sequentially in 250-page chunks.
+- The JoSAA portal's forms are protected against scripted postbacks. The data was collected through the portal's own web form in a browser instead; no protection was bypassed.
+- JEE Advanced (IIT) and JEE Main (NIT/IIIT/GFTI) ranks are different scales, so mixing them gave nonsense. The admission engine now asks which exam a rank comes from.
+- Rank probabilities overflowed math.exp for far-away seats. The logistic input is clamped.
+- "Safe" lists were dominated by trivial options. Safe seats are now ordered by the most competitive seat the student still clears comfortably.
+- Gemini reports an invalid API key as HTTP 400, not 401, so bad keys were retried forever. The router now treats that response as an auth failure and disables the key.
+- Two NVIDIA catalogue models reached end of life (HTTP 410). Defaults were moved to models listed in the live catalogue, and IDs stay overridable in .env.
+- A browser cookie signed with an old secret caused a redirect loop between the route guard and the API's 401. The client now clears the session before sending the user to sign in.
+- Feedback summaries produced by the offline fallback were stored permanently. They are now refreshed automatically once a live provider is available.

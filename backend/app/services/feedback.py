@@ -85,17 +85,19 @@ def view(db: Session, offering: Offering, regenerate: bool = False) -> dict:
     dist = Counter(r.sentiment_label for r in rows)
     avg = {key: round(sum(r.ratings_json.get(key, 0) for r in rows) / n, 2) for key in RATING_KEYS}
     summ = db.scalar(select(FeedbackSummary).where(FeedbackSummary.offering_id == offering.id).order_by(FeedbackSummary.id.desc()))
-    if summ is None or summ.n_responses != n or regenerate:
+    # Regenerate when responses change, on request, or when the last summary was a fallback (keys may now exist).
+    if summ is None or summ.n_responses != n or regenerate or summ.degraded:
         comments = "\n".join(f"- {r.comment}" for r in rows if r.comment)
         res = get_router().generate(
             "feedback_summary",
             "You summarise anonymous course feedback for a professor. Be specific and kind. Paraphrase; never quote "
             "a comment verbatim and never guess who wrote it. Give at most 4 struggles, 4 appreciations, 3 concrete teaching suggestions.",
             f"Course: {offering.course.title}\nResponses: {n}\n" + data_block("comments", comments),
-            FeedbackSummaryOut, lambda: _fallback(rows, offering.course.title))
-        summ = FeedbackSummary(offering_id=offering.id, n_responses=n, summary_json=res.data.model_dump(),
-                               model=f"{res.provider}:{res.model}", degraded=res.degraded)
-        db.add(summ)
+            FeedbackSummaryOut, lambda: _fallback(rows, offering.course.title), cache=not regenerate)
+        if summ is None or summ.n_responses != n:
+            summ = FeedbackSummary(offering_id=offering.id, n_responses=n)
+            db.add(summ)
+        summ.summary_json, summ.model, summ.degraded = res.data.model_dump(), f"{res.provider}:{res.model}", res.degraded
         db.commit()
     return {"released": True, "n_responses": n, "min_k": k, "sentiment": dict(dist), "avg_ratings": avg,
             "summary": summ.summary_json, "summary_meta": {"model": summ.model, "degraded": summ.degraded},

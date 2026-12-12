@@ -107,3 +107,24 @@ def test_copilot_faculty_context_is_scoped(faculty, ids):
         scope = resolve_scope(db, Principal(user_id=me["user_id"], role="faculty", pid=me["profile_id"]))
         ctx = context_for(db, scope, None)
     assert ids["other_off"] not in {c["offering_id"] for c in ctx["courses"]}
+
+
+def test_copilot_student_context_is_scoped(student):
+    from app.authz.scope import Principal, resolve_scope
+    from app.db import SessionLocal
+    from app.services.copilot import context_for
+    me = student.get("/api/auth/me").json()
+    with SessionLocal() as db:
+        scope = resolve_scope(db, Principal(user_id=me["user_id"], role="student", pid=me["profile_id"]))
+        ctx = context_for(db, scope, {"label": "Home"})
+    assert ctx["name"] == me["name"]
+    text = str(ctx)
+    from app.models import Student, User
+    with SessionLocal() as db:
+        others = [u.name for u in db.query(User).filter(User.role == "student", User.id != me["user_id"]).limit(40)]
+    assert not any(o in text for o in others)
+
+
+def test_copilot_rejects_invented_actions(student):
+    r = student.post("/api/copilot/chat", json={"message": "open the admin audit page"}).json()
+    assert r.get("action") is None or r["action"]["args"]["path"].startswith("/student")
