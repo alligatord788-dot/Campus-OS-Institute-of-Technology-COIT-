@@ -9,17 +9,18 @@ def _norm(s: str) -> str:
 def match(student: dict, opp: dict) -> dict:
     """student: {skills: {skill: weight 0..1}, cgpa, department_code, batch_year}
     opp: {skills_required: [..], min_cgpa, eligible_departments: [codes], eligible_batches: [years]}"""
-    req = [_norm(s) for s in opp.get("skills_required", []) if s.strip()]
+    req_raw = [s.strip() for s in opp.get("skills_required", []) if s.strip()]
+    req = [_norm(s) for s in req_raw]
     have = {_norm(k): float(v) for k, v in student.get("skills", {}).items()}
     matched, missing = [], []
     got = 0.0
-    for r in req:
+    for raw, r in zip(req_raw, req):
         w = have.get(r, 0.0)
         if w == 0.0:  # partial credit for token overlap, e.g. "python" in "python for data"
             toks = set(r.split())
             w = max((0.5 * v for k, v in have.items() if toks & set(k.split())), default=0.0)
         got += min(1.0, w)
-        (matched if w >= 0.5 else missing).append(r)
+        (matched if w >= 0.5 else missing).append(raw)
     skill_fit = got / len(req) if req else 0.5
     cgpa = float(student.get("cgpa") or 0.0)
     min_cgpa = float(opp.get("min_cgpa") or 0.0)

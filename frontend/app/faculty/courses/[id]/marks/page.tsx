@@ -78,8 +78,8 @@ export default function Marks() {
         </div>
       </Card>
       {asm ? (
-        <Card className="flush" title={<div style={{ padding: "16px 20px 0" }}><h3>{asm.name}</h3><span className="small muted">Out of {asm.max_marks} · weight {asm.weight_pct}% · {asm.held_on ? `held ${fmt.date(asm.held_on)}` : "not held yet"}</span></div>}
-          actions={<div className="row" style={{ padding: "16px 20px 0" }}>
+        <Card className="flush" title={<div><h3>{asm.name}</h3><span className="small muted">Out of {asm.max_marks} · weight {asm.weight_pct}% · {asm.held_on ? `held ${fmt.date(asm.held_on)}` : "not held yet"}</span></div>}
+          actions={<div className="row">
             <button className="btn" onClick={() => setPaste(true)} type="button"><ClipboardPaste size={16} />Paste from Excel</button>
             <button className="btn primary" onClick={save} disabled={busy || !dirty || invalid} type="button">Save {asm.name}</button></div>}>
           {invalid ? <div style={{ padding: "0 20px 10px" }}><Notice tone="danger">Some marks are outside 0–{asm.max_marks}. Fix the highlighted cells to save.</Notice></div> : null}

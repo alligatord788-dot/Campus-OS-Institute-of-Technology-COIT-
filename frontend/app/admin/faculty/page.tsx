@@ -33,7 +33,7 @@ export default function FacultyCourses() {
           </Card>
         ))}
       </div>
-      <Card className="flush" title={<h3 style={{ padding: "16px 20px 0" }}>Offerings</h3>}>
+      <Card className="flush" title={<h3>Offerings</h3>}>
         <table className="t compact">
           <thead><tr><th>Course</th><th className="num">Sem</th><th className="num">Students</th><th>Faculty</th><th>Assign</th></tr></thead>
           <tbody>{offs.offerings.map((o: Json) => (

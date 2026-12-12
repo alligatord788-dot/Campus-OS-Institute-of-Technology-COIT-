@@ -10,7 +10,7 @@ export default function Students() {
   const [batch, setBatch] = useState("");
   const [q, setQ] = useState("");
   const [query, setQuery] = useState("");
-  const { data, error } = useApi<Json>(`/api/admin/students?dept=${dept}&batch=${batch}&q=${encodeURIComponent(query)}`, [dept, batch, query]);
+  const { data, error } = useApi<Json>(`/api/admin/students?${new URLSearchParams(Object.entries({ dept, batch, q: query }).filter(([, v]) => v)).toString()}`, [dept, batch, query]);
   return (
     <>
       <PageHead title="Students" sub="Master directory. Open a student for their academic profile, forecasts and fees." />

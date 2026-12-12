@@ -21,7 +21,7 @@ export default function CourseOverview() {
         <Stat label="Class attendance" value={fmt.pct(data.class_means.attendance_pct)} />
         <Stat label="Assessments done" value={`${data.assessments_conducted}/${data.assessments_total}`} hint="Forecasts sharpen as marks come in" />
       </div>
-      <Card className="flush" title={<div style={{ padding: "16px 20px 0" }}><Tabs value={filter} onChange={setFilter} items={[{ value: "attention", label: "Needs attention" }, { value: "all", label: `All ${data.students.length}` }]} /></div>}>
+      <Card className="flush" title={<div><Tabs value={filter} onChange={setFilter} items={[{ value: "attention", label: "Needs attention" }, { value: "all", label: `All ${data.students.length}` }]} /></div>}>
         <div className="table-wrap">
           <table className="t compact">
             <thead><tr><th>Student</th><th className="num">CGPA</th><th className="num">Attendance</th><th className="num">So far</th><th className="num">Forecast</th><th>Band</th><th>Main reason</th></tr></thead>

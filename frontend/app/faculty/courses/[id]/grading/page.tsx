@@ -97,8 +97,8 @@ export default function Grading() {
           <div className="row" style={{ marginTop: 8 }}>{Object.entries(state.distribution).map(([g, n]) => <span key={g} className={`chip ${g === "F" ? "risk" : "outline"}`}>{g}: <span className="mono">{n as number}</span></span>)}</div>
         </Card>
       </div>
-      <Card className="flush" title={<h3 style={{ padding: "16px 20px 0" }}>Grade sheet</h3>}
-        actions={<div className="row" style={{ padding: "16px 20px 0" }}>
+      <Card className="flush" title={<h3>Grade sheet</h3>}
+        actions={<div className="row">
           <a className="btn sm" href={`/api/faculty/courses/${id}/grades.csv`}><Download size={14} />CSV</a>
           <a className="btn sm" href={`/api/faculty/courses/${id}/grades.pdf`}><Download size={14} />PDF</a>
           {published ? <button className="btn sm" onClick={unpublish} disabled={busy} type="button">Unpublish</button>

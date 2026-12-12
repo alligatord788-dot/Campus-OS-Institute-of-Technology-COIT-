@@ -220,3 +220,11 @@ ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column;
   transition: border-color 120ms var(--ease), transform 120ms var(--ease); }
 .role-card:hover { border-color: var(--primary); }
 .watermark { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+
+/* ---------- fixes from visual QA ---------- */
+.card.flush > .card-head { padding: 16px 20px 0; }
+table.t th.num { font-family: var(--font-sans); font-weight: 600; }
+.shell { background: linear-gradient(to right, var(--surface-1) 240px, var(--bg) 240px); }
+.shell > .rail { border-right: 1px solid var(--border); }
+.main { background: var(--bg); }
+@media (max-width: 820px) { .shell { background: var(--bg); } }

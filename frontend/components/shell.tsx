@@ -115,7 +115,9 @@ function ShellInner({ role, children }: { role: "student" | "faculty" | "admin";
   const { me } = useMe();
   const [open, setOpen] = useState(false);
   const groups = NAV[role];
-  const current = groups.flatMap((g) => g.items).filter((i) => isActive(pathname, i.href)).sort((a, b) => b.href.length - a.href.length)[0];
+  const items = groups.flatMap((g) => g.items);
+  const current = items.filter((i) => isActive(pathname, i.href)).sort((a, b) => b.href.length - a.href.length)[0]
+    ?? items.find((i) => pathname.startsWith(i.href + "/"));
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

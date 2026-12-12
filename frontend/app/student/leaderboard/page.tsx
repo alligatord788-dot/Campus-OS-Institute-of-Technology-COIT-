@@ -30,7 +30,7 @@ export default function Progress() {
         <div className="row small muted" style={{ marginTop: 8 }}>Less {[0, 1, 2, 3, 4].map((l) => <span key={l} className="heatmap" style={{ display: "inline-grid", gridTemplateRows: "11px" }}><i data-l={l} /></span>)} More</div>
       </Card>
       <div className="grid g3">
-        <Card className="span2 flush" title={<div style={{ padding: "16px 20px 0" }}><Tabs value={scope} onChange={setScope} items={[{ value: "department", label: "Department" }, { value: "campus", label: "Campus" }]} /></div>}>
+        <Card className="span2 flush" title={<div><Tabs value={scope} onChange={setScope} items={[{ value: "department", label: "Department" }, { value: "campus", label: "Campus" }]} /></div>}>
           <table className="t compact">
             <thead><tr><th className="num">#</th><th>Student</th><th>Dept</th><th>Rank</th><th className="num">Rating</th><th className="num">XP</th></tr></thead>
             <tbody>{board.map((r: Json) => (
