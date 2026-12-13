@@ -132,6 +132,14 @@ FOCUS_TASKS = {
 }
 
 
+def _soft(t: str) -> str:
+    """Lower-case the first word for use mid-sentence, but keep acronyms such as SQL, DSA or CTEs."""
+    first, _, rest = t.partition(" ")
+    if sum(ch.isupper() for ch in first) > 1:
+        return t
+    return first[:1].lower() + first[1:] + ((" " + rest) if rest else "")
+
+
 def custom_plan(goal: str, topics: list[str], days: int, hours_per_week: int, focus: list[str], level: str,
                 notes: str, resources: dict[str, list[dict]]) -> tuple[dict, dict]:
     focus = [f for f in focus if f in FOCUS_TASKS] or ["theory", "practice"]
@@ -149,7 +157,7 @@ def custom_plan(goal: str, topics: list[str], days: int, hours_per_week: int, fo
                 break
             span = f"{unit} {start}" if start == end else f"{unit}s {start}–{end}"
             items.append({"title": f"{span}: {t}", "focus": t,
-                          "tasks": [FOCUS_TASKS[f].format(t=t.lower(), n=n_problems) for f in focus][:4],
+                          "tasks": [FOCUS_TASKS[f].format(t=_soft(t), n=n_problems) for f in focus][:4],
                           "resources": resources.get(t, [])})
             start = end + 1
         quiz = _quiz_from_topics(topics, goal) if "quiz" in focus else []

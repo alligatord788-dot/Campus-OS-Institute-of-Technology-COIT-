@@ -469,3 +469,27 @@ button.card.stat:hover { border-color: var(--primary); }
 table.t tr.clickable { cursor: pointer; }
 a.card.stat .label { display: flex; justify-content: space-between; align-items: center; }
 .card[id], h2[id] { scroll-margin-top: 80px; }
+.dropzone { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 22px 14px; cursor: pointer;
+  border: 1.5px dashed var(--border-strong); border-radius: var(--r-card); background: var(--surface-sunken); color: var(--text-2); }
+.dropzone:hover, .dropzone:focus-within { border-color: var(--primary); color: var(--primary); }
+.card h3 { display: flex; align-items: center; gap: 8px; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.plan-card { display: flex; flex-direction: column; gap: 8px; min-height: 190px; }
+.plan-card h3 { font-size: 20px; line-height: 26px; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.steps > li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.step-no { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--primary); color: var(--primary); display: grid; place-items: center; font-size: 18px; font-weight: 600; }
+.tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+input[type="range"] { accent-color: var(--primary); width: 100%; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
+.spin { animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+.rec-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--danger); }
+.rec-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--danger); animation: blink 1s infinite; }
+.score-hero { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px; align-items: center; border-top: 3px solid var(--primary); }
+.score-main { display: flex; flex-direction: column; gap: 4px; }
+.score-big { font-size: 64px; line-height: 64px; font-weight: 500; letter-spacing: -0.02em; }
+.score-big small { font-size: 22px; color: var(--text-muted); }
+.score-areas { display: flex; flex-direction: column; gap: 10px; }
+.area-row { display: flex; flex-direction: column; gap: 4px; }
+table.rules th, table.rules td { padding: 5px 8px; font-size: 12.5px; }
+@media (max-width: 820px) { .score-hero { grid-template-columns: 1fr; } }

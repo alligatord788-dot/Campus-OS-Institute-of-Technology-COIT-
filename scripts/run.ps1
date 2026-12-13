@@ -10,6 +10,23 @@ if (-not (Get-Command pnpm -ErrorAction SilentlyContinue)) {
   if (Test-Path (Join-Path $npmBin "pnpm.cmd")) { $env:Path += ";$npmBin" } else { Write-Host "pnpm not found. Run scripts\setup.cmd again." -ForegroundColor Red; exit 1 }
 }
 
+# Install anything new since the last run (package lists change between versions).
+$stamp = Join-Path $root "frontend\node_modules\.campus-lock"
+$lock = Join-Path $root "frontend\pnpm-lock.yaml"
+$lockHash = (Get-FileHash $lock).Hash
+if (-not (Test-Path $stamp) -or (Get-Content $stamp -ErrorAction SilentlyContinue) -ne $lockHash) {
+  Write-Host "Updating frontend packages..."
+  Push-Location (Join-Path $root "frontend"); pnpm install --frozen-lockfile; $ok = $LASTEXITCODE -eq 0; Pop-Location
+  if ($ok) { Set-Content -Path $stamp -Value $lockHash } else { Write-Host "pnpm install failed - see the messages above." -ForegroundColor Red; exit 1 }
+}
+$reqStamp = Join-Path $root "backend\.venv\.campus-req"
+$reqHash = (Get-FileHash (Join-Path $root "backend\requirements.txt")).Hash
+if (-not (Test-Path $reqStamp) -or (Get-Content $reqStamp -ErrorAction SilentlyContinue) -ne $reqHash) {
+  Write-Host "Updating Python packages..."
+  & $venvPy -m pip install -q -r (Join-Path $root "backend\requirements.txt")
+  if ($LASTEXITCODE -eq 0) { Set-Content -Path $reqStamp -Value $reqHash } else { Write-Host "pip install failed - see the messages above." -ForegroundColor Red; exit 1 }
+}
+
 Start-Process powershell -ArgumentList "-NoExit", "-Command", "`$host.UI.RawUI.WindowTitle='Campus OS API'; Set-Location '$root\backend'; & '$venvPy' -m uvicorn app.main:app --reload --port 8000"
 Start-Process powershell -ArgumentList "-NoExit", "-Command", "`$host.UI.RawUI.WindowTitle='Campus OS Web'; `$env:NEXT_TELEMETRY_DISABLED='1'; `$env:Path='$env:Path'; Set-Location '$root\frontend'; pnpm dev"
 

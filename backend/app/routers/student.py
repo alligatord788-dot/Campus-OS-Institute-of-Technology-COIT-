@@ -340,6 +340,17 @@ def learning_custom(body: CustomIn, scope: Scope = Depends(stu), db: Session = D
     return _save_path(db, s, "short" if body.days <= 30 else "long", goal, plan, meta, target_offering_id=target)
 
 
+@router.get("/learning/{path_id}")
+def learning_one(path_id: int, scope: Scope = Depends(stu), db: Session = Depends(get_db)) -> dict:
+    lp = db.get(LearningPath, path_id)
+    if lp is None or lp.student_id != scope.principal.pid:
+        raise NOT_FOUND
+    best = db.scalar(select(QuizAttempt.score_pct).where(QuizAttempt.path_id == lp.id).order_by(QuizAttempt.score_pct.desc()))
+    course = db.get(Offering, lp.target_offering_id).course.code if lp.target_offering_id else None
+    return {"path_id": lp.id, "horizon": lp.horizon, "goal": lp.goal, "created_at": lp.created_at.isoformat(), "best_quiz": best,
+            "course_code": course, **lp.plan_json}
+
+
 @router.delete("/learning/{path_id}")
 def delete_path(path_id: int, scope: Scope = Depends(stu), db: Session = Depends(get_db)) -> dict:
     lp = db.get(LearningPath, path_id)

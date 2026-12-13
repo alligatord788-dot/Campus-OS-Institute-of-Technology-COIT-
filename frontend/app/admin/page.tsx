@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { fmt, type Json } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
-import { Card, ErrorState, Loading, PageHead, Stat } from "@/components/ui";
+import { Card, ErrorState, Loading, PageHead } from "@/components/ui";
 
 const tip = { background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 10 };
 
@@ -18,10 +18,11 @@ export default function AdminOverview() {
     <>
       <PageHead title="Institute overview" sub={`Term ${data.term} · live from the database and the champion forecast model`} />
       <div className="grid g4">
-        <Stat label="Students" value={students} hint={`${data.departments.length} departments`} />
-        <Stat label="Fee collection" value={fmt.pct(data.collection_pct)} hint={<Link href="/admin/fees">{data.fees.overdue?.count ?? 0} overdue invoices</Link>} tone={data.fees.overdue?.count ? "accent" : undefined} />
-        <Stat label="High-risk enrolments" value={risk} tone={risk ? "danger" : undefined} hint="Course-level forecasts below 40%" />
-        <Stat label="Needs a decision" value={data.pending_verifications + data.pending_waivers} hint={`${data.pending_verifications} payments to verify · ${data.pending_waivers} waivers`} />
+        <Link className="card stat pad-s" href="/admin/students"><span className="label">Students</span><div className="value">{students}</div><div className="hint">{data.departments.length} departments · open the directory</div></Link>
+        <Link className="card stat pad-s" href="/admin/fees"><span className="label">Fee collection</span><div className="value" style={{ color: data.fees.overdue?.count ? "var(--accent)" : undefined }}>{fmt.pct(data.collection_pct)}</div><div className="hint">{data.fees.overdue?.count ?? 0} overdue invoices</div></Link>
+        <Link className="card stat pad-s" href="/admin/students"><span className="label">High-risk enrolments</span><div className="value" style={{ color: risk ? "var(--danger)" : undefined }}>{risk}</div><div className="hint">Course-level forecasts below 40%</div></Link>
+        <div className="card stat pad-s"><span className="label">Needs a decision</span><div className="value">{data.pending_verifications + data.pending_waivers + (data.pending_activities ?? 0)}</div>
+          <div className="hint"><Link href="/admin/fees">{data.pending_verifications} payments</Link> · <Link href="/admin/fees">{data.pending_waivers} waivers</Link> · <Link href="/admin/activities">{data.pending_activities ?? 0} achievement claims</Link></div></div>
       </div>
       <div className="grid g2">
         <Card title="Academic risk by department">

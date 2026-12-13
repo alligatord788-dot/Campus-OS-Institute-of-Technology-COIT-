@@ -5,7 +5,7 @@ import type { Json } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import { Card, Empty } from "@/components/ui";
 
-const TABS = [["", "Students & risk"], ["/attendance", "Attendance"], ["/marks", "Marks"], ["/grading", "Grading"], ["/feedback", "Feedback"]];
+const TABS = [["", "Students & risk"], ["/attendance", "Attendance"], ["/marks", "Marks"], ["/materials", "Study materials"], ["/grading", "Grading"], ["/feedback", "Feedback"]];
 
 export default function CourseLayout({ children }: { children: React.ReactNode }) {
   const { id } = useParams<{ id: string }>();

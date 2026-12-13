@@ -130,8 +130,9 @@ export function StudyChat({ scope, refId, title, starters, onOpenMaterial, onClo
         {msgs.length === 0 && !busy ? (
           <div className="study-empty">
             <p className="serif" style={{ fontSize: 20 }}>Study {title}</p>
-            <p className="small text-2">Ask anything about the course. Answers come from your course materials first and cite them;
-              when the materials don&apos;t cover it, the tutor can search the web.</p>
+            <p className="small text-2">{scope === "course"
+              ? "Ask anything about the course. Answers come from your course materials first and cite them; when the materials don't cover it, the tutor can search the web."
+              : "Ask anything about this plan: explanations, worked examples or a quick quiz. The tutor can search the web for up-to-date answers."}</p>
             <div className="stack tight" style={{ marginTop: 8 }}>
               {starters.map((s) => <button key={s} className="starter" onClick={() => send(s)} type="button">{s}</button>)}
             </div>

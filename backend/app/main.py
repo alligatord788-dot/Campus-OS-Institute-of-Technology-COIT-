@@ -17,9 +17,28 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message
 log = logging.getLogger("campus_os")
 
 
+SCHEMA_MARKERS = {"courses": "prerequisites_json", "campus_activities": "points", "course_materials": "text"}
+
+
+def _schema_outdated() -> bool:
+    """True when the database was created by an older version (a table or column this version needs is missing)."""
+    from sqlalchemy import inspect
+    insp = inspect(engine)
+    tables = set(insp.get_table_names())
+    if "users" not in tables:
+        return False
+    for table, column in SCHEMA_MARKERS.items():
+        if table not in tables or column not in {c["name"] for c in insp.get_columns(table)}:
+            return True
+    return False
+
+
 def init_db() -> None:
     from .ml import pipeline
     from .seed.seed import reset_and_seed
+    if _schema_outdated():
+        log.info("Database comes from an older version: rebuilding it with fresh sample data")
+        reset_and_seed()
     Base.metadata.create_all(engine)
     with SessionLocal() as db:
         if db.scalar(select(User.id).limit(1)) is None:

@@ -1,99 +1,139 @@
 "use client";
-import { useState } from "react";
-import { ExternalLink } from "lucide-react";
-import { fmt, post, type Json } from "@/lib/api";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { MessagesSquare, Trash2, Wand2 } from "lucide-react";
+import { del, fmt, post, type Json } from "@/lib/api";
 import { useApi, useAsync } from "@/lib/hooks";
-import { AiMeta, Card, Empty, ErrorState, Field, Loading, PageHead } from "@/components/ui";
+import { AiMeta, Card, Empty, ErrorState, Field, Loading, PageHead, Tabs } from "@/components/ui";
 
-function Quiz({ path, onDone }: { path: Json; onDone: () => void }) {
-  const [ans, setAns] = useState<number[]>(path.quiz.map(() => -1));
-  const [res, setRes] = useState<Json>(null);
-  const { busy, run } = useAsync();
-  const submit = async () => { const r = await run(() => post(`/api/student/learning/${path.path_id}/quiz`, { answers: ans })); if (r) { setRes(r); onDone(); } };
-  return (
-    <div className="stack">
-      {path.quiz.map((q: Json, i: number) => (
-        <fieldset key={i} className="stack tight" style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend style={{ fontWeight: 600, marginBottom: 6 }}>{i + 1}. {q.question}</legend>
-          {q.options.map((o: string, j: number) => {
-            const right = res && j === q.answer_index;
-            const wrong = res && ans[i] === j && j !== q.answer_index;
-            return (
-              <label key={j} className="row small" style={{ flexWrap: "nowrap", padding: "4px 8px", borderRadius: 8, background: right ? "var(--success-soft)" : wrong ? "var(--danger-soft)" : undefined }}>
-                <input type="radio" name={`q${path.path_id}-${i}`} checked={ans[i] === j} disabled={!!res} onChange={() => setAns(ans.map((a, k) => (k === i ? j : a)))} />{o}
-              </label>
-            );
-          })}
-          {res && q.explanation ? <span className="small muted">{q.explanation}</span> : null}
-        </fieldset>
-      ))}
-      {res ? <div className="notice ok">You scored <strong className="mono">{res.score_pct}%</strong> ({res.correct}/{res.total}). Rating now <span className="mono">{Math.round(res.rating)}</span>.</div>
-        : <div className="row"><button className="btn primary" disabled={busy || ans.includes(-1)} onClick={submit} type="button">Submit quiz</button></div>}
-    </div>
-  );
-}
+const LENGTHS = [7, 14, 30, 60];
 
 export default function Learning() {
+  const router = useRouter();
   const { data, error, reload } = useApi<Json>("/api/student/learning");
-  const { data: acad } = useApi<Json>("/api/student/academics");
+  const { data: opts } = useApi<Json>("/api/student/learning/options");
   const { data: car } = useApi<Json>("/api/student/careers");
   const { busy, run } = useAsync();
-  const [course, setCourse] = useState("");
+  const [goal, setGoal] = useState<"course" | "track" | "topic">("course");
+  const [offering, setOffering] = useState("");
+  const [track, setTrack] = useState("SQL");
+  const [topic, setTopic] = useState("");
+  const [picked, setPicked] = useState<string[]>([]);
+  const [days, setDays] = useState(14);
+  const [hours, setHours] = useState(8);
+  const [focus, setFocus] = useState<string[]>(["theory", "practice"]);
+  const [level, setLevel] = useState("intermediate");
+  const [notes, setNotes] = useState("");
   const [role, setRole] = useState("");
-  const [open, setOpen] = useState<number | null>(null);
-  if (error) return <ErrorState error={error} />;
 
-  const short = async () => { if (await run(() => post("/api/student/learning/short", { offering_id: Number(course) }), "Short plan created")) reload(); };
-  const long = async () => { if (await run(() => post("/api/student/learning/long", { role_id: role }), "Learning path created")) reload(); };
-  const weak = acad?.current?.filter((c: Json) => c.forecast && c.forecast.band !== "on_track") ?? [];
+  const topics: string[] = useMemo(() => {
+    if (!opts) return [];
+    if (goal === "course") return opts.courses.find((c: Json) => String(c.offering_id) === offering)?.topics ?? [];
+    if (goal === "track") return opts.tracks.find((t: Json) => t.name === track)?.topics ?? [];
+    return [];
+  }, [opts, goal, offering, track]);
+  useEffect(() => { setPicked(topics); }, [topics]);
+  useEffect(() => { if (opts?.courses?.length && !offering) setOffering(String(opts.courses[0].offering_id)); }, [opts, offering]);
+
+  if (error) return <ErrorState error={error} />;
+  const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
+
+  const create = async () => {
+    const body: Json = { goal_type: goal, days, hours_per_week: hours, focus, level, notes, subtopics: goal === "topic" ? [] : picked };
+    if (goal === "course") body.offering_id = Number(offering);
+    if (goal === "track") body.track = track;
+    if (goal === "topic") body.topic = topic;
+    const r = await run(() => post<Json>("/api/student/learning/custom", body), "Your plan is ready");
+    if (r) router.push(`/student/learning/${r.path_id}`);
+  };
+  const long = async () => { const r = await run(() => post<Json>("/api/student/learning/long", { role_id: role }), "Path created"); if (r) router.push(`/student/learning/${r.path_id}`); };
+  const remove = async (p: Json) => { if (window.confirm(`Delete the plan “${p.title}”?`) && await run(() => del(`/api/student/learning/${p.path_id}`), "Plan deleted")) reload(); };
+  const ready = focus.length > 0 && (goal === "topic" ? topic.trim().length >= 2 : picked.length > 0 && (goal !== "course" || !!offering));
 
   return (
     <>
-      <PageHead title="Learning paths" sub="Short sprints for a weak course or an opening, and longer roadmaps for a target role." />
-      <div className="grid g2">
-        <Card title="Short term: revise a course">
+      <PageHead title="Learning paths" sub="Make a plan that fits your goal and your time: revise a course for the exam, prepare SQL or DSA for an online test, or learn anything new." />
+      <div className="grid g3" style={{ alignItems: "start" }}>
+        <Card className="span2" title={<h3><Wand2 size={17} aria-hidden /> Build your plan</h3>}>
           <div className="stack">
-            {weak.length ? <p className="small text-2">Suggested: {weak.map((c: Json) => `${c.code} (forecast ${c.forecast.predicted_pct}%)`).join(", ")}</p> : null}
-            <div className="row" style={{ flexWrap: "nowrap" }}>
-              <select className="input" value={course} onChange={(e) => setCourse(e.target.value)} aria-label="Course">
-                <option value="">Choose a course…</option>{acad?.current?.map((c: Json) => <option key={c.offering_id} value={c.offering_id}>{c.code} · {c.title}</option>)}</select>
-              <button className="btn primary" disabled={busy || !course} onClick={short} type="button">Create plan + quiz</button>
-            </div>
-          </div>
-        </Card>
-        <Card title="Long term: prepare for a role">
-          <div className="row" style={{ flexWrap: "nowrap" }}>
-            <select className="input" value={role} onChange={(e) => setRole(e.target.value)} aria-label="Role">
-              <option value="">Choose a role…</option>{car?.roles?.map((r: Json) => <option key={r.role_id} value={r.role_id}>{r.title} ({r.fit_pct}% fit)</option>)}</select>
-            <button className="btn primary" disabled={busy || !role} onClick={long} type="button">Create 8-week path</button>
-          </div>
-        </Card>
-      </div>
-      {!data ? <Loading /> : data.paths.length === 0 ? <Card><Empty title="No plans yet" line="Create a short plan for a course or a long path for a role." /></Card> : (
-        data.paths.map((p: Json, idx: number) => {
-          const expanded = open === p.path_id || (open === null && idx === 0);
-          return (
-            <Card key={p.path_id} title={<div><h3>{p.title}</h3><span className="small muted">{p.horizon === "short" ? "Short term" : "Long term"} · {fmt.date(p.created_at)}{p.best_quiz !== null && p.best_quiz !== undefined ? ` · best quiz ${p.best_quiz}%` : ""}</span></div>}
-              actions={<><AiMeta ai={p.ai} /><button className="btn sm ghost" onClick={() => setOpen(expanded ? -1 : p.path_id)} type="button">{expanded ? "Hide" : "Open"}</button></>}>
-              <p className="text-2">{p.summary}</p>
-              {expanded ? (
-                <div className="stack" style={{ marginTop: 12 }}>
-                  <ol className="list" style={{ paddingLeft: 0 }}>
-                    {p.items.map((it: Json, i: number) => (
-                      <li key={i} className="stack tight">
-                        <strong>{it.title}</strong>
-                        <ul className="plain small">{it.tasks.map((t: string) => <li key={t}>{t}</li>)}</ul>
-                        {it.resources?.length ? <div className="row small">{it.resources.map((r: Json) => (
-                          <a key={r.url} className="chip outline" href={r.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={12} />{r.title}{r.hours ? ` · ${r.hours}h` : ""}</a>))}</div> : null}
-                      </li>
-                    ))}
-                  </ol>
-                  {p.quiz?.length ? <Field label="Check your understanding"><Quiz path={p} onDone={reload} /></Field> : null}
+            <Tabs value={goal} onChange={setGoal} items={[{ value: "course", label: "A course I'm taking" }, { value: "track", label: "Placement prep" }, { value: "topic", label: "Something else" }]} />
+            {goal === "course" ? (
+              <Field label="Course"><select className="input" value={offering} onChange={(e) => setOffering(e.target.value)}>
+                {opts?.courses?.map((c: Json) => <option key={c.offering_id} value={c.offering_id}>{c.code} · {c.title}</option>)}</select></Field>
+            ) : goal === "track" ? (
+              <Field label="Track"><select className="input" value={track} onChange={(e) => setTrack(e.target.value)}>
+                {opts?.tracks?.map((t: Json) => <option key={t.name}>{t.name}</option>)}</select></Field>
+            ) : (
+              <Field label="What do you want to learn?" hint="For example: Power BI, GATE thermodynamics, ANSYS Fluent basics">
+                <input className="input" value={topic} onChange={(e) => setTopic(e.target.value)} maxLength={120} /></Field>
+            )}
+            {topics.length ? (
+              <Field label="Topics to cover" hint="Untick what you already know.">
+                <div className="row">{topics.map((t) => (
+                  <button key={t} type="button" className={`chip ${picked.includes(t) ? "primary" : "outline"}`} style={{ cursor: "pointer" }} aria-pressed={picked.includes(t)} onClick={() => setPicked(toggle(picked, t))}>{t}</button>))}</div>
+              </Field>
+            ) : null}
+            <div className="grid g2">
+              <Field label="How long?">
+                <div className="row">
+                  {LENGTHS.map((d) => <button key={d} type="button" className={`chip ${days === d ? "primary" : "outline"}`} style={{ cursor: "pointer" }} aria-pressed={days === d} onClick={() => setDays(d)}>{d} days</button>)}
+                  <input className="input" style={{ width: 80, height: 28 }} inputMode="numeric" aria-label="Custom number of days" value={days} onChange={(e) => setDays(Math.max(3, Math.min(120, Number(e.target.value.replace(/\D/g, "")) || 3)))} />
                 </div>
-              ) : null}
-            </Card>
-          );
-        })
+              </Field>
+              <Field label={`Time you can give: ${hours} hours a week`}>
+                <input type="range" min={1} max={40} value={hours} onChange={(e) => setHours(Number(e.target.value))} aria-label="Hours per week" />
+              </Field>
+            </div>
+            <Field label="What should the plan focus on?">
+              <div className="row">{opts?.focus?.map((f: Json) => (
+                <button key={f.id} type="button" className={`chip ${focus.includes(f.id) ? "primary" : "outline"}`} style={{ cursor: "pointer" }} aria-pressed={focus.includes(f.id)} onClick={() => setFocus(toggle(focus, f.id))}>{f.label}</button>))}</div>
+            </Field>
+            <div className="grid g2">
+              <Field label="Your level"><select className="input" value={level} onChange={(e) => setLevel(e.target.value)}>
+                <option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></Field>
+              <Field label="Anything else? (optional)"><input className="input" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={400} placeholder="e.g. exam on 16 Dec, weak in numericals" /></Field>
+            </div>
+            <div className="row"><button className="btn primary lg" disabled={busy || !ready} onClick={create} type="button">{busy ? "Making your plan…" : "Make my plan"}</button></div>
+          </div>
+        </Card>
+        <div className="stack">
+          <Card title="Prepare for a role">
+            <p className="small text-2" style={{ marginBottom: 10 }}>An 8-week path that closes the skill gaps between your profile and a career.</p>
+            <div className="stack tight">
+              <select className="input" value={role} onChange={(e) => setRole(e.target.value)} aria-label="Role">
+                <option value="">Choose a role…</option>{car?.roles?.map((r: Json) => <option key={r.role_id} value={r.role_id}>{r.title} ({r.fit_pct}% fit)</option>)}</select>
+              <button className="btn" disabled={busy || !role} onClick={long} type="button">Create role path</button>
+            </div>
+          </Card>
+          <Card title="How plans work">
+            <ul className="plain small text-2">
+              <li>Each plan has its own study chat that knows your goal.</li>
+              <li>Course plans can answer from your course materials.</li>
+              <li>Tick tasks as you go; quizzes add to your study streak.</li>
+            </ul>
+          </Card>
+        </div>
+      </div>
+
+      <h2 style={{ marginTop: 8 }}>Your plans</h2>
+      {!data ? <Loading /> : data.paths.length === 0 ? <Card><Empty title="No plans yet" line="Build your first plan above." /></Card> : (
+        <div className="plan-grid">
+          {data.paths.map((p: Json) => (
+            <article key={p.path_id} className="card plan-card">
+              <p className="small muted">{p.settings ? `${p.settings.days} days · ${p.settings.hours_per_week} h/week` : p.horizon === "short" ? "Short plan" : "8-week path"} · {fmt.date(p.created_at)}</p>
+              <h3 className="serif">{p.title}</h3>
+              <p className="small text-2">{p.summary}</p>
+              <div className="row between" style={{ marginTop: "auto" }}>
+                <div className="row"><AiMeta ai={p.ai} />{p.best_quiz !== null && p.best_quiz !== undefined ? <span className="chip ok">Quiz {p.best_quiz}%</span> : null}</div>
+                <div className="row" style={{ flexWrap: "nowrap" }}>
+                  <button className="btn sm ghost icon-btn" onClick={() => remove(p)} aria-label={`Delete ${p.title}`} type="button"><Trash2 size={15} /></button>
+                  <Link className="btn sm primary" href={`/student/learning/${p.path_id}`}><MessagesSquare size={14} />Open and study</Link>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       )}
     </>
   );

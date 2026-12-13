@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   BarChart3, Bot, BookOpen, Briefcase, CalendarCheck, ClipboardList, Cpu, FileText, Flame, GraduationCap, Home, IndianRupee, Landmark,
-  LayoutDashboard, LogOut, Search, MessageSquare, Mic, Moon, Route, ScrollText, Send, ShieldCheck, Sun, Trophy, User, Users, X, FlaskConical, Activity,
+  LayoutDashboard, LogOut, Search, Medal, Globe, MessageSquare, Mic, Moon, Route, ScrollText, Send, ShieldCheck, Sun, Trophy, User, Users, X, FlaskConical, Activity,
 } from "lucide-react";
 import { api, post, type Json } from "@/lib/api";
 import { MeProvider, PageProvider, useApi, useMe, usePageContext } from "@/lib/hooks";
@@ -51,6 +51,10 @@ const NAV: Record<string, { group?: string; items: NavItem[] }[]> = {
       { href: "/admin/admissions", label: "Admissions", icon: <Landmark size={S} /> },
       { href: "/admin/opportunities", label: "Corporate drives", icon: <Briefcase size={S} /> },
       { href: "/admin/placements", label: "Placement funnel", icon: <BarChart3 size={S} /> },
+    ] },
+    { group: "Campus life", items: [
+      { href: "/admin/activities", label: "Activities & awards", icon: <Medal size={S} /> },
+      { href: "/admin/site", label: "Institute website", icon: <Globe size={S} /> },
     ] },
     { group: "Governance", items: [
       { href: "/admin/mlops", label: "MLOps", icon: <Cpu size={S} /> },

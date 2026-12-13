@@ -86,3 +86,7 @@ class StudyAnswerOut(BaseModel):
     answer: str
     cited: list[int] = Field(default_factory=list, max_length=8)
     followups: list[str] = Field(default_factory=list, max_length=3)
+
+
+class ResumeQuestionsOut(BaseModel):
+    questions: list[str] = Field(min_length=1, max_length=4)

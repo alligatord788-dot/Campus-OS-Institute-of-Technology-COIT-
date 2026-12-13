@@ -315,7 +315,7 @@ def leaderboard(area: str = "overall", department_id: int | None = None, batch: 
     if area != "academic":
         department_id = None  # non-academic rankings are institute-wide by design
     s = _me(db, scope)
-    return CS.leaderboard(db, _today(), area, department_id=department_id, batch_year=batch, me=s.id, limit=50)
+    return CS.leaderboard(db, _today(), area, department_id=department_id, batch_year=batch, me=s.id, limit=20)
 
 
 class ActivityIn(BaseModel):
@@ -339,3 +339,20 @@ def claim_activity(body: ActivityIn, scope: Scope = Depends(stu), db: Session = 
     db.add(a)
     db.commit()
     return {"id": a.id, "points": pts, "status": "pending"}
+
+
+# ------------------------------------------------------------------ voice answers (interview prep)
+from fastapi import File, UploadFile  # noqa: E402
+
+from ..services import voice as VO  # noqa: E402
+
+
+@router.get("/voice")
+def voice_status(scope: Scope = Depends(stu)) -> dict:
+    return {"server": VO.available()}
+
+
+@router.post("/voice/transcribe")
+async def voice_transcribe(file: UploadFile = File(...), scope: Scope = Depends(stu)) -> dict:
+    data = await file.read()
+    return {"text": VO.transcribe(data, file.filename or "answer.webm", file.content_type or "audio/webm")}

@@ -5,7 +5,7 @@ import random
 import re
 
 from ..llm.router import data_block, get_router
-from ..llm.schemas import InterviewQuestionsOut, InterviewRubricOut, InterviewTurnOut
+from ..llm.schemas import InterviewQuestionsOut, InterviewRubricOut, InterviewTurnOut, ResumeQuestionsOut
 from .learning import bank
 
 N_QUESTIONS = 5
@@ -55,7 +55,7 @@ def resume_questions(resume_text: str, role_title: str, n: int = 2) -> tuple[lis
         "interview_resume",
         f"You are interviewing a fresher for {role_title}. Write {n} probing questions about specific projects, internships or "
         "achievements in the resume: ask about their own contribution, decisions, numbers and what they learned. Quote the item briefly.",
-        data_block("resume", resume_text, 5000), InterviewQuestionsOut, fb, cache=False)
+        data_block("resume", resume_text, 5000), ResumeQuestionsOut, fb, cache=False)
     return [{"id": f"R{i}", "question": q, "signals": ["specific contribution", "numbers or results", "reflection"],
              "follow_ups": ["What numbers can you share about the result?"], "source": "resume"} for i, q in enumerate(res.data.questions[:n])], res.meta()
 

@@ -16,7 +16,7 @@ from ..authz.scope import NOT_FOUND, Scope, require_role
 from ..db import get_db
 from ..llm.router import get_router
 from ..ml import pipeline as ML
-from ..models import (Admin, Applicant, AuditLog, Batch, Department, DriftReport, Enrollment, Faculty, FeeInvoice, FeePayment, FeeWaiver,
+from ..models import (Admin, Applicant, CampusActivity, AuditLog, Batch, Department, DriftReport, Enrollment, Faculty, FeeInvoice, FeePayment, FeeWaiver,
                       ModelVersion, Offering, Opportunity, Student, TeachingAssignment, User)
 from ..services import academics as A
 from ..services import admission as AD
@@ -57,6 +57,7 @@ def overview(scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict
             "collection_pct": round(100 * tot_paid / tot_due, 1) if tot_due else None,
             "pending_verifications": db.scalar(select(func.count()).select_from(FeePayment).where(FeePayment.status == "pending_verification")),
             "pending_waivers": db.scalar(select(func.count()).select_from(FeeWaiver).where(FeeWaiver.status == "submitted")),
+            "pending_activities": db.scalar(select(func.count()).select_from(CampusActivity).where(CampusActivity.status == "pending")),
             "risk_by_department": risk_rows, "placement": OP.funnel(db),
             "llm": {"fallbacks": st["fallbacks"], "cache_hit_rate": st["cache_hit_rate"],
                     "configured": [r["provider"] for r in st["chain"] if r["configured"]]}}
