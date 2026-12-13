@@ -1,0 +1,20 @@
+# One-machine deployment: docker compose up -d --build   (then open http://SERVER_IP:3000)
+# Put your keys and secrets in backend/.env first (copy backend/.env.example). Nothing secret goes in this file.
+services:
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: backend/.env
+    environment:
+      DATABASE_URL: sqlite:////app/backend/data/runtime/campus.sqlite
+    volumes:
+      - campus-data:/app/backend/data/runtime
+      - campus-models:/app/backend/models/registry
+    restart: unless-stopped
+  web:
+    build: { context: frontend, args: { BACKEND_URL: "http://api:8000" } }
+    depends_on: [api]
+    ports: ["3000:3000"]
+    restart: unless-stopped
+volumes:
+  campus-data:
+  campus-models:

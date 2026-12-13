@@ -10,10 +10,10 @@ Built for SVC Buildathon 2026, Problem Statement 01: *AI-Powered Education & Car
 
 | Portal | Highlights |
 |---|---|
-| **Student** | Course-wise forecasts with the top reasons behind each number · attendance and marks · profile (interests, skills, goal, preparation level) that re-drives every recommendation · careers with a skill-gap matrix · resume ATS score with rewrite suggestions and a builder · short and long learning paths with quizzes · mock interviews (typed or spoken) with a rubric · on-campus and corporate opportunities ranked by match % with one-click apply and a status tracker · simulated fee payments with receipts · waiver requests · anonymous course feedback · streaks, rating, ranks and leaderboards |
-| **Professor** | Only their own courses: roll call, CSV import and live 6-digit attendance codes · spreadsheet-style marks grid with paste-from-Excel validation · relative grading with live curve and histogram, publish/unpublish, CSV and PDF grade sheets · anonymous feedback released only at five or more responses, with sentiment and an AI summary · research/lab/TA openings and their applicants |
-| **Admin / placement cell** | Institute KPIs · student and faculty directories · course assignment · invoices, offline payments with a verification step, simulated payments, waiver queue with mandatory remarks · admission assistant on official JoSAA and MCC closing ranks · corporate drives and applicant status · placement funnel · MLOps (registry, champion/challenger, drift, rollback, external benchmark) · AI reliability panel with a chaos switch · audit log |
-| **Public** | "Check your chances" for JEE Main, JEE Advanced and NEET aspirants |
+| **Public site** | The institute's home page with rankings, news and the academic calendar · a B.Tech admission-chance checker on the institute's own JoSAA closing ranks · one sign-in page for every portal |
+| **Student** | A page for every course (type a code such as CHL501 in the top bar): notes, tutorials and past papers, marks with question-wise review, attendance and in-class check-in · a **study chat** docked beside the materials that answers from the course notes with citations and searches the web when they run out · personalised learning paths (goal, length, hours, focus) with their own tutor chat · course-wise forecasts with the top reasons behind each number · attendance and marks · profile (interests, skills, goal, preparation level) that re-drives every recommendation · careers with a skill-gap matrix · resume ATS score with rewrite suggestions and a builder · short and long learning paths with quizzes · mock interviews (typed or spoken, optionally built on your own resume) with a rubric · on-campus and corporate opportunities ranked by match % with one-click apply and a status tracker · simulated fee payments with receipts · waiver requests · anonymous course feedback · a **campus score** (academics 40%, technical 20%, sports 15%, cultural 15%, leadership 10%) with published points rules, institute-wide and department rankings |
+| **Professor** | Only their own courses: roll call, CSV import and live 6-digit attendance codes · spreadsheet-style marks grid with paste-from-Excel validation · relative grading with live curve and histogram, publish/unpublish, CSV and PDF grade sheets · anonymous feedback released only at five or more responses, with sentiment and an AI summary · **study materials** (upload PDF, Word or notes; the study chat answers from them) · research/lab/TA openings and their applicants |
+| **Admin / placement cell** | Institute KPIs · student and faculty directories · course assignment · invoices, offline payments with a verification step, simulated payments, waiver queue with mandatory remarks · admission assistant on official JoSAA and MCC closing ranks · corporate drives and applicant status · placement funnel · MLOps (registry, champion/challenger, drift, rollback, external benchmark) · AI reliability panel with a chaos switch · audit log · **institute website** editor (details, rankings, news, calendar) · verification of students' sports, cultural, technical and leadership claims |
 | **Everywhere** | A Copilot panel (Ctrl+K) whose context is built only from what the signed-in user may see |
 
 ## Architecture
@@ -37,9 +37,9 @@ Double-click **`scripts\setup.cmd`** once, then **`scripts\run.cmd`** to start. 
 
 From a terminal, the same steps are `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1` and `...\run.ps1`.
 
-Open http://localhost:3000 and use the **demo role switcher** on the sign-in page.
+Open http://localhost:3000, choose **Sign in to your portal**, pick Student, Professor or Administration, and type any email and password: this deployment runs in demonstration mode with sample accounts.
 
-| Role | Demo account |
+| Portal | Sample account it opens |
 |---|---|
 | Professor | Prof. Ananya Rao — Chemical Engineering, three courses |
 | Student | Riya Verma — 24CHE007, semester 5 |
@@ -50,6 +50,10 @@ The first start seeds deterministic demo data and trains the models (about 10 s)
 **Optional AI keys:** put them only in `backend\.env` (comma-separate several keys per provider). Then run `backend\.venv\Scripts\python.exe -m app.llm.healthcheck` from `backend\`. It reports provider names and status codes, never keys.
 
 **macOS / Linux:** `python -m venv backend/.venv && backend/.venv/bin/pip install -r backend/requirements.txt`, copy `backend/.env.example` to `backend/.env` (set `JWT_SECRET`), then `cd backend && .venv/bin/uvicorn app.main:app --port 8000` and `cd frontend && pnpm install && pnpm dev`.
+
+## Putting it online
+
+See **[docs/DEPLOY.md](docs/DEPLOY.md)**: a free route (API on Render, web app on Vercel) and an always-on route (one server with Docker Compose), plus the checklist for a real institute.
 
 ## Checks
 

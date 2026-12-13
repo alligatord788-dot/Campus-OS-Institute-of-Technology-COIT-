@@ -166,6 +166,18 @@ Example: the CFD internship rises from 64% to 85% after the student adds "CFD, P
 | Quizzes | LLM questions | Topic-recognition quiz |
 | Interviews | Curated bank by role; LLM follow-ups and rubric | Heuristic rubric (depth, examples, numbers, answer signals) |
 | Copilot | Answers only from role-scoped context | Intent rules per role |
+| Study chat (course tutor) | Okapi BM25 retrieval over the course's own materials, split at their headings; the LLM answers and cites [M1], [M2]. When nothing in the materials matches well, Gemini answers with Grounding with Google Search and lists its web sources | The most relevant passage from the course materials, quoted as written |
+| Personalised learning paths | LLM plan sized to the student's goal, topics, days, hours per week, focus types and level | Block-by-block plan built from the chosen topics and focus types |
+| Resume-based interview questions | LLM questions about the candidate's own projects | Questions built from the resume's bullet points |
+| Spoken answers | Browser records audio; Groq Whisper (`whisper-large-v3-turbo`) transcribes on the server | Browser speech recognition, then typing |
+
+### Campus score
+
+One number from 0 to 1000 that rewards balance, with academics first: academics 40%, technical and research 20%, sports 15%, cultural 15%, leadership and service 10%. Academics come from CGPA (70 points), attendance above 75% (20) and steady study on the platform (10). The other areas use a published points table by level (institute, inter-institute, national, international) and result, capped at 100 points per area per academic year so nobody can grind one area. Only claims verified by the Student Affairs office count. Department rankings use academics only; the other rankings are institute-wide.
+
+### Question-wise review
+
+Each conducted assessment has a question paper with marks, a model answer and the usual mistake. When an instructor records only a total, the review spreads that total across the questions in a fixed, reproducible way and says so on the page.
 
 ## 08 · Datasets
 
@@ -212,6 +224,10 @@ See `docs/challenges.log`. Highlights:
 - **Stale fallbacks.** Fallback feedback summaries are now refreshed once a live model is available.
 
 ## 12 · Future work
+
+- Question-wise mark entry for instructors, so the review uses recorded marks everywhere.
+- Importers for an institute's real records, and PostgreSQL for large deployments (see `docs/DEPLOY.md`).
+
 
 - Webcam face check-in, with on-device embeddings and consent.
 - A 3D study hall and forums.
