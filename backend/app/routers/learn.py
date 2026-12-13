@@ -65,6 +65,7 @@ def _catalog(db: Session, c: Course) -> dict:
             "credits": c.credits, "ltp": c.ltp, "category": c.category, "semester_level": c.semester_level, "is_lab": c.is_lab,
             "description": c.description, "topics": c.topics_json, "skills": c.skills_json, "prerequisites": pre,
             "offered_to": f"B.Tech {c.department.name}, semester {c.semester_level}",
+            "usually_offered": "Odd semester (July–December)" if c.semester_level % 2 else "Even semester (January–May)",
             "this_term": {"term": term.code, "section": cur.section, "instructors": _instructors(db, cur.id),
                           "enrolled": db.scalar(select(func.count()).select_from(Enrollment).where(Enrollment.offering_id == cur.id))}
             if cur else None}
@@ -189,7 +190,7 @@ def assessment_analysis(aid: int, scope: Scope = Depends(stu), db: Session = Dep
                            "class_avg": round(sum(t for _, t in others) / n, 1)},
             "course": {"code": o.course.code, "title": o.course.title}, "questions": items,
             "revise": [{"topic": w["topic"], "qno": w["qno"]} for w in weakest],
-            "note": "Marks per question are shown as recorded by your instructor for this paper."}
+            "note": "Your instructor recorded the total for this paper; marks per question are estimated from that total and the paper's marking scheme."}
 
 
 # ------------------------------------------------------------------ study chat

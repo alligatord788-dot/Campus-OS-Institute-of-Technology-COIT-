@@ -15,7 +15,7 @@ PROFILE = {
     "established": 1962,
     "campus_acres": 790,
     "about": ("A residential, IIT-style technical institute with four engineering departments, "
-              "a research park and a teaching hospital partnership. Admission to the B.Tech programmes "
+              "a research park and an incubation centre. Admission to the B.Tech programmes "
               "is through JEE (Advanced) and JoSAA counselling; postgraduate admission is through GATE and JAM."),
     "facts": [
         {"label": "Students", "value": "6,480"},

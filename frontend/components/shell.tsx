@@ -95,7 +95,7 @@ function StudentPills() {
   return (
     <div className="row">
       <span className="pill" title="Daily streak"><Flame size={15} color="var(--accent)" aria-hidden /><span className="mono">{g.streak.current}</span><span className="sr-only">day streak</span></span>
-      <RankPill rating={g.rating} rank={g.rank.name} tier={g.rank.tier} href="/student/leaderboard" />
+      <RankPill rating={g.campus.score} rank={g.campus.rank.name} tier={g.campus.rank.tier} href="/student/leaderboard" />
     </div>
   );
 }
@@ -114,7 +114,7 @@ function CourseFinder() {
   return (
     <form className="finder" onSubmit={go} role="search">
       <Search size={15} aria-hidden />
-      <input value={code} onChange={(e) => { setCode(e.target.value); setBad(false); }} placeholder="Course code, e.g. CHL501 or CSL201"
+      <input value={code} onChange={(e) => { setCode(e.target.value); setBad(false); }} placeholder="Open a course: CHL501, COL301…"
         aria-label="Open a course by its code" aria-invalid={bad} maxLength={8} />
       {bad ? <span className="finder-hint" role="alert">Use 3 letters and 3 digits, like CHL502</span> : null}
     </form>
@@ -138,8 +138,11 @@ function ShellInner({ role, children }: { role: "student" | "faculty" | "admin";
   const [open, setOpen] = useState(false);
   const groups = NAV[role];
   const items = groups.flatMap((g) => g.items);
-  const current = items.filter((i) => isActive(pathname, i.href)).sort((a, b) => b.href.length - a.href.length)[0]
-    ?? items.find((i) => pathname.startsWith(i.href + "/"));
+  const alias: Record<string, string> = { "/student/courses": "/student/academics", "/student/assessments": "/student/academics", "/faculty/courses": "/faculty" };
+  const key = Object.keys(alias).find((k) => pathname.startsWith(k + "/"));
+  const current = key ? items.find((i) => i.href === alias[key])
+    : items.filter((i) => isActive(pathname, i.href)).sort((a, b) => b.href.length - a.href.length)[0]
+      ?? items.filter((i) => i.href.split("/").length > 2 && pathname.startsWith(i.href + "/"))[0];
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

@@ -1,30 +1,13 @@
 "use client";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, Flame } from "lucide-react";
-import { useState } from "react";
-import { fmt, post, type Json } from "@/lib/api";
-import { useApi, useAsync, useToast } from "@/lib/hooks";
-import { BandChip, Card, Empty, ErrorState, Loading, Meter, PageHead, Stat, StatusChip } from "@/components/ui";
-
-function CheckIn() {
-  const [code, setCode] = useState("");
-  const { busy, run } = useAsync();
-  const toast = useToast();
-  const go = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const r = await run(() => post<Json>("/api/student/attendance/checkin", { code }));
-    if (r) { setCode(""); toast(r.already ? `Already checked in for ${r.course}` : `Checked in for ${r.course} — present`); }
-
-  };
-  return (
-    <form className="row" onSubmit={go} style={{ flexWrap: "nowrap" }}>
-      <input className="input mono" inputMode="numeric" maxLength={6} placeholder="6-digit class code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} aria-label="Class attendance code" style={{ width: 180 }} />
-      <button className="btn" disabled={busy || code.length !== 6} type="submit">Check in</button>
-    </form>
-  );
-}
+import { useRouter } from "next/navigation";
+import { fmt, type Json } from "@/lib/api";
+import { useApi } from "@/lib/hooks";
+import { BandChip, Card, Empty, ErrorState, Loading, Meter, PageHead, StatusChip } from "@/components/ui";
 
 export default function StudentHome() {
+  const router = useRouter();
   const { data, error } = useApi<Json>("/api/student/home");
   if (error) return <ErrorState error={error} />;
   if (!data) return <Loading rows={4} />;
@@ -33,7 +16,7 @@ export default function StudentHome() {
   return (
     <>
       <PageHead title={`Hello, ${p.name.split(" ")[0]}`} sub={`${data.roll_no} · ${p.department} · Semester ${p.semester}`}
-        actions={<CheckIn />} />
+        actions={<Link className="btn" href="/student/academics">All my academics</Link>} />
       {data.alerts.length ? (
         <div className="card attn stack tight">
           <div className="row"><AlertTriangle size={18} color="var(--accent)" aria-hidden /><strong>Needs attention</strong></div>
@@ -43,18 +26,32 @@ export default function StudentHome() {
         </div>
       ) : null}
       <div className="grid g4">
-        <Stat label="CGPA" value={p.cgpa?.toFixed(2) ?? "—"} hint="All published grades" />
-        <Stat label="Courses this term" value={data.courses.length} hint={`${data.courses.filter((c: Json) => c.band !== "on_track").length} need attention`} />
-        <Stat label="Streak" value={<span className="row"><Flame size={22} color="var(--accent)" aria-hidden />{g.streak.current}</span>} hint={`Best ${g.streak.best} days · ${fmt.num(g.xp_total)} XP`} />
-        <Stat label="Fee balance" value={fmt.inr(data.fees?.balance)} tone={data.fees?.status === "overdue" ? "accent" : undefined} hint={data.fees ? <StatusChip status={data.fees.status} /> : null} />
+        <Link className="card stat pad-s" href="/student/academics#history">
+          <span className="label">CGPA <ArrowRight size={14} className="go" aria-hidden /></span>
+          <div className="value">{p.cgpa?.toFixed(2) ?? "—"}</div><div className="hint">Semester-wise SGPA and past grades</div>
+        </Link>
+        <Link className="card stat pad-s" href="/student/academics#current">
+          <span className="label">Courses this term <ArrowRight size={14} className="go" aria-hidden /></span>
+          <div className="value">{data.courses.length}</div><div className="hint">{data.courses.filter((c: Json) => c.band !== "on_track" && !c.grade).length} need attention</div>
+        </Link>
+        <Link className="card stat pad-s" href="/student/leaderboard">
+          <span className="label">Campus score <ArrowRight size={14} className="go" aria-hidden /></span>
+          <div className="value">{g.campus.score}</div>
+          <div className="hint"><span className="rank" data-tier={g.campus.rank.tier}>{g.campus.rank.name}</span> · <Flame size={13} color="var(--accent)" aria-hidden /> {g.streak.current}-day study streak</div>
+        </Link>
+        <Link className="card stat pad-s" href="/student/fees">
+          <span className="label">Fee balance <ArrowRight size={14} className="go" aria-hidden /></span>
+          <div className="value" style={{ color: data.fees?.status === "overdue" ? "var(--accent)" : undefined }}>{fmt.inr(data.fees?.balance)}</div>
+          <div className="hint">{data.fees ? <StatusChip status={data.fees.status} /> : null}</div>
+        </Link>
       </div>
       <div className="grid g2">
-        <Card title="My courses" actions={<Link className="btn sm ghost" href="/student/academics">Details</Link>}>
+        <Card title="My courses" actions={<span className="small muted">Open a course for notes, marks and the study chat</span>}>
           <table className="t compact">
             <thead><tr><th>Course</th><th className="num">Attendance</th><th className="num">Marks so far</th><th className="num">Forecast / final</th><th>Status</th></tr></thead>
             <tbody>{data.courses.map((c: Json) => (
-              <tr key={c.code}>
-                <td><strong>{c.code}</strong> <span className="small muted">{c.title}</span></td>
+              <tr key={c.code} className="clickable" onClick={() => router.push(`/student/courses/${c.code}`)}>
+                <td><Link href={`/student/courses/${c.code}`} onClick={(e) => e.stopPropagation()}><strong>{c.code}</strong></Link> <span className="small muted">{c.title}</span></td>
                 <td className="num" style={{ color: c.attendance_pct < 75 ? "var(--danger)" : undefined }}>{fmt.pct(c.attendance_pct)}</td>
                 <td className="num">{fmt.pct(c.marks_pct)}</td>
                 <td className="num">{c.grade ? fmt.pct(c.final_pct) : fmt.pct(c.predicted_pct)}</td>

@@ -79,7 +79,7 @@ def academics(scope: Scope = Depends(stu), db: Session = Depends(get_db)) -> dic
         att = A.attendance_map(db, o.id).get(s.id, {})
         m = A.score_matrix(db, o.id).get(s.id, {})
         from ..models import Assessment
-        asm = [{"name": a.name, "max_marks": a.max_marks, "weight_pct": a.weight_pct, "held_on": a.held_on.isoformat() if a.held_on else None,
+        asm = [{"id": a.id, "name": a.name, "max_marks": a.max_marks, "weight_pct": a.weight_pct, "held_on": a.held_on.isoformat() if a.held_on else None,
                 "score": m.get(a.id, (None, False))[0], "excused": m.get(a.id, (None, False))[1]}
                for a in db.scalars(select(Assessment).where(Assessment.offering_id == o.id).order_by(Assessment.id))]
         fg = A.published_grade(db, o.id, s.id)

@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { useEffect } from "react";
 import { fmt, post, type Json } from "@/lib/api";
 import { useApi, useAsync } from "@/lib/hooks";
 import { ForecastBlock } from "@/components/forecast";
@@ -8,6 +10,10 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 export default function Academics() {
   const { data, error, setData } = useApi<Json>("/api/student/academics");
   const { busy, run } = useAsync();
+  useEffect(() => {
+    if (!data || typeof window === "undefined" || !window.location.hash) return;
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [data]);
   if (error) return <ErrorState error={error} />;
   if (!data) return <Loading rows={4} />;
 
@@ -20,12 +26,12 @@ export default function Academics() {
     <>
       <PageHead title="Academics" sub="Attendance, marks, published grades and course-wise forecasts." />
       <div className="grid g3">
-        <Stat label="CGPA" value={data.cgpa?.toFixed(2) ?? "—"} />
-        <Stat label="Terms completed" value={data.sgpa.length} />
+        <a className="card stat pad-s" href="#history"><span className="label">CGPA</span><div className="value">{data.cgpa?.toFixed(2) ?? "—"}</div><div className="hint">See every semester below</div></a>
+        <a className="card stat pad-s" href="#current"><span className="label">This term</span><div className="value">{data.current.length} courses</div><div className="hint">Marks, attendance and forecasts</div></a>
         <Stat label="Latest SGPA" value={data.sgpa.at(-1)?.sgpa.toFixed(2) ?? "—"} hint={data.sgpa.at(-1)?.term} />
       </div>
       {data.sgpa.length > 1 ? (
-        <Card title="SGPA trend">
+        <Card title="SGPA by semester" id="history">
           <div style={{ height: 200 }}>
             <ResponsiveContainer>
               <LineChart data={data.sgpa} margin={{ top: 8, right: 16, bottom: 0, left: -16 }}>
@@ -40,9 +46,10 @@ export default function Academics() {
           <p className="sr-only">SGPA by term: {data.sgpa.map((s: Json) => `${s.term} ${s.sgpa}`).join(", ")}</p>
         </Card>
       ) : null}
+      <h2 id="current" style={{ scrollMarginTop: 80 }}>This term</h2>
       {data.current.map((c: Json) => (
-        <Card key={c.offering_id} title={<div><h3>{c.code} · {c.title}</h3><span className="small muted">{c.credits} credits · {c.term}</span></div>}
-          actions={c.grade ? <span className="chip ok">Grade {c.grade.label} · {c.grade.total_pct.toFixed(1)}%</span> : null}>
+        <Card key={c.offering_id} title={<div><h3><Link href={`/student/courses/${c.code}`}>{c.code} · {c.title}</Link></h3><span className="small muted">{c.credits} credits · {c.term}</span></div>}
+          actions={<>{c.grade ? <span className="chip ok">Grade {c.grade.label} · {c.grade.total_pct.toFixed(1)}%</span> : null}<Link className="btn sm" href={`/student/courses/${c.code}`}>Open course</Link></>}>
           <div className="grid g2">
             <div className="stack">
               <div>
@@ -53,8 +60,8 @@ export default function Academics() {
               <table className="t compact">
                 <thead><tr><th>Assessment</th><th className="num">Weight</th><th className="num">Score</th></tr></thead>
                 <tbody>{c.assessments.map((a: Json) => (
-                  <tr key={a.name}><td>{a.name}</td><td className="num">{a.weight_pct}%</td>
-                    <td className="num">{a.excused ? "Excused" : a.score === null || a.score === undefined ? (a.held_on ? "Absent" : "—") : `${a.score}/${a.max_marks}`}</td></tr>))}</tbody>
+                  <tr key={a.name}><td>{a.score !== null && a.score !== undefined && a.held_on ? <Link href={`/student/assessments/${a.id}`} title="Question-wise review">{a.name}</Link> : a.name}</td><td className="num">{a.weight_pct}%</td>
+                    <td className="num">{a.excused ? "Excused" : a.score === null || a.score === undefined ? (a.held_on ? "Not recorded" : "—") : `${a.score}/${a.max_marks}`}</td></tr>))}</tbody>
               </table>
               <div className="small muted">Weighted total so far: <span className="mono">{fmt.pct(c.total_so_far)}</span></div>
             </div>
@@ -74,7 +81,7 @@ export default function Academics() {
           </div>
         </Card>
       ))}
-      <Card title="Past grades" className="flush">
+      <Card title="Past grades" className="flush" id={data.sgpa.length > 1 ? undefined : "history"}>
         <div className="table-wrap" style={{ maxHeight: 420 }}>
           <table className="t compact">
             <thead><tr><th>Term</th><th>Course</th><th className="num">Credits</th><th className="num">Total</th><th>Grade</th></tr></thead>

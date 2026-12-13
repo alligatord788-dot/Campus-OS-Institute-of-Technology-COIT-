@@ -136,7 +136,7 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
 
 export function RankPill({ rating, rank, tier, href }: { rating: number; rank: string; tier: string; href?: string }) {
   const inner = (<><span className="rank dot" data-tier={tier} aria-hidden /><span className="rank" data-tier={tier}>{rank}</span><span className="mono">{Math.round(rating)}</span></>);
-  return href ? <a className="pill" href={href} title="Open leaderboard">{inner}</a> : <span className="pill">{inner}</span>;
+  return href ? <a className="pill" href={href} title="Campus score: open your progress">{inner}</a> : <span className="pill">{inner}</span>;
 }
 
 export function Bars({ data, max }: { data: { label: string; value: number; tone?: string }[]; max?: number }) {
