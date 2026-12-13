@@ -22,8 +22,10 @@ function Find-Python([switch]$ShowChecks) {
   $candidates = New-Object System.Collections.Generic.List[string]
   if (Get-Command py -ErrorAction SilentlyContinue) {
     foreach ($v in @("-3.13", "-3.12", "-3")) {
-      $p = (& py $v -c "import sys; print(sys.executable)" 2>$null | Select-Object -First 1)
-      if ($LASTEXITCODE -eq 0 -and $p) { $candidates.Add($p.Trim()) }
+      $out = & py $v -c "import sys; print(sys.executable)" 2>$null
+      $code = $LASTEXITCODE
+      $p = @($out)[0]
+      if ($code -eq 0 -and $p) { $candidates.Add($p.Trim()) }
     }
   }
   foreach ($hive in @("HKCU:\Software\Python\PythonCore", "HKLM:\Software\Python\PythonCore", "HKLM:\Software\WOW6432Node\Python\PythonCore")) {
@@ -48,8 +50,11 @@ function Find-Python([switch]$ShowChecks) {
     ForEach-Object { $candidates.Add($_.Source) }
   foreach ($exe in ($candidates | Select-Object -Unique)) {
     if (-not (Test-Path $exe)) { if ($ShowChecks) { Write-Host "  checked $exe - missing" }; continue }
-    $ver = (& $exe -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>$null | Select-Object -First 1)
-    if ($LASTEXITCODE -eq 0 -and $ver -and ([version]$ver.Trim() -ge [version]"3.12")) { return $exe }
+    # Capture all output first: piping a native program into Select-Object -First stops it early
+    # and makes $LASTEXITCODE look like a failure in Windows PowerShell 5.1.
+    $out = & $exe -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>$null
+    $ver = "$(@($out)[0])".Trim()
+    if ($ver -match '^\d+\.\d+$' -and ([version]$ver -ge [version]"3.12")) { return $exe }
     if ($ShowChecks) { Write-Host "  checked $exe - version '$ver' not usable" }
   }
   return $null
