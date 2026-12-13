@@ -620,3 +620,100 @@ class AppStatusIn(BaseModel):
 def application_status(app_id: int, body: AppStatusIn, scope: Scope = Depends(fac), db: Session = Depends(get_db)) -> dict:
     a = OP.set_status(db, scope, app_id, body.status, body.note)
     return {"application_id": a.id, "status": a.status}
+
+
+# ------------------------------------------------------------------ study materials
+from fastapi import Form  # noqa: E402
+
+from ..models import CourseMaterial, MaterialChunk  # noqa: E402
+from ..services.retrieval import extract_upload, index_material  # noqa: E402
+
+MAT_KINDS = ("lecture", "tutorial", "practice", "pyq", "reference", "lab")
+
+
+def _mat(m: CourseMaterial) -> dict:
+    return {"id": m.id, "kind": m.kind, "title": m.title, "description": m.description, "week": m.week, "filename": m.filename,
+            "words": len(m.text.split()), "added": m.created_at.isoformat() if m.created_at else None}
+
+
+@router.get("/courses/{oid}/materials")
+def list_materials(oid: int, scope: Scope = Depends(fac), db: Session = Depends(get_db)) -> dict:
+    o = _offering(db, scope, oid)
+    rows = db.scalars(select(CourseMaterial).where(CourseMaterial.course_id == o.course_id)
+                      .order_by(CourseMaterial.week.is_(None), CourseMaterial.week, CourseMaterial.id))
+    return {"course": A.offering_label(o), "materials": [_mat(m) for m in rows], "kinds": MAT_KINDS}
+
+
+@router.post("/courses/{oid}/materials")
+async def add_material(oid: int, title: str = Form(..., min_length=3, max_length=160), kind: str = Form("lecture"),
+                       description: str = Form("", max_length=500), week: int | None = Form(None), text: str = Form(""),
+                       file: UploadFile | None = File(None), scope: Scope = Depends(fac), db: Session = Depends(get_db)) -> dict:
+    o = _offering(db, scope, oid)
+    if kind not in MAT_KINDS:
+        raise HTTPException(400, "Unknown material type")
+    if week is not None and not 1 <= week <= 16:
+        raise HTTPException(400, "Week must be between 1 and 16")
+    filename = ""
+    if file is not None and file.filename:
+        body = extract_upload(file.filename, await file.read())
+        filename = file.filename[-160:]
+    elif len(text.strip()) >= 40:
+        body = text.strip()
+        filename = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60] + ".md"
+    else:
+        raise HTTPException(400, "Attach a file or write at least a few lines of notes")
+    if not body.lstrip().startswith("#"):
+        body = f"# {title}\n\n{body}"
+    m = CourseMaterial(course_id=o.course_id, offering_id=o.id, kind=kind, title=title.strip(), description=description.strip(),
+                       week=week, filename=filename, text=body, uploaded_by=scope.principal.pid)
+    db.add(m)
+    db.flush()
+    chunks = index_material(db, m)
+    audit(db, scope, "material.add", "material", m.id, course=o.course.code, chunks=chunks)
+    db.commit()
+    return {**_mat(m), "sections_indexed": chunks}
+
+
+class MaterialPatch(BaseModel):
+    title: str | None = Field(None, min_length=3, max_length=160)
+    description: str | None = Field(None, max_length=500)
+    kind: str | None = None
+    week: int | None = Field(None, ge=1, le=16)
+
+
+@router.patch("/courses/{oid}/materials/{mid}")
+def edit_material(oid: int, mid: int, body: MaterialPatch, scope: Scope = Depends(fac), db: Session = Depends(get_db)) -> dict:
+    o = _offering(db, scope, oid)
+    m = db.get(CourseMaterial, mid)
+    if m is None or m.course_id != o.course_id:
+        raise NOT_FOUND
+    if body.kind is not None and body.kind not in MAT_KINDS:
+        raise HTTPException(400, "Unknown material type")
+    for k in ("title", "description", "kind", "week"):
+        v = getattr(body, k)
+        if v is not None:
+            setattr(m, k, v)
+    db.commit()
+    return _mat(m)
+
+
+@router.get("/courses/{oid}/materials/{mid}")
+def read_material(oid: int, mid: int, scope: Scope = Depends(fac), db: Session = Depends(get_db)) -> dict:
+    o = _offering(db, scope, oid)
+    m = db.get(CourseMaterial, mid)
+    if m is None or m.course_id != o.course_id:
+        raise NOT_FOUND
+    return {**_mat(m), "text": m.text}
+
+
+@router.delete("/courses/{oid}/materials/{mid}")
+def delete_material(oid: int, mid: int, scope: Scope = Depends(fac), db: Session = Depends(get_db)) -> dict:
+    o = _offering(db, scope, oid)
+    m = db.get(CourseMaterial, mid)
+    if m is None or m.course_id != o.course_id:
+        raise NOT_FOUND
+    db.execute(delete(MaterialChunk).where(MaterialChunk.material_id == m.id))
+    db.delete(m)
+    audit(db, scope, "material.delete", "material", mid, course=o.course.code)
+    db.commit()
+    return {"ok": True}

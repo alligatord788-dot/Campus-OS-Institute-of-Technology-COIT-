@@ -41,6 +41,25 @@ def questions(role_id: str | None, role_title: str, ctx: dict, seed: int) -> tup
     return qs, res.meta()
 
 
+def resume_questions(resume_text: str, role_title: str, n: int = 2) -> tuple[list[dict], dict]:
+    """Questions an interviewer would ask about the candidate's own projects and experience."""
+    from .resume import bullets
+    picks = [b for b in bullets(resume_text) if len(b.split()) >= 6][:6]
+
+    def fb() -> dict:
+        qs = [f"Walk me through this from your resume: \"{b[:140]}\". What was your part, and what would you do differently?" for b in picks[:n]]
+        if len(qs) < n:
+            qs.append("Pick the project on your resume you are proudest of. What problem did it solve and how did you measure success?")
+        return {"questions": qs[:n]}
+    res = get_router().generate(
+        "interview_resume",
+        f"You are interviewing a fresher for {role_title}. Write {n} probing questions about specific projects, internships or "
+        "achievements in the resume: ask about their own contribution, decisions, numbers and what they learned. Quote the item briefly.",
+        data_block("resume", resume_text, 5000), InterviewQuestionsOut, fb, cache=False)
+    return [{"id": f"R{i}", "question": q, "signals": ["specific contribution", "numbers or results", "reflection"],
+             "follow_ups": ["What numbers can you share about the result?"], "source": "resume"} for i, q in enumerate(res.data.questions[:n])], res.meta()
+
+
 def follow_up(question: dict, answer: str) -> tuple[dict, dict]:
     def fb() -> dict:
         fu = question.get("follow_ups") or ["Can you give a concrete example from a project or course?"]

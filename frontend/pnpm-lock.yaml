@@ -11,7 +11,7 @@ importers:
       '@fontsource-variable/manrope':
         specifier: 5.3.2
         version: 5.3.2
-      '@fontsource/jetbrains-mono':
+      '@fontsource-variable/newsreader':
         specifier: 5.3.1
         version: 5.3.1
       lucide-react:
@@ -51,8 +51,8 @@ packages:
   '@fontsource-variable/manrope@5.3.2':
     resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
 
-  '@fontsource/jetbrains-mono@5.3.1':
-    resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
+  '@fontsource-variable/newsreader@5.3.1':
+    resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -609,7 +609,7 @@ snapshots:
 
   '@fontsource-variable/manrope@5.3.2': {}
 
-  '@fontsource/jetbrains-mono@5.3.1': {}
+  '@fontsource-variable/newsreader@5.3.1': {}
 
   '@img/colour@1.1.0':
     optional: true

@@ -1,34 +1,37 @@
-/* Studio Sage tokens (DESIGN_SYSTEM.md §2). Light by default; dark via [data-theme="dark"]. */
+/* Campus editorial tokens. Paper and fountain-pen ink by day, reading lamp by night.
+   Light by default; dark via [data-theme="dark"]. */
 :root {
-  --bg: #EFF1EC; --surface-1: #FAFBF7; --surface-2: #FFFFFF; --surface-sunken: #E6E9E2;
-  --border: #D5DBD1; --border-strong: #B9C2B5;
-  --text: #1F2620; --text-2: #4A544B; --text-muted: #5C665D;
-  --primary: #3F6B3B; --primary-hover: #335A30; --on-primary: #FFFFFF; --primary-soft: #E1EBDD;
-  --accent: #A84E22; --accent-soft: #F4E3D9;
-  --success: #2F6B2A; --warning: #8A5A00; --danger: #B3261E; --info: #2B5F86;
-  --success-soft: #DDEBDA; --warning-soft: #F3E8D2; --danger-soft: #F6DEDC; --info-soft: #DCE7F0;
-  --olive: #8A7A2E; --plum: #6B5B95;
-  --heat-0: #E6E9E2; --heat-1: #C9DCC2; --heat-2: #9DC093; --heat-3: #6A9A60; --heat-4: #3F6B3B;
-  --rank-newbie: #6B6B6B; --rank-pupil: #2E7D32; --rank-specialist: #00796B; --rank-expert: #1F5FBF; --rank-cm: #7B3FA0; --rank-gm: #C62828;
-  --shadow-float: 0 8px 24px rgb(15 20 15 / 0.10);
+  --bg: #F3EEE4; --surface-1: #FBF8F2; --surface-2: #FFFDF8; --surface-sunken: #EAE3D5;
+  --border: #DDD4C3; --border-strong: #C3B8A2; --rule: #2B2F36;
+  --text: #22252B; --text-2: #4A4D54; --text-muted: #6A6C70;
+  --primary: #2E4A7D; --primary-hover: #243C67; --on-primary: #FFFFFF; --primary-soft: #E1E7F1;
+  --accent: #A8701A; --accent-soft: #F3E6CC;
+  --success: #3F6B3A; --warning: #8A5A00; --danger: #A63D32; --info: #2E4A7D;
+  --success-soft: #E0EAD8; --warning-soft: #F3E6CC; --danger-soft: #F4DED9; --info-soft: #E1E7F1;
+  --olive: #7A6A24; --plum: #6B5B95;
+  --heat-0: #EAE3D5; --heat-1: #C9D3E4; --heat-2: #93A8CC; --heat-3: #5C77A6; --heat-4: #2E4A7D;
+  --rank-newbie: #6B6B6B; --rank-pupil: #3F6B3A; --rank-specialist: #1F6F6A; --rank-expert: #2E4A7D; --rank-cm: #6B3F8F; --rank-gm: #A63D32;
+  --shadow-float: 0 10px 30px rgb(43 35 20 / 0.14);
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--primary);
-  --r-card: 14px; --r-ctl: 10px; --r-pill: 999px; --r-dock: 18px;
+  --r-card: 10px; --r-ctl: 8px; --r-pill: 999px; --r-dock: 14px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  /* Figures use the text face with tabular numerals, not a code font. */
+  --font-mono: var(--font-sans);
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #141815; --surface-1: #1D221E; --surface-2: #242A25; --surface-sunken: #101311;
-  --border: #2C342D; --border-strong: #3B453C;
-  --text: #E3E8E0; --text-2: #B4BEB2; --text-muted: #8F9A90;
-  --primary: #8CBF7E; --primary-hover: #A0CC93; --on-primary: #102010; --primary-soft: #22301F;
-  --accent: #E48A5C; --accent-soft: #3A2418;
-  --success: #86C77A; --warning: #E6B450; --danger: #F2867D; --info: #8BB8E0;
-  --success-soft: #1F2E1D; --warning-soft: #352B16; --danger-soft: #3A1F1D; --info-soft: #1B2833;
+  --bg: #1A1C21; --surface-1: #212429; --surface-2: #272A30; --surface-sunken: #15171B;
+  --border: #33363D; --border-strong: #464A52; --rule: #ECE6DA;
+  --text: #ECE6DA; --text-2: #C2BCB0; --text-muted: #9A958B;
+  --primary: #A3B9E2; --primary-hover: #B9CAEA; --on-primary: #121A2A; --primary-soft: #252F42;
+  --accent: #E2AD52; --accent-soft: #3A2E1A;
+  --success: #94C487; --warning: #E2AD52; --danger: #EE8E80; --info: #A3B9E2;
+  --success-soft: #223022; --warning-soft: #3A2E1A; --danger-soft: #3C2422; --info-soft: #252F42;
   --olive: #D2C27A; --plum: #B3A4D9;
-  --heat-0: #1D221E; --heat-1: #2D4429; --heat-2: #4A6E42; --heat-3: #6F9A63; --heat-4: #8CBF7E;
-  --rank-newbie: #A8A8A8; --rank-pupil: #7FCB7A; --rank-specialist: #5CC8B8; --rank-expert: #7EA8F0; --rank-cm: #C49AE6; --rank-gm: #F08080;
-  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.45);
+  --heat-0: #212429; --heat-1: #2C3A55; --heat-2: #44598A; --heat-3: #6E87BB; --heat-4: #A3B9E2;
+  --rank-newbie: #A8A8A8; --rank-pupil: #94C487; --rank-specialist: #6FC6BC; --rank-expert: #A3B9E2; --rank-cm: #C49AE6; --rank-gm: #EE8E80;
+  --shadow-float: 0 10px 30px rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }

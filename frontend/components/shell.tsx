@@ -4,11 +4,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   BarChart3, Bot, BookOpen, Briefcase, CalendarCheck, ClipboardList, Cpu, FileText, Flame, GraduationCap, Home, IndianRupee, Landmark,
-  LayoutDashboard, LogOut, MessageSquare, Mic, Moon, Route, ScrollText, Send, ShieldCheck, Sun, Trophy, User, Users, X, FlaskConical, Activity,
+  LayoutDashboard, LogOut, Search, MessageSquare, Mic, Moon, Route, ScrollText, Send, ShieldCheck, Sun, Trophy, User, Users, X, FlaskConical, Activity,
 } from "lucide-react";
 import { api, post, type Json } from "@/lib/api";
 import { MeProvider, PageProvider, useApi, useMe, usePageContext } from "@/lib/hooks";
 import { AiMeta, RankPill } from "./ui";
+import { Crest } from "./art";
 
 type NavItem = { href: string; label: string; icon: ReactNode };
 const S = 18;
@@ -99,6 +100,27 @@ function StudentPills() {
   );
 }
 
+/* Jump to any course by its code, e.g. CHL501. Registered or not, the course page explains what you can do. */
+function CourseFinder() {
+  const router = useRouter();
+  const [code, setCode] = useState("");
+  const [bad, setBad] = useState(false);
+  const go = (e: React.FormEvent) => {
+    e.preventDefault();
+    const c = code.trim().toUpperCase().replace(/\s+/g, "");
+    if (!/^[A-Z]{3}\d{3}$/.test(c)) { setBad(true); return; }
+    setBad(false); setCode(""); router.push(`/student/courses/${c}`);
+  };
+  return (
+    <form className="finder" onSubmit={go} role="search">
+      <Search size={15} aria-hidden />
+      <input value={code} onChange={(e) => { setCode(e.target.value); setBad(false); }} placeholder="Course code, e.g. CHL501 or CSL201"
+        aria-label="Open a course by its code" aria-invalid={bad} maxLength={8} />
+      {bad ? <span className="finder-hint" role="alert">Use 3 letters and 3 digits, like CHL502</span> : null}
+    </form>
+  );
+}
+
 export function AppShell({ role, children }: { role: "student" | "faculty" | "admin"; children: ReactNode }) {
   return (
     <MeProvider>
@@ -135,8 +157,8 @@ function ShellInner({ role, children }: { role: "student" | "faculty" | "admin";
   return (
     <div className="shell">
       <aside className="rail" aria-label="Main navigation">
-        <Link href={`/${role}`} className="brand" style={{ color: "var(--text)", textDecoration: "none" }}>
-          <span className="brand-mark" aria-hidden>CO</span><span>Campus OS</span>
+        <Link href={`/${role}`} className="brand">
+          <Crest /><span><span className="brand-name">Campus OS</span><span className="brand-sub">Institute of Technology</span></span>
         </Link>
         {groups.map((g, i) => (
           <div key={i}>
@@ -163,6 +185,7 @@ function ShellInner({ role, children }: { role: "student" | "faculty" | "admin";
         <header className="topbar">
           <div className="title">{current?.label ?? ""}</div>
           <span className="chip primary" title="Your role">{role === "faculty" ? "Professor" : role === "admin" ? "Admin" : "Student"}</span>
+          {role === "student" ? <CourseFinder /> : null}
           {role === "student" ? <StudentPills /> : null}
           <ThemeToggle />
         </header>

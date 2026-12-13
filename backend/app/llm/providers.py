@@ -115,6 +115,35 @@ class Gemini(Provider):
             raise ProviderError("empty")
 
 
+    def grounded(self, model, key, system, user, timeout):
+        """Plain-text answer with Grounding with Google Search. Returns (text, sources, search_entry_html)."""
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        body = {"system_instruction": {"parts": [{"text": system}]},
+                "contents": [{"role": "user", "parts": [{"text": user}]}],
+                "tools": [{"google_search": {}}], "generationConfig": {"temperature": 0.3}}
+        level = os.getenv("GEMINI_THINKING_LEVEL", "low").strip()
+        if level and model.startswith("gemini-3"):
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": level}
+        r = httpx.post(url, json=body, headers={"x-goog-api-key": key}, timeout=timeout)
+        if r.status_code == 400 and "thinking" in r.text.lower():
+            body["generationConfig"].pop("thinkingConfig", None)
+            r = httpx.post(url, json=body, headers={"x-goog-api-key": key}, timeout=timeout)
+        _raise_for(r)
+        cand = (r.json().get("candidates") or [{}])[0]
+        text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []))
+        if not text.strip():
+            raise ProviderError("empty")
+        gm = cand.get("groundingMetadata") or {}
+        sources, seen = [], set()
+        for ch in gm.get("groundingChunks") or []:
+            w = ch.get("web") or {}
+            if w.get("uri") and w["uri"] not in seen:
+                seen.add(w["uri"])
+                sources.append({"title": w.get("title") or w["uri"], "url": w["uri"]})
+        entry = ((gm.get("searchEntryPoint") or {}).get("renderedContent")) or ""
+        return text, sources[:6], entry
+
+
 class OpenAICompatible(Provider):
     base_url: str = ""
 

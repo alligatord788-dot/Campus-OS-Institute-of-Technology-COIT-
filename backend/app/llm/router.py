@@ -128,6 +128,41 @@ class LLMRouter:
         log.info("[LLMRouter] %s -> static fallback after %d attempt(s)", feature, len(attempts))
         return RouterResult(data, "fallback", "static", int((time.perf_counter() - t0) * 1000), degraded=True, attempts=attempts)
 
+    def grounded(self, system: str, user: str) -> dict | None:
+        """Web-grounded plain-text answer through Gemini's Google Search tool. None when unavailable."""
+        prov = self.providers.get("gemini")
+        if prov is None or "gemini" in self.chaos or not prov.configured() or self.test_hook is not None:
+            return None
+        st = self.stats["gemini"]
+        for model in prov.models[:2]:
+            ks = prov.next_key()
+            if ks is None:
+                return None
+            t = time.perf_counter()
+            st["calls"] += 1
+            try:
+                text, sources, entry = prov.grounded(model, ks.key, system, user, max(settings.llm_timeout_s, 20))
+            except ProviderError as e:
+                st["fail"] += 1
+                st["last_status"] = e.status
+                if e.auth:
+                    ks.disabled = True
+                elif e.status == 429:
+                    ks.cooldown_until = time.time() + settings.llm_cooldown_s
+                log.warning("[LLMRouter] gemini-search %s -> trying next", e.status)
+                continue
+            except Exception as e:  # network errors, timeouts
+                st["fail"] += 1
+                st["last_status"] = type(e).__name__
+                log.warning("[LLMRouter] gemini-search %s -> trying next", type(e).__name__)
+                continue
+            ms = int((time.perf_counter() - t) * 1000)
+            st["ok"] += 1
+            st["last_status"] = 200
+            st["latency"].append(ms)
+            return {"text": text, "sources": sources, "search_entry": entry, "provider": "gemini", "model": model, "latency_ms": ms}
+        return None
+
     def status(self) -> dict:
         rows = []
         for name in settings.llm_chain:

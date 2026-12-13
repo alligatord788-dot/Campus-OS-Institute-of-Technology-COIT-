@@ -438,3 +438,145 @@ def audit_log(limit: int = 100, scope: Scope = Depends(adm), db: Session = Depen
 
 
 _ = (Enrollment, current_offerings)
+
+
+# ------------------------------------------------------------------ institute site: profile, news, calendar
+from datetime import date as _date  # noqa: E402
+
+from ..models import CalendarEvent, CampusActivity, NewsItem, Setting  # noqa: E402
+from ..services import campus_score as CS  # noqa: E402
+
+
+class ProfileIn(BaseModel):
+    profile: dict
+
+
+@router.get("/site")
+def site(scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict:
+    s = db.get(Setting, "institute")
+    news = db.scalars(select(NewsItem).order_by(NewsItem.published_on.desc()))
+    cal = db.scalars(select(CalendarEvent).order_by(CalendarEvent.start))
+    return {"profile": s.value_json if s else {},
+            "news": [{"id": n.id, "title": n.title, "summary": n.summary, "body": n.body, "category": n.category,
+                      "published_on": n.published_on.isoformat(), "pinned": n.pinned, "status": n.status} for n in news],
+            "calendar": [{"id": e.id, "academic_year": e.academic_year, "semester": e.semester, "kind": e.kind, "title": e.title,
+                          "start": e.start.isoformat(), "end": e.end.isoformat() if e.end else None} for e in cal]}
+
+
+@router.put("/site/profile")
+def save_profile(body: ProfileIn, scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict:
+    allowed = {"name", "short", "motto", "city", "established", "campus_acres", "about", "facts", "rankings", "accreditation", "note"}
+    clean = {k: v for k, v in body.profile.items() if k in allowed}
+    s = db.get(Setting, "institute") or Setting(key="institute", value_json={})
+    s.value_json = {**(s.value_json or {}), **clean}
+    db.merge(s)
+    audit(db, scope, "site.profile", "setting", "institute", fields=sorted(clean))
+    db.commit()
+    return {"profile": s.value_json}
+
+
+class NewsIn(BaseModel):
+    title: str = Field(min_length=5, max_length=160)
+    summary: str = Field(min_length=10, max_length=400)
+    body: str = Field("", max_length=8000)
+    category: str = Field("campus", pattern="^(academics|research|placements|sports|culture|campus)$")
+    published_on: _date
+    pinned: bool = False
+    status: str = Field("published", pattern="^(published|draft)$")
+
+
+@router.post("/site/news")
+def add_news(body: NewsIn, scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict:
+    n = NewsItem(**body.model_dump())
+    db.add(n)
+    db.flush()
+    audit(db, scope, "news.add", "news", n.id)
+    db.commit()
+    return {"id": n.id}
+
+
+@router.put("/site/news/{nid}")
+def edit_news(nid: int, body: NewsIn, scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict:
+    n = db.get(NewsItem, nid)
+    if n is None:
+        raise HTTPException(404, "Not found")
+    for k, v in body.model_dump().items():
+        setattr(n, k, v)
+    audit(db, scope, "news.edit", "news", nid)
+    db.commit()
+    return {"id": n.id}
+
+
+@router.delete("/site/news/{nid}")
+def delete_news(nid: int, scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict:
+    n = db.get(NewsItem, nid)
+    if n is None:
+        raise HTTPException(404, "Not found")
+    db.delete(n)
+    audit(db, scope, "news.delete", "news", nid)
+    db.commit()
+    return {"ok": True}
+
+
+class EventIn(BaseModel):
+    academic_year: str = Field(pattern=r"^\d{4}-\d{2}$")
+    semester: str = Field(min_length=3, max_length=20)
+    kind: str = Field(pattern="^(teaching|exam|holiday|registration|break|event|deadline)$")
+    title: str = Field(min_length=3, max_length=160)
+    start: _date
+    end: _date | None = None
+
+
+@router.post("/site/calendar")
+def add_event(body: EventIn, scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict:
+    if body.end and body.end < body.start:
+        raise HTTPException(400, "The end date is before the start date")
+    e = CalendarEvent(**body.model_dump())
+    db.add(e)
+    db.flush()
+    audit(db, scope, "calendar.add", "calendar", e.id)
+    db.commit()
+    return {"id": e.id}
+
+
+@router.delete("/site/calendar/{eid}")
+def delete_event(eid: int, scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict:
+    e = db.get(CalendarEvent, eid)
+    if e is None:
+        raise HTTPException(404, "Not found")
+    db.delete(e)
+    audit(db, scope, "calendar.delete", "calendar", eid)
+    db.commit()
+    return {"ok": True}
+
+
+# ------------------------------------------------------------------ student activities (campus score)
+@router.get("/activities")
+def activities(status: str = "pending", scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict:
+    q = select(CampusActivity, Student).join(Student, Student.id == CampusActivity.student_id)
+    if status != "all":
+        q = q.where(CampusActivity.status == status)
+    rows = db.execute(q.order_by(CampusActivity.occurred_on.desc()).limit(200)).all()
+    counts = dict(db.execute(select(CampusActivity.status, func.count()).group_by(CampusActivity.status)).all())
+    return {"counts": counts, "rules": CS.rules(),
+            "items": [{"id": a.id, "student": s.user.name, "roll_no": s.roll_no, "department": s.department.code, "category": a.category,
+                       "title": a.title, "level": CS.LEVELS.get(a.level, a.level), "result": CS.RESULTS.get(a.result, a.result),
+                       "points": a.points, "date": a.occurred_on.isoformat(), "status": a.status, "evidence": a.evidence} for a, s in rows]}
+
+
+class ActivityDecideIn(BaseModel):
+    decision: str = Field(pattern="^(verified|rejected)$")
+
+
+@router.post("/activities/{aid}/decide")
+def decide_activity(aid: int, body: ActivityDecideIn, scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict:
+    a = db.get(CampusActivity, aid)
+    if a is None:
+        raise HTTPException(404, "Not found")
+    if a.status != "pending":
+        raise HTTPException(409, "This claim was already decided")
+    a.status = body.decision
+    a.decided_by = scope.principal.user_id
+    audit(db, scope, f"activity.{body.decision}", "activity", aid, points=a.points)
+    db.commit()
+    return {"id": a.id, "status": a.status}

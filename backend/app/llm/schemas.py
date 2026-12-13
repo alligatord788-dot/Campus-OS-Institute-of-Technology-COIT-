@@ -80,3 +80,9 @@ class AdmissionPlanOut(BaseModel):
 class CopilotOut(BaseModel):
     reply: str
     action: dict | None = None  # {"type": ..., "args": {...}}
+
+
+class StudyAnswerOut(BaseModel):
+    answer: str
+    cited: list[int] = Field(default_factory=list, max_length=8)
+    followups: list[str] = Field(default_factory=list, max_length=3)

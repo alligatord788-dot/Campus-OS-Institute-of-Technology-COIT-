@@ -141,3 +141,53 @@ def neet_options(rank: int, category: str, course: str = "MBBS", limit: int = 30
     return {"rank": rank, "category": category, "counts": {b: len(v) for b, v in groups.items()},
             "options": sorted(picked, key=lambda x: -x["probability"])[:limit],
             "disclaimer": "Guidance from MCC 2024–2025 Round 1 and Round 3 allotments; see data/reference/SOURCES.md for limitations."}
+
+
+# ---------------------------------------------------------------- this institute's own B.Tech admission (JEE Advanced)
+CAMPUS_PROGRAMS = [("CHE", "Chemical Engineering"), ("CSE", "Computer Science and Engineering"),
+                   ("EE", "Electrical Engineering"), ("ME", "Mechanical Engineering")]
+CAMPUS_SEATS = {"CHE": 92, "CSE": 128, "EE": 110, "ME": 120}
+
+
+@lru_cache(maxsize=1)
+def campus_cutoffs() -> pd.DataFrame:
+    """Closing ranks for this institute, modelled as the median of the same branch across IITs (final JoSAA round).
+
+    An institute that deploys Campus OS replaces this with its own JoSAA history (same columns)."""
+    df = josaa()
+    df = df[(df["institute_type"] == "IIT") & (df["quota"] == "AI") & df["program_detail"].str.contains("4 Years, Bachelor of Technology")]
+    rows = []
+    for code, branch in CAMPUS_PROGRAMS:
+        sub = df[df["branch"] == branch]
+        for (year, cat, gender), g in sub.groupby(["year", "seat_type", "gender"]):
+            rows.append({"code": code, "branch": branch, "year": int(year), "category": cat, "gender": gender,
+                         "opening": int(g["opening_rank"].median()), "closing": int(g["closing_rank"].median())})
+    return pd.DataFrame(rows)
+
+
+def campus_predict(rank: int, category: str, gender: str) -> dict:
+    cut = campus_cutoffs()
+    pools = ["Gender-Neutral"] if gender == "Gender-Neutral" else GENDERS
+    out = []
+    for code, branch in CAMPUS_PROGRAMS:
+        best = None
+        for pool in pools:
+            h = cut[(cut["code"] == code) & (cut["category"] == category) & (cut["gender"] == pool)].sort_values("year")
+            if h.empty:
+                continue
+            closes = h["closing"].to_numpy(dtype=float)
+            trend = (closes[-1] - closes[0]) / max(1, len(closes) - 1)
+            est = closes[-1] + 0.5 * trend
+            scale = max(float(np.std(closes)), 0.06 * est) + 25
+            p = probability(rank, est, scale)
+            item = {"code": code, "branch": branch, "pool": pool, "seats": CAMPUS_SEATS[code],
+                    "history": [{"year": int(r.year), "opening": int(r.opening), "closing": int(r.closing)} for r in h.itertuples()],
+                    "expected_closing": int(round(est)), "probability": round(p, 3), "bucket": bucket(p)}
+            if best is None or item["probability"] > best["probability"]:
+                best = item
+        if best:
+            out.append(best)
+    out.sort(key=lambda x: -x["probability"])
+    return {"rank": rank, "category": category, "gender": gender, "programs": out,
+            "note": ("Chances use this institute's closing ranks from the last three JoSAA final rounds (category rank, all-India quota). "
+                     "They are guidance, not a guarantee of allotment.")}

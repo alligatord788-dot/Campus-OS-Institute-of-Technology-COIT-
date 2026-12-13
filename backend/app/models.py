@@ -100,6 +100,10 @@ class Course(Base):
     is_lab: Mapped[bool] = mapped_column(Boolean, default=False)
     skills_json: Mapped[list] = mapped_column(JSON, default=list)
     topics_json: Mapped[list] = mapped_column(JSON, default=list)
+    description: Mapped[str] = mapped_column(Text, default="")
+    ltp: Mapped[str] = mapped_column(String(10), default="3-1-0")
+    prerequisites_json: Mapped[list] = mapped_column(JSON, default=list)
+    category: Mapped[str] = mapped_column(String(20), default="Programme core")
     department: Mapped[Department] = relationship()
 
 
@@ -529,3 +533,113 @@ class AuditLog(Base):
     target_id: Mapped[str] = mapped_column(String(40))
     details_json: Mapped[dict] = mapped_column(JSON, default=dict)
     at: Mapped[datetime] = mapped_column(DateTime, server_default=Now, index=True)
+
+
+# ---------------------------------------------------------------- institute content (public site)
+class Setting(Base):
+    __tablename__ = "settings"
+    key: Mapped[str] = mapped_column(String(40), primary_key=True)
+    value_json: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class NewsItem(Base):
+    __tablename__ = "news"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(160))
+    summary: Mapped[str] = mapped_column(String(400))
+    body: Mapped[str] = mapped_column(Text, default="")
+    category: Mapped[str] = mapped_column(String(20), default="campus")
+    published_on: Mapped[date] = mapped_column(Date, index=True)
+    pinned: Mapped[bool] = mapped_column(Boolean, default=False)
+    status: Mapped[str] = mapped_column(String(10), default="published")
+
+
+class CalendarEvent(Base):
+    __tablename__ = "calendar_events"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    academic_year: Mapped[str] = mapped_column(String(9), index=True)
+    semester: Mapped[str] = mapped_column(String(20))
+    kind: Mapped[str] = mapped_column(String(12))
+    title: Mapped[str] = mapped_column(String(160))
+    start: Mapped[date] = mapped_column(Date, index=True)
+    end: Mapped[date | None] = mapped_column(Date, nullable=True)
+    __table_args__ = (CheckConstraint("kind in ('teaching','exam','holiday','registration','break','event','deadline')", name="ck_cal_kind"),)
+
+
+# ---------------------------------------------------------------- study materials, retrieval and study chat
+class CourseMaterial(Base):
+    __tablename__ = "course_materials"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    course_id: Mapped[int] = mapped_column(ForeignKey("courses.id"), index=True)
+    offering_id: Mapped[int | None] = mapped_column(ForeignKey("course_offerings.id"), nullable=True)
+    kind: Mapped[str] = mapped_column(String(12))
+    title: Mapped[str] = mapped_column(String(160))
+    description: Mapped[str] = mapped_column(String(500), default="")
+    week: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    filename: Mapped[str] = mapped_column(String(160), default="")
+    text: Mapped[str] = mapped_column(Text)
+    uploaded_by: Mapped[int | None] = mapped_column(ForeignKey("faculty.id"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=Now)
+    __table_args__ = (CheckConstraint("kind in ('lecture','tutorial','practice','pyq','reference','lab')", name="ck_mat_kind"),)
+
+
+class MaterialChunk(Base):
+    __tablename__ = "material_chunks"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    material_id: Mapped[int] = mapped_column(ForeignKey("course_materials.id", ondelete="CASCADE"), index=True)
+    course_id: Mapped[int] = mapped_column(ForeignKey("courses.id"), index=True)
+    idx: Mapped[int] = mapped_column(Integer)
+    heading: Mapped[str] = mapped_column(String(200), default="")
+    text: Mapped[str] = mapped_column(Text)
+
+
+class ChatThread(Base):
+    __tablename__ = "chat_threads"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), index=True)
+    scope: Mapped[str] = mapped_column(String(10))  # course | path
+    scope_ref: Mapped[str] = mapped_column(String(40))
+    title: Mapped[str] = mapped_column(String(120), default="New conversation")
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=Now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, server_default=Now)
+
+
+class ChatMessage(Base):
+    __tablename__ = "chat_messages"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    thread_id: Mapped[int] = mapped_column(ForeignKey("chat_threads.id", ondelete="CASCADE"), index=True)
+    role: Mapped[str] = mapped_column(String(10))
+    text: Mapped[str] = mapped_column(Text)
+    sources_json: Mapped[list] = mapped_column(JSON, default=list)
+    ai_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=Now)
+
+
+class AssessmentQuestion(Base):
+    __tablename__ = "assessment_questions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id", ondelete="CASCADE"), index=True)
+    qno: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(Text)
+    max_marks: Mapped[float] = mapped_column(Float)
+    topic: Mapped[str] = mapped_column(String(80), default="")
+    model_answer: Mapped[str] = mapped_column(Text, default="")
+    common_mistake: Mapped[str] = mapped_column(Text, default="")
+
+
+# ---------------------------------------------------------------- campus life (score system)
+class CampusActivity(Base):
+    __tablename__ = "campus_activities"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), index=True)
+    category: Mapped[str] = mapped_column(String(12))
+    title: Mapped[str] = mapped_column(String(160))
+    level: Mapped[str] = mapped_column(String(14))
+    result: Mapped[str] = mapped_column(String(14))
+    points: Mapped[int] = mapped_column(Integer, default=0)
+    occurred_on: Mapped[date] = mapped_column(Date)
+    status: Mapped[str] = mapped_column(String(10), default="verified")
+    evidence: Mapped[str] = mapped_column(String(300), default="")
+    decided_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    __table_args__ = (CheckConstraint("category in ('sports','cultural','technical','leadership')", name="ck_act_cat"),
+                      CheckConstraint("status in ('pending','verified','rejected')", name="ck_act_status"))

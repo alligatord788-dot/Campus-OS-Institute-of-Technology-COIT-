@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..authz.scope import NOT_FOUND, Scope, require_role
+from ..config import settings
 from ..db import get_db
 from ..models import (Application, AttendanceRecord, AttendanceSession, Course, FeeInvoice, FeePayment, FeeWaiver, FeedbackSubmission,
                       FinalGrade, Interview, LearningPath, Offering, Opportunity, Prediction, QuizAttempt, Resume, Student, Term)
@@ -50,14 +51,18 @@ def home(scope: Scope = Depends(stu), db: Session = Depends(get_db)) -> dict:
     top = [o for o in OP.list_for_student(db, s, None) if o["match"]["eligible"] and not o["application_status"]][:3]
     g = GM.profile(db, s.user_id)
     g.pop("heatmap")
+    from datetime import date as _d
+    from ..services import campus_score as CS
+    cs = CS.compute(db, _d(2026, 12, 12) if settings.demo_mode else _d.today(), [s.id])[s.id]
+    g["campus"] = {"score": cs["score"], "rank": cs["rank"]}
     alerts = []
     for c in ctx["courses"]:
         if c["band"] in ("at_risk", "watch") and not c["grade"]:
             alerts.append({"kind": "course", "text": f"{c['code']} forecast {c['predicted_pct']}% ({c['band'].replace('_', ' ')})",
-                           "href": "/student/academics"})
+                           "href": f"/student/courses/{c['code']}"})
         if c["attendance_pct"] is not None and c["attendance_pct"] < 75:
             alerts.append({"kind": "attendance", "text": f"{c['code']} attendance {c['attendance_pct']}% is below 75%",
-                           "href": "/student/academics"})
+                           "href": f"/student/courses/{c['code']}#attendance"})
     if inv and inv.status in ("overdue", "pending", "partially_waived") and FE.balance(inv) > 0:
         alerts.append({"kind": "fees", "text": f"Fee balance {inr(FE.balance(inv))} ({inv.status.replace('_', ' ')}), due {inv.due_date:%d %b}",
                        "href": "/student/fees"})
@@ -288,6 +293,65 @@ def learning_short(body: ShortIn, scope: Scope = Depends(stu), db: Session = Dep
     raise HTTPException(400, "Choose a course or an opportunity")
 
 
+class CustomIn(BaseModel):
+    goal_type: str = Field(pattern="^(course|track|topic)$")
+    offering_id: int | None = None
+    track: str | None = None
+    topic: str | None = Field(None, max_length=120)
+    subtopics: list[str] = Field(default_factory=list, max_length=12)
+    days: int = Field(14, ge=3, le=120)
+    hours_per_week: int = Field(8, ge=1, le=40)
+    focus: list[str] = Field(default_factory=lambda: ["theory", "practice"], max_length=6)
+    level: str = Field("intermediate", pattern="^(beginner|intermediate|advanced)$")
+    notes: str = Field("", max_length=400)
+
+
+@router.get("/learning/options")
+def learning_options(scope: Scope = Depends(stu), db: Session = Depends(get_db)) -> dict:
+    s = _me(db, scope)
+    courses = [{"offering_id": o.id, "code": o.course.code, "title": o.course.title, "topics": o.course.topics_json}
+               for o in current_offerings(db, s.id)]
+    return {"courses": courses, "tracks": [{"name": k, "topics": v} for k, v in LE.TRACKS.items()],
+            "focus": [{"id": k, "label": {"theory": "Theory", "practice": "Practice problems", "pyq": "Previous-year questions",
+                                          "quiz": "Quizzes", "projects": "Projects", "revision": "Quick revision sheets"}[k]} for k in LE.FOCUS_TASKS]}
+
+
+@router.post("/learning/custom")
+def learning_custom(body: CustomIn, scope: Scope = Depends(stu), db: Session = Depends(get_db)) -> dict:
+    s = _me(db, scope)
+    target = None
+    if body.goal_type == "course":
+        if not body.offering_id:
+            raise HTTPException(400, "Choose a course")
+        o = _my_offering(db, scope, body.offering_id)
+        goal, topics, target = f"{o.course.code} {o.course.title}", body.subtopics or o.course.topics_json, o.id
+    elif body.goal_type == "track":
+        if body.track not in LE.TRACKS:
+            raise HTTPException(400, "Choose a track")
+        goal, topics = body.track, body.subtopics or LE.TRACKS[body.track]
+    else:
+        if not body.topic or len(body.topic.strip()) < 2:
+            raise HTTPException(400, "Write the topic you want to learn")
+        goal = body.topic.strip()
+        topics = body.subtopics or [f"{goal}: foundations", f"{goal}: core techniques", f"{goal}: applied problems", f"{goal}: review"]
+    res_map = {t: LE.resources_for(t, 2) for t in topics}
+    plan, meta = LE.custom_plan(goal, topics, body.days, body.hours_per_week, body.focus, body.level, body.notes, res_map)
+    plan["settings"] = {"days": body.days, "hours_per_week": body.hours_per_week, "focus": body.focus, "level": body.level, "goal_type": body.goal_type}
+    return _save_path(db, s, "short" if body.days <= 30 else "long", goal, plan, meta, target_offering_id=target)
+
+
+@router.delete("/learning/{path_id}")
+def delete_path(path_id: int, scope: Scope = Depends(stu), db: Session = Depends(get_db)) -> dict:
+    lp = db.get(LearningPath, path_id)
+    if lp is None or lp.student_id != scope.principal.pid:
+        raise NOT_FOUND
+    for qa in db.scalars(select(QuizAttempt).where(QuizAttempt.path_id == lp.id)):
+        db.delete(qa)
+    db.delete(lp)
+    db.commit()
+    return {"ok": True}
+
+
 @router.get("/learning")
 def learning(scope: Scope = Depends(stu), db: Session = Depends(get_db)) -> dict:
     rows = db.scalars(select(LearningPath).where(LearningPath.student_id == scope.principal.pid).order_by(LearningPath.id.desc()).limit(12))
@@ -327,6 +391,7 @@ def quiz(path_id: int, body: QuizIn, scope: Scope = Depends(stu), db: Session = 
 class StartIn(BaseModel):
     role_id: str | None = None
     opportunity_id: int | None = None
+    resume_id: int | None = None
 
 
 @router.post("/interview/start")
@@ -345,6 +410,13 @@ def interview_start(body: StartIn, scope: Scope = Depends(stu), db: Session = De
     db.add(iv)
     db.flush()
     qs, meta = IV.questions(role_id, role_title, student_context(db, s), seed=iv.id)
+    if body.resume_id:
+        res = db.get(Resume, body.resume_id)
+        if res is None or res.student_id != s.id:
+            raise NOT_FOUND
+        rq, _ = IV.resume_questions(res.text, role_title, 2)
+        qs = qs[:1] + rq + qs[1:4]  # one role question first, then the resume, then the rest
+        qs = qs[:5]
     iv.transcript_json = [{"question": q["question"], "signals": q["signals"], "follow_ups": q["follow_ups"], "answer": None}
                           for q in qs]
     db.commit()
@@ -536,9 +608,3 @@ def feedback_submit(oid: int, body: FeedbackIn, scope: Scope = Depends(stu), db:
 
 
 # ------------------------------------------------------------------ gamification
-@router.get("/progress")
-def progress(scope: Scope = Depends(stu), db: Session = Depends(get_db)) -> dict:
-    s = _me(db, scope)
-    return {"me": GM.profile(db, s.user_id), "leaderboard_department": GM.leaderboard(db, "department", s.department_id),
-            "leaderboard_campus": GM.leaderboard(db, "campus", None), "my_student_id": s.id,
-            "ranks": [{"name": n, "from": r} for r, n, _ in GM.RANKS]}

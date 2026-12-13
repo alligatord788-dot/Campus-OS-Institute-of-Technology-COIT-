@@ -476,9 +476,12 @@ def build(db: Session, seed: int = 42) -> dict:
                     tasks += 1
         db.add(Rating(user_id=s.user_id, rating=round(rating, 1), tasks_done=tasks))
 
+    db.flush()
+    from .extras import build_extras
+    extra = build_extras(db, TODAY, demo_student.id)
     db.commit()
     return {"students": len(students), "faculty": sum(len(v) for v in faculty.values()), "offerings": len(offerings),
-            "opportunities": len(opps), "applications": n_apps, "demo_student_id": demo_student.id, "demo_faculty_id": ananya.id}
+            "opportunities": len(opps), "applications": n_apps, "demo_student_id": demo_student.id, "demo_faculty_id": ananya.id, **extra}
 
 
 def reset_and_seed(seed: int = 42) -> dict:

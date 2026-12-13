@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
-import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource-variable/newsreader/opsz.css";
 import "@/styles/globals.css";
 import { ToastProvider } from "@/lib/hooks";
 

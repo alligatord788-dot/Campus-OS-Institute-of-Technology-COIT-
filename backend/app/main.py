@@ -55,7 +55,7 @@ def health() -> dict:
     return {"ok": True, "demo_mode": settings.demo_mode}
 
 
-from .routers import admin, auth, copilot, faculty, public, student  # noqa: E402
+from .routers import admin, auth, copilot, faculty, learn, public, student  # noqa: E402
 
-for r in (auth.router, faculty.router, student.router, admin.router, copilot.router, public.router):
+for r in (auth.router, faculty.router, learn.router, student.router, admin.router, copilot.router, public.router):
     app.include_router(r)
