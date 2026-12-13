@@ -183,7 +183,8 @@ function ShellInner({ role, children }: { role: "student" | "faculty" | "admin";
             {role === "student" ? `${me?.roll_no ?? ""} · ${me?.department_code ?? ""}` : role === "faculty" ? me?.designation : me?.title}
           </div>
           <div className="row" style={{ marginTop: 6 }}>
-            {me?.demo_mode ? <Link className="btn sm" href="/login?switch=1"><ShieldCheck size={14} />Switch role</Link> : null}
+            {me?.demo_mode ? <Link className="btn sm" href="/login?switch=1"><ShieldCheck size={14} />Switch portal</Link> : null}
+            <Link className="btn sm ghost" href="/" title="The institute's public site: admissions, calendar and news">Institute site</Link>
             <button className="btn sm ghost" onClick={signOut} type="button"><LogOut size={14} />Sign out</button>
           </div>
         </div>

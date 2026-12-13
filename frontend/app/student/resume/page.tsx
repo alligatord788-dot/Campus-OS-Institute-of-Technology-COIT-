@@ -91,7 +91,7 @@ export default function Resume() {
                 <Field label="Phone (optional)"><input className="input" value={b.phone} onChange={(e) => setB({ ...b, phone: e.target.value })} /></Field>
                 <Field label="LinkedIn / GitHub (optional)"><input className="input" value={b.link} onChange={(e) => setB({ ...b, link: e.target.value })} /></Field>
               </div>
-              <Field label="Experience — one line each"><textarea className="input" value={b.experience} onChange={(e) => setB({ ...b, experience: e.target.value })} placeholder="Summer intern, XYZ (demo) — analysed 12 relief valves and…" /></Field>
+              <Field label="Experience — one line each"><textarea className="input" value={b.experience} onChange={(e) => setB({ ...b, experience: e.target.value })} placeholder="Summer intern, process plant — analysed 12 relief valves and…" /></Field>
               <Field label="Projects — one line each"><textarea className="input" value={b.projects} onChange={(e) => setB({ ...b, projects: e.target.value })} placeholder="Built a Python model of a shell-and-tube heat exchanger that…" /></Field>
               <Field label="Achievements — one line each"><textarea className="input" value={b.achievements} onChange={(e) => setB({ ...b, achievements: e.target.value })} /></Field>
               <p className="small muted">Name, email, education and skills come from your profile.</p>

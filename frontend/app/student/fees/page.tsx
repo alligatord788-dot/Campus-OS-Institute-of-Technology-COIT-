@@ -85,7 +85,7 @@ export default function Fees() {
                 <Notice tone="danger">The simulated payment failed. Nothing was charged and your balance is unchanged. You can try again.</Notice>
               )}
               <div className="row">
-                {result.payment.status === "success" ? <a className="btn primary" href={`/api/student/fees/payments/${result.payment.payment_id}/receipt.pdf`}><Download size={16} />Download demo receipt</a>
+                {result.payment.status === "success" ? <a className="btn primary" href={`/api/student/fees/payments/${result.payment.payment_id}/receipt.pdf`}><Download size={16} />Download receipt (test mode)</a>
                   : <button className="btn primary" onClick={() => { setResult(null); setKey(uid()); }} type="button">Try again</button>}
                 <button className="btn" onClick={() => setPay(null)} type="button">Close</button>
               </div>
@@ -96,7 +96,7 @@ export default function Fees() {
               <Field label="Payment method">
                 <div className="row">{CH.map((c) => <button key={c.id} className={`btn ${channel === c.id ? "primary" : ""}`} onClick={() => setChannel(c.id)} type="button">{c.icon}{c.label}</button>)}</div>
               </Field>
-              <Notice>This is a demo. No UPI ID, card number, OTP or bank details are collected. Choose an outcome to simulate the gateway response.</Notice>
+              <Notice>The payment gateway is in test mode: no UPI ID, card number, OTP or bank details are collected. Choose an outcome to see how each gateway response is handled.</Notice>
               <div className="row">
                 <button className="btn primary" disabled={busy} onClick={() => submit("success")} type="button">Simulate success</button>
                 <button className="btn" disabled={busy} onClick={() => submit("failure")} type="button">Simulate failure</button>

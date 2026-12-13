@@ -48,7 +48,7 @@ export default function Opportunities() {
           ))}
         </div>
       )}
-      <p className="small muted">Corporate listings are fictional companies created for this demo.</p>
+      <p className="small muted">Corporate listings in this deployment are sample companies.</p>
     </>
   );
 }

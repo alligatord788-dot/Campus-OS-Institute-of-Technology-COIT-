@@ -43,7 +43,7 @@ function Analytics() {
   return (
     <div className="stack">
       <div className="grid g3">
-        <Stat label="Applicants this cycle" value={data.applicants} hint="Synthetic demo pool" />
+        <Stat label="Applicants this cycle" value={data.applicants} hint="Sample applicant pool" />
         <Stat label="Categories" value={Object.keys(data.by_category).length} hint={Object.entries(data.by_category).map(([k, v]) => `${k} ${v}`).join(" · ")} />
         <Field label="Benchmark against peer institute">
           <select className="input" value={peer} onChange={(e) => setPeer(e.target.value)}>{peers?.peers?.map((p: string) => <option key={p}>{p}</option>)}</select>

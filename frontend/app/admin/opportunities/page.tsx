@@ -49,7 +49,7 @@ export default function Opportunities() {
           </table>
         </div>
       </Card>
-      <p className="small muted">All companies in this demo are fictional and labelled “(demo)”.</p>
+      <p className="small muted">Companies listed in this deployment are sample organisations and carry a “(demo)” tag so they can't be mistaken for real firms.</p>
       {open ? (
         <Modal title="New corporate drive" onClose={() => setOpen(false)}>
           <div className="grid g2">
