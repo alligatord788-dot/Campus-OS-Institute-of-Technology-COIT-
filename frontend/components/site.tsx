@@ -35,7 +35,7 @@ export function SiteHeader() {
       </nav>
       <div className="row" style={{ flexWrap: "nowrap" }}>
         <ThemeToggle />
-        <Link className="btn primary" href="/login">Sign in to your portal</Link>
+        {path === "/login" ? null : <Link className="btn primary" href="/login">Sign in to your portal</Link>}
       </div>
     </header>
   );
