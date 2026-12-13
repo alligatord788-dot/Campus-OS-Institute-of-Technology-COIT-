@@ -27,6 +27,25 @@ if (-not (Test-Path $reqStamp) -or (Get-Content $reqStamp -ErrorAction SilentlyC
   if ($LASTEXITCODE -eq 0) { Set-Content -Path $reqStamp -Value $reqHash } else { Write-Host "pip install failed - see the messages above." -ForegroundColor Red; exit 1 }
 }
 
+# A server from an earlier run may still hold the ports; stop it so the new one can start.
+function Free-Port($port, $names) {
+  $conns = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
+  foreach ($c in $conns) {
+    $p = Get-Process -Id $c.OwningProcess -ErrorAction SilentlyContinue
+    if (-not $p) { continue }
+    if ($names -contains $p.ProcessName) {
+      Write-Host "Stopping an earlier $($p.ProcessName) server on port $port (PID $($p.Id))..."
+      Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+    } else {
+      Write-Host "Port $port is used by another program: $($p.ProcessName) (PID $($p.Id)). Close it, then run this again." -ForegroundColor Red
+      exit 1
+    }
+  }
+}
+Free-Port 3000 @("node")
+Free-Port 8000 @("python", "python3", "uvicorn")
+Start-Sleep -Milliseconds 500
+
 Start-Process powershell -ArgumentList "-NoExit", "-Command", "`$host.UI.RawUI.WindowTitle='Campus OS API'; Set-Location '$root\backend'; & '$venvPy' -m uvicorn app.main:app --reload --port 8000"
 Start-Process powershell -ArgumentList "-NoExit", "-Command", "`$host.UI.RawUI.WindowTitle='Campus OS Web'; `$env:NEXT_TELEMETRY_DISABLED='1'; `$env:Path='$env:Path'; Set-Location '$root\frontend'; pnpm dev"
 
