@@ -17,25 +17,40 @@ function Ask($question) {
 function Have-Winget { return [bool](Get-Command winget -ErrorAction SilentlyContinue) }
 
 # Returns the path of a real Python >= 3.12 (ignores the Microsoft Store "python" shortcut).
-function Find-Python {
-  $candidates = @()
+# Looks in: the py launcher, the registry entries Python's installers write, the usual install folders, and PATH.
+function Find-Python([switch]$ShowChecks) {
+  $candidates = New-Object System.Collections.Generic.List[string]
   if (Get-Command py -ErrorAction SilentlyContinue) {
     foreach ($v in @("-3.13", "-3.12", "-3")) {
       $p = (& py $v -c "import sys; print(sys.executable)" 2>$null | Select-Object -First 1)
-      if ($LASTEXITCODE -eq 0 -and $p) { $candidates += $p.Trim() }
+      if ($LASTEXITCODE -eq 0 -and $p) { $candidates.Add($p.Trim()) }
     }
   }
-  foreach ($dir in @("$env:LOCALAPPDATA\Programs\Python", "$env:ProgramFiles", "C:\")) {
-    if (Test-Path $dir) {
+  foreach ($hive in @("HKCU:\Software\Python\PythonCore", "HKLM:\Software\Python\PythonCore", "HKLM:\Software\WOW6432Node\Python\PythonCore")) {
+    if (Test-Path $hive) {
+      Get-ChildItem $hive -ErrorAction SilentlyContinue | ForEach-Object {
+        $ip = Join-Path $_.PSPath "InstallPath"
+        if (Test-Path $ip) {
+          $k = Get-ItemProperty $ip -ErrorAction SilentlyContinue
+          if ($k.ExecutablePath) { $candidates.Add($k.ExecutablePath) }
+          if ($k."(default)") { $candidates.Add((Join-Path $k."(default)" "python.exe")) }
+        }
+      }
+    }
+  }
+  foreach ($dir in @("$env:LOCALAPPDATA\Programs\Python", "$env:ProgramFiles", "${env:ProgramFiles(x86)}", "C:\")) {
+    if ($dir -and (Test-Path $dir)) {
       Get-ChildItem $dir -Directory -Filter "Python3*" -ErrorAction SilentlyContinue | Sort-Object Name -Descending |
-        ForEach-Object { $exe = Join-Path $_.FullName "python.exe"; if (Test-Path $exe) { $candidates += $exe } }
+        ForEach-Object { $candidates.Add((Join-Path $_.FullName "python.exe")) }
     }
   }
-  $cmd = Get-Command python -ErrorAction SilentlyContinue
-  if ($cmd -and $cmd.Source -notlike "*WindowsApps*") { $candidates += $cmd.Source }
-  foreach ($exe in $candidates) {
+  Get-Command python, python3 -All -ErrorAction SilentlyContinue | Where-Object { $_.Source -notlike "*WindowsApps*" } |
+    ForEach-Object { $candidates.Add($_.Source) }
+  foreach ($exe in ($candidates | Select-Object -Unique)) {
+    if (-not (Test-Path $exe)) { if ($ShowChecks) { Write-Host "  checked $exe - missing" }; continue }
     $ver = (& $exe -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>$null | Select-Object -First 1)
     if ($LASTEXITCODE -eq 0 -and $ver -and ([version]$ver.Trim() -ge [version]"3.12")) { return $exe }
+    if ($ShowChecks) { Write-Host "  checked $exe - version '$ver' not usable" }
   }
   return $null
 }
@@ -56,8 +71,18 @@ if (-not $python) {
     winget install -e --id Python.Python.3.13 --scope user --accept-package-agreements --accept-source-agreements
     Refresh-Path
     $python = Find-Python
+    if (-not $python) {
+      # winget may report an existing install whose files are gone or not registered: reinstall it cleanly.
+      Write-Host "winget lists Python 3.13 as installed, but no working python.exe was found. Reinstalling..." -ForegroundColor Yellow
+      winget install -e --id Python.Python.3.13 --scope user --force --accept-package-agreements --accept-source-agreements
+      Refresh-Path
+      $python = Find-Python
+    }
   }
-  if (-not $python) { Fail "Install Python 3.13 from https://www.python.org/downloads/ (tick 'Add python.exe to PATH'), then run setup again." }
+  if (-not $python) {
+    Write-Host "Locations checked:"; Find-Python -ShowChecks | Out-Null
+    Fail "Install Python 3.13 from https://www.python.org/downloads/ (tick 'Add python.exe to PATH'), then run setup again."
+  }
 }
 Write-Host "Python: $python ($(& $python --version))"
 
