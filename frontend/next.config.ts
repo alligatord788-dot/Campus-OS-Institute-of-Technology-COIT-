@@ -6,6 +6,9 @@ const backend = process.env.BACKEND_URL || "http://localhost:8000";
 
 const config: NextConfig = {
   reactStrictMode: true,
+  // Don't let `next dev` write AGENTS.md instructions into the project.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   poweredByHeader: false,
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${backend}/api/:path*` }];

@@ -39,3 +39,6 @@ dist/
 *.zip
 .DS_Store
 Thumbs.db
+
+# Next.js dev-generated agent notes
+frontend/AGENTS.md
