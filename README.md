@@ -33,12 +33,9 @@ Browser ── Next.js 16 (App Router, client pages) ──rewrite /api/*──�
 
 ## Quick start (Windows)
 
-Prerequisites: Python 3.12+, Node.js 22 LTS, Git.
+Double-click **`scripts\setup.cmd`** once, then **`scripts\run.cmd`** to start. Setup finds Python 3.12+ and Node.js 20.9+ and offers to install them with winget if missing. It also creates the virtual environment, installs packages, generates `backend\.env` secrets and enables the git hooks. Run opens two windows (API on :8000, web on :3000) and launches the browser when both are ready.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\setup.ps1   # venv, packages, backend\.env with generated secrets, git hooks
-powershell -ExecutionPolicy Bypass -File scripts\run.ps1     # API on :8000, web on :3000
-```
+From a terminal, the same steps are `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1` and `...\run.ps1`.
 
 Open http://localhost:3000 and use the **demo role switcher** on the sign-in page.
 
