@@ -49,28 +49,6 @@ def login(body: LoginIn, resp: Response, db: Session = Depends(get_db)) -> dict:
     return _me(db, user, pid)
 
 
-@router.get("/demo-accounts")
-def demo_accounts(db: Session = Depends(get_db)) -> dict:
-    if not settings.demo_mode:
-        raise HTTPException(404, "Not found")
-    users = db.scalars(select(User).where(User.is_demo.is_(True))).all()
-    return {"accounts": [{"role": u.role, "name": u.name} for u in sorted(users, key=lambda u: ["student", "faculty", "admin"].index(u.role))]}
-
-
-@router.post("/demo/{role}")
-def demo_login(role: str, resp: Response, db: Session = Depends(get_db)) -> dict:
-    if not settings.demo_mode:
-        raise HTTPException(404, "Not found")
-    if role not in ("student", "faculty", "admin"):
-        raise HTTPException(400, "Unknown role")
-    user = db.scalar(select(User).where(User.role == role, User.is_demo.is_(True)))
-    if user is None:
-        raise HTTPException(404, "No demo account for this role")
-    pid = profile_for(db, user)
-    _set_cookie(resp, user, pid)
-    return _me(db, user, pid)
-
-
 class RoleLoginIn(BaseModel):
     role: str
     email: str

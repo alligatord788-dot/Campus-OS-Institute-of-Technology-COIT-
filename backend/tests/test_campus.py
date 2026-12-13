@@ -54,7 +54,7 @@ def test_study_chat_cites_materials_and_is_private(client, student):
     assert student.get(f"/api/student/study/threads/{t['id']}").json()["messages"][-1]["role"] == "assistant"
     assert student.post("/api/student/study/threads", json={"scope": "course", "ref": "COL301"}).status_code == 403
     other = TestClient(client.app)
-    other.post("/api/auth/demo/faculty")
+    other.post("/api/auth/sign-in/faculty", json={"role": "faculty", "email": "f@example.com", "password": "x"})
     assert other.get(f"/api/student/study/threads/{t['id']}").status_code == 403
 
 

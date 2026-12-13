@@ -1,4 +1,4 @@
-"""Single source of truth for data isolation (BLUEPRINT §6).
+"""Single source of truth for data isolation.
 
 Faculty and student routers must resolve a Scope and pass it to every query.
 Out-of-scope objects raise 404 (not 403) so their existence is not revealed.

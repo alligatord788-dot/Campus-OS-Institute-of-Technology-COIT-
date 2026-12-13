@@ -1,4 +1,4 @@
-"""Reliable-LLM contract (BLUEPRINT §11).
+"""Reliable-LLM contract.
 
 typed request -> Pydantic schema -> validate -> one repair retry -> next provider -> cache -> static fallback.
 Logs contain only provider, status and latency.

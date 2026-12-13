@@ -104,21 +104,13 @@ def test_resume_upload_txt(student):
 def test_admin_pages(admin):
     for path in ("/api/admin/overview", "/api/admin/students", "/api/admin/faculty", "/api/admin/offerings", "/api/admin/fees/invoices",
                  "/api/admin/fees/payments", "/api/admin/fees/waivers", "/api/admin/opportunities", "/api/admin/placement/funnel",
-                 "/api/admin/mlops", "/api/admin/llm/status", "/api/admin/audit", "/api/admin/admissions/peers",
-                 "/api/admin/admissions/analytics"):
+                 "/api/admin/mlops", "/api/admin/llm/status", "/api/admin/audit", "/api/admin/admissions/analytics"):
         r = admin.get(path)
         assert r.status_code == 200, (path, r.text[:300])
     st = admin.post("/api/admin/llm/chaos", json={"provider": "gemini", "disabled": True}).json()
     assert next(x for x in st["chain"] if x["provider"] == "gemini")["chaos_disabled"]
     admin.post("/api/admin/llm/chaos", json={"provider": "gemini", "disabled": False})
     assert admin.post("/api/admin/mlops/drift").status_code == 200
-
-
-def test_public_admissions(client):
-    r = client.get("/api/public/admissions/jee?rank=15000&category=OPEN&explain=true").json()
-    assert r["options"] and r["explanation"]["summary"]
-    n = client.get("/api/public/admissions/neet?rank=20000").json()
-    assert "options" in n
 
 
 def test_assessment_editor(faculty):

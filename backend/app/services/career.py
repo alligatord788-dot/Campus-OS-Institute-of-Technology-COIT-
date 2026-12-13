@@ -1,4 +1,4 @@
-"""Career guidance: role fit from the student's skill vector, gaps, and an AI narrative (BLUEPRINT §10.3)."""
+"""Career guidance: role fit from the student's skill vector, gaps, and an AI narrative."""
 from __future__ import annotations
 
 from ..llm.router import get_router

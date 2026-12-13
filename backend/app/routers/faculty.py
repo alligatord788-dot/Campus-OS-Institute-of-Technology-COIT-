@@ -1,4 +1,4 @@
-"""Professor portal: strictly course-scoped (BLUEPRINT §6, §7)."""
+"""Professor portal: strictly course-scoped."""
 from __future__ import annotations
 
 import csv

@@ -13,13 +13,13 @@ Campus OS is one platform with three strictly separated portals:
 - **Professor:** a course-scoped teaching workspace.
 - **Admin / placement cell:** institute operations and intelligence.
 
-A public page helps JEE and NEET aspirants check their admission chances. AI is used where it helps a decision, and every AI answer has a rule-based backup, so the product never goes dark.
+A public institute site carries rankings, news and the academic calendar, and lets JEE (Advanced) aspirants check their chances for the institute's four B.Tech programmes. AI is used where it helps a decision, and every AI answer has a rule-based backup, so the product never goes dark.
 
 **At a glance:**
-- 3 portals and a public tool.
-- 37 screens.
-- 33 automated tests, covering isolation, grading, fees, matching, the LLM router and end-to-end flows.
-- Official JoSAA (2024–2026) and MCC (2024–2025) closing-rank data.
+- 3 portals and a public institute site.
+- 45 screens.
+- 42 automated tests, covering isolation, grading, fees, matching, the LLM router, course pages, the study chat, the campus score and end-to-end flows.
+- Official JoSAA (2024–2026) closing-rank data.
 - A course-outcome forecaster with champion/challenger MLOps.
 - Works fully offline from AI providers.
 
@@ -39,7 +39,7 @@ AI tools exist, but they are single-purpose, unaware of institutional data, and 
 |---|---|
 | **Student** | Course-wise forecasts with reasons · profile-driven careers and skill gaps · resume ATS and builder · short and long learning paths with quizzes · mock interviews with a rubric · opportunities ranked by match % with apply and tracking · simulated fee payment, receipt and waivers · anonymous feedback · streaks, rating and leaderboards |
 | **Professor** | Roll call, CSV and live-code attendance · assessment editor · marks grid with paste-from-Excel validation · relative grading with a live histogram, publish/unpublish and CSV/PDF export · feedback released at k ≥ 5 with sentiment and an AI summary · research/lab/TA openings and applicants |
-| **Admin** | KPIs and risk by department · directories · course assignment · invoices, offline payments with verification, the waiver queue · admission assistant (JEE Main, JEE Advanced, NEET) and batch analytics · corporate drives and applicant status · placement funnel · MLOps · AI reliability with a chaos switch · audit log |
+| **Admin** | KPIs and risk by department · directories · course assignment · invoices, offline payments with verification, the waiver queue · admissions: this cycle's applicants and a candidate check against the institute's own closing ranks · corporate drives and applicant status · placement funnel · MLOps · AI reliability with a chaos switch · audit log |
 | **Shared** | A Copilot on every page, built only from data the user may see, that can propose a safe page action |
 
 **The core loop.** A professor publishes grades, and the student's CGPA, skills and forecasts update. The student's profile edit changes opportunity match % live. An application status set by the professor or placement cell appears on the student's tracker. A payment or waiver decision updates the invoice for both sides.
@@ -74,7 +74,7 @@ Browser ─► Next.js 16 (App Router)   proxy.ts: role-tree redirects (UX only)
 
 | Layer | Choice | Why |
 |---|---|---|
-| Frontend | Next.js 16.5, React 19.3, TypeScript 5.9, Recharts, lucide-react, self-hosted Manrope and JetBrains Mono | App Router, server rewrites for a same-origin API, small dependency set |
+| Frontend | Next.js 16.5, React 19.3, TypeScript 5.9, Recharts, lucide-react, self-hosted Manrope and Newsreader | App Router, server rewrites for a same-origin API, small dependency set |
 | Styling | Plain CSS with design tokens (light and dark), WCAG AA colour pairs | No UI kit look, about 19 KB of CSS |
 | Backend | FastAPI 0.168, SQLAlchemy 2.1, Pydantic 2.14, SQLite (WAL) | Typed contracts and zero-ops storage |
 | Auth | argon2 password hashing, HS256 JWT in an httpOnly SameSite cookie | No tokens in JavaScript |
@@ -184,7 +184,6 @@ Each conducted assessment has a question paper with marks, a model answer and th
 | Data | Source | Size |
 |---|---|---|
 | JoSAA opening/closing ranks, 2024–2026 final rounds | Official JoSAA portal (collected through its own web form) | 36,141 rows · 138 institutes |
-| MCC NEET UG allotments, 2024–2025 rounds 1 and 3 | Official MCC result PDFs | 10,797 groups from 128,957 rows |
 | Career roles | Curated, with O*NET references, plus 3 core-engineering roles | 21 roles · 59 skills |
 | Learning resources | Free public material, every link checked on 11 Dec 2026 | 99 |
 | Interview questions | Written for the project | 106 |
@@ -208,10 +207,10 @@ There is no payment gateway (payments are simulated) and no third-party analytic
 
 See `docs/screenshots/`. Each screen comes in `-light.jpg` and `-dark.jpg`:
 
-- landing and Check your chances
-- professor: courses, risk, marks, grading, feedback, the isolation 404, applicants
-- student: home, academics, careers, opportunity match, learning, fees, progress
-- admin: overview, fees, admissions, placements, MLOps, AI reliability
+- public site: home, admission chances, academic calendar, sign-in
+- professor: courses, risk, marks, grading, study materials, feedback, the isolation 404
+- student: home, course page, study chat, question-wise review, learning plan, campus score, opportunity match, fees
+- admin: overview, fees, admissions, activities, institute website, MLOps, AI reliability
 
 ## 11 · Challenges
 

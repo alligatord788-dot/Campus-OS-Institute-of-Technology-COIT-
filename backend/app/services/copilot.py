@@ -1,4 +1,4 @@
-"""Shared Copilot (BLUEPRINT §10.7): one endpoint, context built from the caller's Scope only."""
+"""Shared Copilot: one endpoint, context built from the caller's Scope only."""
 from __future__ import annotations
 
 import re

@@ -1,4 +1,4 @@
-"""Deterministic AI-Fit / match % (BLUEPRINT §9)."""
+"""Deterministic AI-Fit / match %."""
 from __future__ import annotations
 
 

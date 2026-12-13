@@ -1,4 +1,4 @@
-"""Admin portal: institute-wide (BLUEPRINT §6, §7, §9, §10a, §11, §12)."""
+"""Admin portal: institute-wide."""
 from __future__ import annotations
 
 import csv
@@ -228,25 +228,17 @@ def fees_export(scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> R
 
 
 # ------------------------------------------------------------------ admissions
-@router.get("/admissions/peers")
-def peers(scope: Scope = Depends(adm)) -> dict:
-    return {"peers": AD.peer_institutes()}
-
-
 @router.get("/admissions/analytics")
-def admissions_analytics(peer: str = "National Institute of Technology, Tiruchirappalli", scope: Scope = Depends(adm),
-                         db: Session = Depends(get_db)) -> dict:
-    if peer not in AD.peer_institutes():
-        raise HTTPException(400, "Choose a peer institute from the list")
+def admissions_analytics(scope: Scope = Depends(adm), db: Session = Depends(get_db)) -> dict:
     apps = [{"rank": a.rank, "category": a.category, "preferences": a.preferences_json}
             for a in db.scalars(select(Applicant).where(Applicant.exam == "JEE"))]
     cat = Counter(a["category"] for a in apps)
     ranks = sorted(a["rank"] for a in apps)
-    buckets = [(0, 10000), (10000, 25000), (25000, 50000), (50000, 100000), (100000, 10**9)]
-    hist = [{"range": f"{lo // 1000}k–{hi // 1000}k" if hi < 10**9 else f"{lo // 1000}k+",
+    buckets = [(0, 2500), (2500, 5000), (5000, 10000), (10000, 20000), (20000, 10**9)]
+    hist = [{"range": f"{lo / 1000:g}k–{hi / 1000:g}k" if hi < 10**9 else f"{lo // 1000}k+",
              "count": sum(1 for r in ranks if lo <= r < hi)} for lo, hi in buckets]
-    return {"applicants": len(apps), "by_category": dict(cat), "rank_histogram": hist, **AD.batch_analytics(apps, peer),
-            "note_data": "Applicants are synthetic (demo). Cut-offs come from official JoSAA closing ranks."}
+    return {"applicants": len(apps), "by_category": dict(cat), "rank_histogram": hist, **AD.campus_batch(apps),
+            "note_data": "Applicants in this deployment are a sample pool; ranks are JEE (Advanced) category ranks."}
 
 
 # ------------------------------------------------------------------ corporate opportunities & placement
@@ -444,7 +436,7 @@ _ = (Enrollment, current_offerings)
 # ------------------------------------------------------------------ institute site: profile, news, calendar
 from datetime import date as _date  # noqa: E402
 
-from ..models import CalendarEvent, CampusActivity, NewsItem, Setting  # noqa: E402
+from ..models import CalendarEvent, NewsItem, Setting  # noqa: E402
 from ..services import campus_score as CS  # noqa: E402
 
 

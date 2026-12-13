@@ -1,4 +1,4 @@
-"""Anonymous course feedback with a k-anonymity gate and AI summary (BLUEPRINT §10.4)."""
+"""Anonymous course feedback with a k-anonymity gate and AI summary."""
 from __future__ import annotations
 
 from collections import Counter

@@ -1,13 +1,12 @@
-"""XP, Elo-style rating, ranks, streaks and leaderboards (BLUEPRINT §15)."""
+"""Study activity: XP, streaks, the activity heatmap and badges. Rankings use the campus score (campus_score.py)."""
 from __future__ import annotations
 
-from collections import defaultdict
 from datetime import date, timedelta
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ..models import ActivityLog, Badge, Rating, Student, User
+from ..models import ActivityLog, Badge, Rating
 
 RANKS = [(0, "Novice", "newbie"), (1200, "Apprentice", "pupil"), (1400, "Practitioner", "specialist"),
          (1600, "Expert", "expert"), (1900, "Master", "cm"), (2100, "Grandmaster", "gm")]
@@ -72,17 +71,3 @@ def profile(db: Session, user_id: int, today: date | None = None) -> dict:
         auto.append("xp_1000")
     return {"rating": rating, "rank": rank_for(rating), "xp_total": sum(per_day.values()), "streak": st,
             "heatmap": heat, "badges": sorted(set(badges) | set(auto)), "tasks_done": r.tasks_done if r else 0}
-
-
-def leaderboard(db: Session, scope: str, department_id: int | None, limit: int = 25) -> list[dict]:
-    q = (select(Student, User.name, Rating.rating).join(User, User.id == Student.user_id)
-         .join(Rating, Rating.user_id == Student.user_id))
-    if scope == "department" and department_id:
-        q = q.where(Student.department_id == department_id)
-    rows = db.execute(q.order_by(Rating.rating.desc()).limit(limit)).all()
-    xp = defaultdict(int)
-    for uid, total in db.execute(select(ActivityLog.user_id, func.sum(ActivityLog.xp)).group_by(ActivityLog.user_id)):
-        xp[uid] = int(total)
-    return [{"position": i + 1, "student_id": s.id, "name": name, "department": s.department.code,
-             "batch": s.batch.admission_year, "rating": rating, "rank": rank_for(rating)["name"],
-             "tier": rank_for(rating)["tier"], "xp": xp[s.user_id]} for i, (s, name, rating) in enumerate(rows)]

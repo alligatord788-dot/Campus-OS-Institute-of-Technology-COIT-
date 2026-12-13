@@ -1,4 +1,4 @@
-"""Role and data isolation (BLUEPRINT §6): out-of-scope objects must 404, wrong roles must 403, anonymous must 401."""
+"""Role and data isolation: out-of-scope objects must 404, wrong roles must 403, anonymous must 401."""
 from __future__ import annotations
 
 import pytest
@@ -119,7 +119,7 @@ def test_copilot_student_context_is_scoped(student):
         ctx = context_for(db, scope, {"label": "Home"})
     assert ctx["name"] == me["name"]
     text = str(ctx)
-    from app.models import Student, User
+    from app.models import User
     with SessionLocal() as db:
         others = [u.name for u in db.query(User).filter(User.role == "student", User.id != me["user_id"]).limit(40)]
     assert not any(o in text for o in others)

@@ -223,10 +223,6 @@ ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column;
 .grid-input.bad { border-color: var(--danger); background: var(--danger-soft); }
 .code-box { font-family: var(--font-mono); font-size: 56px; letter-spacing: 0.18em; text-align: center; padding: 18px;
   background: var(--surface-sunken); border-radius: var(--r-card); border: 1px dashed var(--border-strong); }
-.role-card { display: flex; flex-direction: column; gap: 10px; text-align: left; cursor: pointer; font: inherit; color: inherit;
-  transition: border-color 120ms var(--ease), transform 120ms var(--ease); }
-.role-card:hover { border-color: var(--primary); }
-.watermark { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
 
 /* ---------- fixes from visual QA ---------- */
 .card.flush > .card-head { padding: 16px 20px 0; }

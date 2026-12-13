@@ -1,4 +1,4 @@
-"""Relational data model (BLUEPRINT §7)."""
+"""Relational data model."""
 from __future__ import annotations
 
 from datetime import date, datetime

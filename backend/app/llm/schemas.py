@@ -72,11 +72,6 @@ class MatchNoteOut(BaseModel):
     note: str
 
 
-class AdmissionPlanOut(BaseModel):
-    summary: str
-    tips: list[str] = Field(default_factory=list, max_length=5)
-
-
 class CopilotOut(BaseModel):
     reply: str
     action: dict | None = None  # {"type": ..., "args": {...}}

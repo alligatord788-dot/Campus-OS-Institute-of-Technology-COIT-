@@ -1,4 +1,4 @@
-"""Deterministic synthetic institute (BLUEPRINT §12).
+"""Deterministic synthetic institute.
 
 Generative process (documented for the docs' Dataset section):
   ability a ~ N(0,1) per student, clipped to [-1.6, 2.2]; preparation p in 1..5 drawn from a;
@@ -345,7 +345,6 @@ def build(db: Session, seed: int = 42) -> dict:
         db.add(w)
 
     # ---------------- opportunities
-    sana_menon = faculty["CHE"]
     campus = [
         (ananya, "campus_research", "Catalyst screening for green hydrogen", "Screen nickel-based catalysts for ammonia cracking using kinetic models and lab data; write up results for a group report.",
          ["Python", "Reaction kinetics", "Data analysis", "Technical writing"], ["CHE"], [2023, 2024], 7.0, "₹8,000/month", True),
@@ -453,7 +452,7 @@ def build(db: Session, seed: int = 42) -> dict:
     cats = ["OPEN"] * 40 + ["OBC-NCL"] * 27 + ["SC"] * 15 + ["EWS"] * 10 + ["ST"] * 8
     states = ["Maharashtra", "Uttar Pradesh", "Telangana", "Rajasthan", "Bihar", "Karnataka", "Tamil Nadu", "Delhi", "Gujarat", "West Bengal"]
     for i in range(300):
-        rank = int(math.exp(rng.uniform(math.log(2500), math.log(120000))))
+        rank = int(math.exp(rng.uniform(math.log(400), math.log(25000))))  # JEE (Advanced) category ranks
         db.add(Applicant(name=f"Applicant {i + 1:03d}", exam="JEE", rank=rank, category=rng.choice(cats),
                          gender_pool=rng.choice(["Gender-Neutral"] * 3 + ["Female-only (including Supernumerary)"]),
                          home_state=rng.choice(states), preferences_json=rng.sample(["CHE", "CSE", "EE", "ME"], 3)))

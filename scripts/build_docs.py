@@ -27,17 +27,19 @@ FONT = "Calibri"
 MONO = "Consolas"
 
 CAPTIONS = {
-    "01-landing": "Landing page", "02-check-your-chances": "Public admission tool (JEE Main)",
+    "01-home": "Public site: the institute's home page", "02-admission": "Public site: B.Tech admission chances",
+    "03-calendar": "Public site: academic calendar", "04-sign-in": "One sign-in page for every portal",
     "10-faculty-courses": "Professor: my courses", "11-faculty-risk": "Professor: students and risk with reasons",
     "12-faculty-marks": "Professor: marks grid", "13-faculty-grading": "Professor: relative grading curve",
-    "14-faculty-feedback": "Professor: anonymous feedback and AI summary", "15-faculty-isolation-404": "Isolation: a course the professor does not teach",
-    "16-faculty-applicants": "Professor: applicants to own posting", "20-student-home": "Student: home",
-    "21-student-academics": "Student: academics and forecasts", "22-student-careers": "Student: careers and skill gaps",
-    "23-student-opportunity-match": "Student: opportunity match", "24-student-learning": "Student: learning paths",
-    "25-student-fees": "Student: fees (simulated payment)", "26-student-progress": "Student: progress and leaderboard",
+    "14-faculty-materials": "Professor: study materials", "15-faculty-feedback": "Professor: anonymous feedback and AI summary",
+    "16-faculty-isolation-404": "Isolation: a course the professor does not teach",
+    "20-student-home": "Student: home", "21-student-course": "Student: course page",
+    "22-student-study-chat": "Student: study chat beside the course notes", "23-student-question-review": "Student: question-wise review",
+    "24-student-learning-plan": "Student: personalised learning plan with tutor", "25-student-progress": "Student: campus score and rankings",
+    "26-student-opportunity": "Student: opportunity match", "27-student-fees": "Student: fees (test-mode payment)",
     "30-admin-overview": "Admin: institute overview", "31-admin-fees": "Admin: fees and waivers",
-    "32-admin-admissions": "Admin: admission assistant", "33-admin-placements": "Admin: placement funnel",
-    "34-admin-mlops": "Admin: MLOps", "35-admin-reliability": "Admin: AI reliability",
+    "32-admin-admissions": "Admin: admissions", "33-admin-activities": "Admin: activities and awards",
+    "34-admin-site": "Admin: institute website editor", "35-admin-mlops": "Admin: MLOps", "36-admin-reliability": "Admin: AI reliability",
 }
 
 

@@ -1,4 +1,4 @@
-"""Repo-cleanliness scanner (BLUEPRINT §16.8).
+"""Repo-cleanliness scanner.
 
 Blocks commits / ZIP builds / doc exports whose public artifacts contain terms from the
 git-ignored local denylist (.planning/denylist.txt) or links to hackathon-listing sites.

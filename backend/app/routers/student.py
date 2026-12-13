@@ -1,7 +1,7 @@
-"""Student portal: everything is scoped to the signed-in student (BLUEPRINT §6, §10)."""
+"""Student portal: everything is scoped to the signed-in student."""
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import datetime
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response

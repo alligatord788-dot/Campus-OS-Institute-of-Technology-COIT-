@@ -3,9 +3,9 @@
 :root {
   --bg: #F3EEE4; --surface-1: #FBF8F2; --surface-2: #FFFDF8; --surface-sunken: #EAE3D5;
   --border: #DDD4C3; --border-strong: #C3B8A2; --rule: #2B2F36;
-  --text: #22252B; --text-2: #4A4D54; --text-muted: #6A6C70;
+  --text: #22252B; --text-2: #4A4D54; --text-muted: #616368;
   --primary: #2E4A7D; --primary-hover: #243C67; --on-primary: #FFFFFF; --primary-soft: #E1E7F1;
-  --accent: #A8701A; --accent-soft: #F3E6CC;
+  --accent: #8A5A12; --accent-soft: #F3E6CC;
   --success: #3F6B3A; --warning: #8A5A00; --danger: #A63D32; --info: #2E4A7D;
   --success-soft: #E0EAD8; --warning-soft: #F3E6CC; --danger-soft: #F4DED9; --info-soft: #E1E7F1;
   --olive: #7A6A24; --plum: #6B5B95;

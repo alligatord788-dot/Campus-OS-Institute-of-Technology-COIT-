@@ -1,4 +1,4 @@
-"""Relative grading engine (BLUEPRINT §8). Pure functions; mirrored in frontend/lib/grading.ts."""
+"""Relative grading engine. Pure functions."""
 from __future__ import annotations
 
 from dataclasses import dataclass

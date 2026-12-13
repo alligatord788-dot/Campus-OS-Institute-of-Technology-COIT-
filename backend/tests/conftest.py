@@ -31,7 +31,7 @@ def client(app):
 def login(client, role: str) -> TestClient:
     from fastapi.testclient import TestClient as TC
     c = TC(client.app)
-    r = c.post(f"/api/auth/demo/{role}")
+    r = c.post(f"/api/auth/sign-in/{role}", json={"role": role, "email": f"{role}@example.com", "password": "test"})
     assert r.status_code == 200, r.text
     return c
 

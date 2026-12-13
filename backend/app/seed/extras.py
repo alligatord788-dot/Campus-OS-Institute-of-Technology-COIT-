@@ -62,7 +62,6 @@ def materials(db: Session, current_term: Term) -> int:
                             .where(Offering.term_id == current_term.id)).all():
         teacher[o.course_id] = (o.id, ta.faculty_id)
     n = 0
-    written = {code for code, *_ in MATERIALS}
     for code, kind, week, title, desc, text in MATERIALS:
         c = code_to_course[code]
         off, fac = teacher.get(c.id, (None, None))

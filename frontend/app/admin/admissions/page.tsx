@@ -3,54 +3,62 @@ import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api, fmt, type Json } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
-import { AdmissionResults } from "@/components/admission";
-import { Card, Field, Loading, PageHead, Stat, Tabs } from "@/components/ui";
+import { Card, Field, Loading, Meter, PageHead, Stat, Tabs } from "@/components/ui";
 
 const tip = { background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 10 };
+const BUCKET: Record<string, { cls: string; text: string }> = { Safe: { cls: "ok", text: "Likely" }, Target: { cls: "watch", text: "Possible" }, Reach: { cls: "risk", text: "Unlikely" } };
 
 function Evaluator() {
-  const [exam, setExam] = useState<"main" | "advanced" | "neet">("main");
-  const [rank, setRank] = useState("12000");
+  const { data: opts } = useApi<Json>("/api/public/admissions/campus/options");
+  const [rank, setRank] = useState("6500");
   const [cat, setCat] = useState("OPEN");
+  const [gender, setGender] = useState("Gender-Neutral");
   const [res, setRes] = useState<Json>(null);
   const [busy, setBusy] = useState(false);
   const run = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true);
-    try {
-      setRes(await api(exam === "neet" ? `/api/public/admissions/neet?rank=${rank}&category=${encodeURIComponent(cat)}`
-        : `/api/public/admissions/jee?rank=${rank}&category=${encodeURIComponent(cat)}&exam=${exam}&explain=true`));
-    } finally { setBusy(false); }
+    try { setRes(await api(`/api/public/admissions/campus?rank=${rank}&category=${encodeURIComponent(cat)}&gender=${encodeURIComponent(gender)}`)); }
+    finally { setBusy(false); }
   };
   return (
     <div className="stack">
       <form className="card row" onSubmit={run} style={{ alignItems: "flex-end" }}>
-        <Tabs value={exam} onChange={(v) => { setExam(v); setRes(null); }} items={[{ value: "main", label: "JEE Main" }, { value: "advanced", label: "JEE Advanced" }, { value: "neet", label: "NEET" }]} />
-        <Field label="Rank"><input className="input mono" style={{ width: 140 }} value={rank} onChange={(e) => setRank(e.target.value.replace(/\D/g, ""))} /></Field>
-        <Field label="Category"><select className="input" style={{ width: 160 }} value={cat} onChange={(e) => setCat(e.target.value)}>
-          {(exam === "neet" ? ["OPEN", "OBC", "EWS", "SC", "ST"] : ["OPEN", "EWS", "OBC-NCL", "SC", "ST"]).map((c) => <option key={c}>{c}</option>)}</select></Field>
-        <button className="btn primary" disabled={busy || !rank} type="submit">{busy ? "Evaluating…" : "Evaluate applicant"}</button>
+        <Field label="JEE (Advanced) category rank"><input className="input" style={{ width: 170 }} inputMode="numeric" value={rank} onChange={(e) => setRank(e.target.value.replace(/\D/g, ""))} /></Field>
+        <Field label="Category"><select className="input" style={{ width: 170 }} value={cat} onChange={(e) => setCat(e.target.value)}>
+          {(opts?.categories ?? ["OPEN"]).map((c: string) => <option key={c}>{c}</option>)}</select></Field>
+        <Field label="Seat pool"><select className="input" style={{ width: 210 }} value={gender} onChange={(e) => setGender(e.target.value)}>
+          <option value="Gender-Neutral">Gender-neutral</option><option value="Female-only (including Supernumerary)">Female-only</option></select></Field>
+        <button className="btn primary" disabled={busy || !rank} type="submit">{busy ? "Checking…" : "Check this candidate"}</button>
       </form>
-      {res ? <AdmissionResults res={res} neet={exam === "neet"} /> : null}
+      {res ? (
+        <Card className="flush" title={`Rank ${fmt.num(res.rank)} · ${res.category}`}>
+          <table className="t">
+            <thead><tr><th>Programme</th><th className="num">Seats</th><th className="num">Expected closing</th><th>Chance</th><th /></tr></thead>
+            <tbody>{res.programs.map((p: Json) => (
+              <tr key={p.code}><td><strong>B.Tech {p.branch}</strong><div className="small muted">{p.history.map((h: Json) => `${h.year}: ${fmt.num(h.closing)}`).join(" · ")}</div></td>
+                <td className="num">{p.seats}</td><td className="num">{fmt.num(p.expected_closing)}</td>
+                <td style={{ minWidth: 160 }}><Meter value={p.probability * 100} tone={p.bucket === "Reach" ? "danger" : p.bucket === "Target" ? "warn" : undefined} /></td>
+                <td><span className={`chip ${BUCKET[p.bucket].cls}`}>{BUCKET[p.bucket].text} · {Math.round(p.probability * 100)}%</span></td></tr>))}</tbody>
+          </table>
+          <p className="small muted" style={{ padding: "10px 16px" }}>{res.note}</p>
+        </Card>
+      ) : null}
     </div>
   );
 }
 
 function Analytics() {
-  const { data: peers } = useApi<Json>("/api/admin/admissions/peers");
-  const [peer, setPeer] = useState("National Institute of Technology, Tiruchirappalli");
-  const { data } = useApi<Json>(`/api/admin/admissions/analytics?peer=${encodeURIComponent(peer)}`, [peer]);
+  const { data } = useApi<Json>("/api/admin/admissions/analytics");
   if (!data) return <Loading />;
   return (
     <div className="stack">
       <div className="grid g3">
         <Stat label="Applicants this cycle" value={data.applicants} hint="Sample applicant pool" />
         <Stat label="Categories" value={Object.keys(data.by_category).length} hint={Object.entries(data.by_category).map(([k, v]) => `${k} ${v}`).join(" · ")} />
-        <Field label="Benchmark against peer institute">
-          <select className="input" value={peer} onChange={(e) => setPeer(e.target.value)}>{peers?.peers?.map((p: string) => <option key={p}>{p}</option>)}</select>
-        </Field>
+        <Stat label="Seats" value={Object.values(data.branches).reduce((s: number, b) => s + (b as Json).seats, 0)} hint="Across four B.Tech programmes" />
       </div>
       <div className="grid g2">
-        <Card title="Applicant ranks (JEE Main CRL)">
+        <Card title="Applicant ranks (JEE Advanced, category rank)">
           <div style={{ height: 240 }}>
             <ResponsiveContainer>
               <BarChart data={data.rank_histogram} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
@@ -63,11 +71,11 @@ function Analytics() {
             </ResponsiveContainer>
           </div>
         </Card>
-        <Card title="Branch outlook vs peer cut-offs">
+        <Card title="Programme outlook">
           <table className="t compact">
-            <thead><tr><th>Branch</th><th className="num">Interested</th><th className="num">Peer OPEN cut-off</th><th className="num">Would clear peer cut-off</th></tr></thead>
+            <thead><tr><th>Programme</th><th className="num">Seats</th><th className="num">Interested</th><th className="num">OPEN closing</th><th className="num">Likely to qualify</th></tr></thead>
             <tbody>{Object.entries(data.branches).map(([d, b]) => { const x = b as Json; return (
-              <tr key={d}><td><strong>{d}</strong> <span className="small muted">{x.branch}</span></td><td className="num">{x.interested}</td>
+              <tr key={d}><td><strong>{d}</strong> <span className="small muted">{x.branch}</span></td><td className="num">{x.seats}</td><td className="num">{x.interested}</td>
                 <td className="num">{x.expected_cutoffs.OPEN ? fmt.num(x.expected_cutoffs.OPEN) : "—"}</td><td className="num">{x.expected_admits}</td></tr>); })}</tbody>
           </table>
           <p className="small muted" style={{ marginTop: 8 }}>{data.note}</p>
@@ -79,11 +87,11 @@ function Analytics() {
 }
 
 export default function Admissions() {
-  const [tab, setTab] = useState<"evaluate" | "batch">("evaluate");
+  const [tab, setTab] = useState<"evaluate" | "batch">("batch");
   return (
     <>
-      <PageHead title="Admission assistant" sub="Built on official JoSAA (2024–2026) and MCC (2024–2025) closing ranks. Guidance, not a prediction of allotment." />
-      <Tabs value={tab} onChange={setTab} items={[{ value: "evaluate", label: "Evaluate an applicant" }, { value: "batch", label: "Batch analytics" }]} />
+      <PageHead title="Admissions" sub="B.Tech admission through JEE (Advanced) and JoSAA, measured against this institute's own closing ranks from the last three years." />
+      <Tabs value={tab} onChange={setTab} items={[{ value: "batch", label: "This cycle's applicants" }, { value: "evaluate", label: "Check a candidate" }]} />
       {tab === "evaluate" ? <Evaluator /> : <Analytics />}
     </>
   );

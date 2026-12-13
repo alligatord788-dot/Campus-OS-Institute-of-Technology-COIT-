@@ -1,4 +1,4 @@
-"""Performance-prediction ML pipeline with governance (BLUEPRINT §10.1).
+"""Performance-prediction ML pipeline with governance.
 
 - Training data: synthetic institutional history (final_grades with summary features).
 - Two models: early-warning (no internal marks) and full (with internal marks to date).

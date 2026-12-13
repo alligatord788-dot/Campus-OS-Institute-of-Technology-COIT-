@@ -1,4 +1,4 @@
-"""Fee payment loop (BLUEPRINT §10a). Simulated only: no card, UPI or bank data is collected or stored."""
+"""Fee payment loop. Simulated only: no card, UPI or bank data is collected or stored."""
 from __future__ import annotations
 
 import io

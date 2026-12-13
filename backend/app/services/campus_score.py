@@ -16,7 +16,7 @@ from datetime import date, timedelta
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ..models import ActivityLog, AttendanceRecord, AttendanceSession, CampusActivity, Enrollment, Offering, Student, Term, User
+from ..models import ActivityLog, AttendanceRecord, AttendanceSession, CampusActivity, Offering, Student, Term, User
 from . import academics as A
 
 WEIGHTS = {"academic": 40, "technical": 20, "sports": 15, "cultural": 15, "leadership": 10}

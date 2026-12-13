@@ -29,7 +29,7 @@ export async function api<T = Json>(path: string, init: RequestInit & { json?: u
     headers: { ...(json !== undefined ? { "Content-Type": "application/json" } : {}), ...(headers || {}) },
     body: json !== undefined ? JSON.stringify(json) : rest.body,
   });
-  if (res.status === 401 && typeof window !== "undefined" && !path.startsWith("/api/auth/login") && !path.startsWith("/api/auth/demo") && !path.startsWith("/api/auth/sign-in")) {
+  if (res.status === 401 && typeof window !== "undefined" && !path.startsWith("/api/auth/login") && !path.startsWith("/api/auth/sign-in")) {
     // Clear a stale cookie first; otherwise the route guard would bounce us straight back here.
     await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => null);
     window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`;

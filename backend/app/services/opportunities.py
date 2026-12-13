@@ -1,4 +1,4 @@
-"""Opportunities & Applications (BLUEPRINT §9)."""
+"""Opportunities & Applications."""
 from __future__ import annotations
 
 from datetime import date
@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..authz.scope import NOT_FOUND, Scope
-from ..models import Application, ApplicationEvent, Faculty, Opportunity, Resume, Student, User
+from ..models import Application, ApplicationEvent, Faculty, Opportunity, Resume, Student
 from . import academics as A
 from .audit import activity, audit
 from .matching import match

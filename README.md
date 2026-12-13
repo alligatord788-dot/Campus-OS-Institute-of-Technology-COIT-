@@ -13,7 +13,7 @@ Built for SVC Buildathon 2026, Problem Statement 01: *AI-Powered Education & Car
 | **Public site** | The institute's home page with rankings, news and the academic calendar · a B.Tech admission-chance checker on the institute's own JoSAA closing ranks · one sign-in page for every portal |
 | **Student** | A page for every course (type a code such as CHL501 in the top bar): notes, tutorials and past papers, marks with question-wise review, attendance and in-class check-in · a **study chat** docked beside the materials that answers from the course notes with citations and searches the web when they run out · personalised learning paths (goal, length, hours, focus) with their own tutor chat · course-wise forecasts with the top reasons behind each number · attendance and marks · profile (interests, skills, goal, preparation level) that re-drives every recommendation · careers with a skill-gap matrix · resume ATS score with rewrite suggestions and a builder · short and long learning paths with quizzes · mock interviews (typed or spoken, optionally built on your own resume) with a rubric · on-campus and corporate opportunities ranked by match % with one-click apply and a status tracker · simulated fee payments with receipts · waiver requests · anonymous course feedback · a **campus score** (academics 40%, technical 20%, sports 15%, cultural 15%, leadership 10%) with published points rules, institute-wide and department rankings |
 | **Professor** | Only their own courses: roll call, CSV import and live 6-digit attendance codes · spreadsheet-style marks grid with paste-from-Excel validation · relative grading with live curve and histogram, publish/unpublish, CSV and PDF grade sheets · anonymous feedback released only at five or more responses, with sentiment and an AI summary · **study materials** (upload PDF, Word or notes; the study chat answers from them) · research/lab/TA openings and their applicants |
-| **Admin / placement cell** | Institute KPIs · student and faculty directories · course assignment · invoices, offline payments with a verification step, simulated payments, waiver queue with mandatory remarks · admission assistant on official JoSAA and MCC closing ranks · corporate drives and applicant status · placement funnel · MLOps (registry, champion/challenger, drift, rollback, external benchmark) · AI reliability panel with a chaos switch · audit log · **institute website** editor (details, rankings, news, calendar) · verification of students' sports, cultural, technical and leadership claims |
+| **Admin / placement cell** | Institute KPIs · student and faculty directories · course assignment · invoices, offline payments with a verification step, simulated payments, waiver queue with mandatory remarks · admissions: this cycle's applicants and a candidate check against the institute's own JoSAA closing ranks · corporate drives and applicant status · placement funnel · MLOps (registry, champion/challenger, drift, rollback, external benchmark) · AI reliability panel with a chaos switch · audit log · **institute website** editor (details, rankings, news, calendar) · verification of students' sports, cultural, technical and leadership claims |
 | **Everywhere** | A Copilot panel (Ctrl+K) whose context is built only from what the signed-in user may see |
 
 ## Architecture
@@ -67,15 +67,15 @@ This runs the pytest suite (isolation, grading, fees, matching and end-to-end fl
 
 Both scanners also run as git hooks before every commit.
 
-## Demo walkthrough (about 4 minutes)
+## Walkthrough (about 4 minutes)
 
-1. **Professor:** sign in as Prof. Ananya Rao, who sees only her three courses. Open `/faculty/courses/1` and the page reads "You don't teach this course" (the API returned 404).
-2. **Grading:** in CHL501 Heat Transfer, open Marks → End-sem → *Paste from Excel*, paste `docs/demo/heat_transfer_endsem.tsv`, and save. In Grading, move the A+ slider and watch the histogram, then publish.
-3. **Feedback:** CHL501 shows 9 anonymous responses with sentiment and suggestions. CHP701 shows "Needs 5 responses".
-4. **Student:** switch to Riya. Her new grade and CGPA appear, and CHL502 is on *Watch* with its reasons. In Profile, add "CFD, Python". The CFD lab internship match rises (about 64% → 85%+). Apply, and use *Prepare for this role*.
-5. **Fees:** pay the overdue invoice with simulated UPI and download the watermarked demo receipt.
-6. **Admin:** approve a waiver with remarks, shortlist a corporate applicant (Riya's tracker updates), and evaluate a JEE rank (Safe / Target / Reach).
-7. **MLOps and reliability:** train a challenger and run a drift check. Switch off a provider in AI reliability and send a test request, which is answered by the next provider or the fallback.
+1. **Public site:** the home page shows rankings, news and the academic calendar. *Admissions* checks a JEE (Advanced) rank against the institute's closing ranks.
+2. **Professor:** *Sign in to your portal* → Professor → any email and password. Prof. Ananya Rao sees only her three courses; `/faculty/courses/1` reads "You don't teach this course" (the API returned 404).
+3. **Grading and materials:** in CHL501, paste `docs/demo/heat_transfer_endsem.tsv` into Marks → End-sem, publish grades from Grading, and add a note in Study materials.
+4. **Student:** switch to Riya. Open CHL501 → *Study this course* and ask the tutor a question; it cites the course notes. Open a question-wise review from CHL502 → Marks.
+5. **Learning and careers:** make a personalised plan in Learning paths, apply to the CFD lab internship, and practise a resume-based mock interview by voice.
+6. **Progress:** the campus score with its weighted areas and published rules.
+7. **Admin:** verify an achievement claim, publish news on the institute website, approve a fee waiver with remarks, and switch an AI provider off in AI reliability to watch the next one answer.
 
 ## Repository layout
 

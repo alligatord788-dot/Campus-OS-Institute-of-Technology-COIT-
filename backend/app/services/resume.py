@@ -1,4 +1,4 @@
-"""Resume parsing, deterministic ATS score and AI rewrite suggestions (BLUEPRINT §10.5)."""
+"""Resume parsing, deterministic ATS score and AI rewrite suggestions."""
 from __future__ import annotations
 
 import io
