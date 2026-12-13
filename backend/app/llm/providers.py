@@ -27,7 +27,7 @@ def _keys(env: str) -> list[str]:
 DEFAULT_MODELS = {
     "GEMINI_MODELS": "gemini-3.6-flash,gemini-3.5-flash-lite",
     "GROQ_MODELS": "openai/gpt-oss-120b",
-    "NVIDIA_MODELS": "nvidia/nemotron-3.5-lightning-30b-a3b,z-ai/glm-5.3-flash",
+    "NVIDIA_MODELS": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "OPENROUTER_MODELS": "google/gemma-4-31b-it:free,nvidia/nemotron-3.5-lightning:free",
     "ANTHROPIC_MODELS": "claude-haiku-5-5",
     "OLLAMA_MODELS": "",
@@ -99,7 +99,14 @@ class Gemini(Provider):
         body = {"system_instruction": {"parts": [{"text": system}]},
                 "contents": [{"role": "user", "parts": [{"text": user}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": temperature}}
+        # Gemini 3 models think at a high level by default, which can take 10 s+. Short JSON answers don't need it.
+        level = os.getenv("GEMINI_THINKING_LEVEL", "low").strip()
+        if level and model.startswith("gemini-3"):
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": level}
         r = httpx.post(url, json=body, headers={"x-goog-api-key": key}, timeout=timeout)
+        if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in body["generationConfig"]:
+            body["generationConfig"].pop("thinkingConfig")  # model doesn't accept that level: use its default
+            r = httpx.post(url, json=body, headers={"x-goog-api-key": key}, timeout=timeout)
         _raise_for(r)
         data = r.json()
         try:
