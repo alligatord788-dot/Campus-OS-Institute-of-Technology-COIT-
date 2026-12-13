@@ -6,6 +6,8 @@ import { fmt, patch, post, type Json } from "@/lib/api";
 import { useApi, useAsync, useMe } from "@/lib/hooks";
 import { Card, Empty, ErrorState, Field, Loading, Modal, PageHead, StatusChip } from "@/components/ui";
 
+const TYPE_LABEL: Record<string, string> = { campus_research: "Research", campus_lab: "Lab", campus_ta: "TA" };
+
 const blank = { type: "campus_research", title: "", description: "", skills: "", min_cgpa: "6.5", eligible_departments: "", eligible_batches: "", stipend_or_ctc: "Unpaid", credit_option: true, mode: "onsite", deadline: "" };
 
 export default function Research() {
@@ -37,10 +39,10 @@ export default function Research() {
             <tbody>{data.postings.map((p: Json) => (
               <tr key={p.id}>
                 <td><Link href={`/faculty/research/${p.id}`}><strong>{p.title}</strong></Link><div className="small muted">{p.skills_required.join(", ")}</div></td>
-                <td className="small">{fmt.title(p.type.replace("campus_", ""))}</td><td className="small">{fmt.date(p.deadline)}</td><td className="num">{p.applicants}</td>
+                <td className="small">{TYPE_LABEL[p.type] ?? fmt.title(p.type)}</td><td className="small">{fmt.date(p.deadline)}</td><td className="num">{p.applicants}</td>
                 <td><div className="row">{Object.entries(p.status_counts).map(([k, v]) => <span key={k} className="chip outline small">{fmt.title(k)} {v as number}</span>)}</div></td>
                 <td><StatusChip status={p.status} /></td>
-                <td><div className="row"><Link className="btn sm" href={`/faculty/research/${p.id}`}>Applicants</Link><button className="btn sm ghost" onClick={() => toggle(p)} disabled={busy} type="button">{p.status === "open" ? "Close" : "Reopen"}</button></div></td>
+                <td><div className="row" style={{ flexWrap: "nowrap" }}><Link className="btn sm" href={`/faculty/research/${p.id}`}>Applicants</Link><button className="btn sm" onClick={() => toggle(p)} disabled={busy} type="button">{p.status === "open" ? "Close" : "Reopen"}</button></div></td>
               </tr>))}</tbody>
           </table>
         </Card>

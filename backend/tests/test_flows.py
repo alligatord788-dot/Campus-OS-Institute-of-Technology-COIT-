@@ -132,3 +132,18 @@ def test_assessment_editor(faculty):
     assert d["weights_ok"]
     first = faculty.get(f"/api/faculty/courses/{oid}/marks").json()["assessments"][0]
     assert faculty.delete(f"/api/faculty/courses/{oid}/assessments/{first['assessment_id']}").status_code == 409
+
+
+def test_grade_exports_and_seeded_resumes(faculty):
+    oid = next(c["offering_id"] for c in faculty.get("/api/faculty/courses").json()["courses"] if c["code"] == "CHL501")
+    csv_r = faculty.get(f"/api/faculty/courses/{oid}/grades.csv")
+    assert csv_r.status_code == 200 and csv_r.headers["content-type"].startswith("text/csv")
+    assert "attachment" in csv_r.headers["content-disposition"] and csv_r.text.startswith("roll_no,name")
+    pdf_r = faculty.get(f"/api/faculty/courses/{oid}/grades.pdf")
+    assert pdf_r.status_code == 200 and pdf_r.content[:4] == b"%PDF"
+    # Seeded applicants to the professor's own postings carry resumes, so the ATS view can be opened.
+    with_resume = 0
+    for p in faculty.get("/api/faculty/postings").json()["postings"]:
+        apps = faculty.get(f"/api/faculty/postings/{p['id']}/applicants").json()["applicants"]
+        with_resume += sum(1 for a in apps if a["resume"] and 0 < a["resume"]["ats_score"] <= 100)
+    assert with_resume >= 3

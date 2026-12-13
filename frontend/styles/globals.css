@@ -73,7 +73,7 @@ p { margin: 0; }
 /* ---------- surfaces ---------- */
 .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--r-card); padding: 20px; min-width: 0; }
 .card.pad-s { padding: 14px 16px; }
-.card.flush { padding: 0; overflow: hidden; }
+.card.flush { padding: 0; overflow: auto; } /* wide tables scroll inside the card instead of being clipped */
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .card-head h3 { font-size: 16px; line-height: 24px; }
 .card.attn { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }

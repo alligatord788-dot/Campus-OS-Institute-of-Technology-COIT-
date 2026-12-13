@@ -20,10 +20,11 @@ from ..db import Base, SessionLocal, engine
 from ..models import (
     ActivityLog, Admin, Applicant, Application, ApplicationEvent, Assessment, AssessmentScore, AttendanceRecord,
     AttendanceSession, Batch, Course, CourseFeedback, Department, Enrollment, Faculty, FeedbackSubmission, FeeInvoice,
-    FeePayment, FeeWaiver, FinalGrade, Offering, Opportunity, Program, Rating, Student, TeachingAssignment, Term, User,
+    FeePayment, FeeWaiver, FinalGrade, Offering, Opportunity, Program, Rating, Resume, Student, TeachingAssignment, Term, User,
 )
 from ..security import hash_password
 from ..services.grading import DEFAULT_BANDS, assign_grades
+from ..services.resume import analyse as analyse_resume
 from ..services.sentiment import score_text
 from . import catalog as C
 
@@ -385,12 +386,51 @@ def build(db: Session, seed: int = 42) -> dict:
 
     flows = [["applied"], ["applied", "shortlisted"], ["applied", "shortlisted", "interview"],
              ["applied", "shortlisted", "interview", "accepted"], ["applied", "rejected"], ["applied", "shortlisted", "rejected"]]
+    # Synthetic resumes for most applicants, so reviewers can open an ATS view. A separate RNG keeps
+    # every other seeded value (admission pool, fees, ...) identical to earlier seeds.
+    rrng = random.Random(4242)
+    resume_of: dict[int, Resume | None] = {}
+
+    def resume_for(s: Student, o: Opportunity) -> Resume | None:
+        if s.id in resume_of:
+            return resume_of[s.id]
+        if rrng.random() > 0.7:
+            resume_of[s.id] = None
+            return None
+        skills = list(dict.fromkeys(list(s.skills_json) + rrng.sample(o.skills_required_json, min(2, len(o.skills_required_json)))))
+        strong = rrng.random() < 0.6
+        exp = (["Built a Python script that cut weekly lab report preparation from 6 hours to 2 hours",
+                f"Led a team of {rrng.randint(3, 6)} students in a design project, finishing {rrng.randint(1, 3)} weeks ahead of schedule"]
+               if strong else ["Worked on data entry for a department survey", "Helped with organising the technical fest"])
+        projects = [f"Analysed {rrng.randint(200, 2000)} plant readings to find the {rrng.choice(['top three', 'main'])} causes of downtime",
+                    f"Designed a {rrng.choice(['heat exchanger', 'control loop', 'test rig', 'dashboard'])} model and validated it against {rrng.randint(3, 12)} measured cases"]
+        if not strong:
+            projects = projects[:1] + ["Responsible for documentation of the mini project"]
+        text = "\n".join([
+            s.user.name, f"{s.user.email} | Campus OS demo profile", "",
+            "EDUCATION", f"- B.Tech, {s.department.name} (batch {s.batch.admission_year}), CGPA {cgpa[s.id] or 0:.2f}", "",
+            "EXPERIENCE", *[f"- {b}" for b in exp], "",
+            "PROJECTS", *[f"- {b}" for b in projects], "",
+            "SKILLS", "- " + ", ".join(skills + list(s.interests_json)), "",
+            "ACHIEVEMENTS", f"- Ranked in the top {rrng.choice([5, 10, 15, 20])}% of the class in {rrng.choice(['Heat Transfer', 'Thermodynamics', 'Data Structures', 'Fluid Mechanics', 'Circuits'])}",
+            "", "Synthetic resume generated for the demo.",
+        ])
+        a = analyse_resume(text, None)
+        r = Resume(student_id=s.id, filename=f"{s.roll_no}_resume.txt", text=text, parsed_json={}, skills_json=a["skills"],
+                   ats_score=a["ats_score"], analysis_json=a)
+        db.add(r)
+        db.flush()
+        resume_of[s.id] = r
+        return r
+
     n_apps = 0
     for o in opps:
         cands = [s for s in students if eligible(s, o) and s.id != demo_student.id]
         for s in rng.sample(cands, min(len(cands), rng.randint(2, 5))):
             flow = rng.choice(flows)
-            app = Application(opportunity_id=o.id, student_id=s.id, match_score=0, status=flow[-1], cover_note="")
+            res = resume_for(s, o)
+            app = Application(opportunity_id=o.id, student_id=s.id, match_score=0, status=flow[-1], cover_note="",
+                              resume_id=res.id if res else None)
             db.add(app)
             db.flush()
             prev = None
