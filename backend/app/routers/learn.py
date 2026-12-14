@@ -39,7 +39,7 @@ def _me(db: Session, scope: Scope) -> Student:
 def _course(db: Session, code: str) -> Course:
     c = db.scalar(select(Course).where(Course.code == code.upper()))
     if c is None:
-        raise HTTPException(404, f"No course with code {code.upper()} exists in the catalogue. Codes look like CHL501 or CSL201.")
+        raise HTTPException(404, f"No course with code {code.upper()} exists in the catalogue. Codes look like CHL501 or COL301.")
     return c
 
 
