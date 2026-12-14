@@ -6,13 +6,13 @@ import { Card, ErrorState, Loading, PageHead } from "@/components/ui";
 
 export default function Audit() {
   const { data, error } = useApi<Json>("/api/admin/audit?limit=300");
-  const [q, setQ] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   if (error) return <ErrorState error={error} />;
   if (!data) return <Loading />;
-  const rows = data.events.filter((e: Json) => !q || `${e.actor} ${e.action} ${e.target_type}`.toLowerCase().includes(q.toLowerCase()));
+  const rows = data.events.filter((e: Json) => !searchTerm || `${e.actor} ${e.action} ${e.target_type}`.toLowerCase().includes(searchTerm.toLowerCase()));
   return (
     <>
-      <PageHead title="Audit log" sub="Every write by any role: who, what and when." actions={<input className="input" style={{ width: 260 }} placeholder="Filter by person or action" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filter" />} />
+      <PageHead title="Audit log" sub="Every write by any role: who, what and when." actions={<input className="input" style={{ width: 260 }} placeholder="Filter by person or action" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} aria-label="Filter" />} />
       <Card className="flush">
         <div className="table-wrap" style={{ maxHeight: 680 }}>
           <table className="t compact">

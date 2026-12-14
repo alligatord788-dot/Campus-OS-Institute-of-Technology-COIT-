@@ -10,9 +10,9 @@ function Invoices() {
   const { data, reload } = useApi<Json>(`/api/admin/fees/invoices?status=${status}`, [status]);
   const { busy, run } = useAsync();
   const [rec, setRec] = useState<Json>(null);
-  const [f, setF] = useState({ amount: "", channel: "offline_dd", reference: "" });
+  const [paymentForm, setPaymentForm] = useState({ amount: "", channel: "offline_dd", reference: "" });
   const save = async () => {
-    const r = await run(() => post("/api/admin/fees/payments", { invoice_id: rec.invoice_id, amount: Number(f.amount), channel: f.channel, reference: f.reference || null }),
+    const r = await run(() => post("/api/admin/fees/payments", { invoice_id: rec.invoice_id, amount: Number(paymentForm.amount), channel: paymentForm.channel, reference: paymentForm.reference || null }),
       "Payment recorded — verify it under Payments");
     if (r) { setRec(null); reload(); }
   };
@@ -31,7 +31,7 @@ function Invoices() {
                 <tr key={i.invoice_id}><td><strong>{i.student.name}</strong> <span className="mono small muted">{i.student.roll_no}</span></td><td>{i.student.department}</td>
                   <td className="num">{fmt.inr(i.amount_due)}</td><td className="num">{fmt.inr(i.amount_paid)}</td><td className="num">{fmt.inr(i.amount_waived)}</td>
                   <td className="num"><strong>{fmt.inr(i.balance)}</strong></td><td className="small">{fmt.date(i.due_date)}</td><td><StatusChip status={i.status} /></td>
-                  <td>{i.balance > 0 ? <button className="btn sm" onClick={() => { setRec(i); setF({ amount: String(i.balance), channel: "offline_dd", reference: "" }); }} type="button">Record payment</button> : null}</td></tr>))}</tbody>
+                  <td>{i.balance > 0 ? <button className="btn sm" onClick={() => { setRec(i); setPaymentForm({ amount: String(i.balance), channel: "offline_dd", reference: "" }); }} type="button">Record payment</button> : null}</td></tr>))}</tbody>
             </table>
           </div>
         </Card>
@@ -40,12 +40,12 @@ function Invoices() {
         <Modal title={`Record offline payment · ${rec.student.name}`} onClose={() => setRec(null)}>
           <p className="small muted">The payment is saved as pending verification and only reduces the balance once verified (four-eyes check).</p>
           <div className="grid g2">
-            <Field label="Amount (₹)"><input className="input mono" value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value.replace(/[^\d.]/g, "") })} /></Field>
-            <Field label="Channel"><select className="input" value={f.channel} onChange={(e) => setF({ ...f, channel: e.target.value })}>
+            <Field label="Amount (₹)"><input className="input mono" value={paymentForm.amount} onChange={(e) => setPaymentForm({ ...paymentForm, amount: e.target.value.replace(/[^\d.]/g, "") })} /></Field>
+            <Field label="Channel"><select className="input" value={paymentForm.channel} onChange={(e) => setPaymentForm({ ...paymentForm, channel: e.target.value })}>
               <option value="offline_dd">Demand draft</option><option value="offline_neft">NEFT</option><option value="offline_cash">Cash</option></select></Field>
           </div>
-          <Field label="Reference (DD / UTR number)" hint="Leave blank to generate one. Never enter account numbers."><input className="input mono" maxLength={30} value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} /></Field>
-          <div className="row"><button className="btn primary" disabled={busy || !Number(f.amount)} onClick={save} type="button">Save as pending verification</button></div>
+          <Field label="Reference (DD / UTR number)" hint="Leave blank to generate one. Never enter account numbers."><input className="input mono" maxLength={30} value={paymentForm.reference} onChange={(e) => setPaymentForm({ ...paymentForm, reference: e.target.value })} /></Field>
+          <div className="row"><button className="btn primary" disabled={busy || !Number(paymentForm.amount)} onClick={save} type="button">Save as pending verification</button></div>
         </Modal>
       ) : null}
     </>

@@ -20,38 +20,38 @@ const KINDS: Record<string, { value: string; label: string }[]> = {
 function level(xp: number) { return xp === 0 ? 0 : xp < 15 ? 1 : xp < 30 ? 2 : xp < 50 ? 3 : 4; }
 
 function Claim({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
-  const [f, setF] = useState<Json>({ category: "sports", kind: "", title: "", level: "institute", result: "participation", occurred_on: "", evidence: "" });
+  const [achievementForm, setAchievementForm] = useState<Json>({ category: "sports", kind: "", title: "", level: "institute", result: "participation", occurred_on: "", evidence: "" });
   const { busy, run } = useAsync();
-  const competition = f.category === "sports" || f.category === "cultural" || f.kind === "hackathon";
+  const competition = achievementForm.category === "sports" || achievementForm.category === "cultural" || achievementForm.kind === "hackathon";
   const submit = async () => {
-    const body = { ...f, title: f.title || KINDS[f.category]?.find((k) => k.value === f.kind)?.label || "" };
+    const body = { ...achievementForm, title: achievementForm.title || KINDS[achievementForm.category]?.find((k) => k.value === achievementForm.kind)?.label || "" };
     if (await run(() => post("/api/student/activities", body), "Sent to Student Affairs for verification")) { onDone(); onClose(); }
   };
   return (
     <Modal title="Add an achievement" onClose={onClose}>
       <p className="small text-2">Student Affairs checks your proof before the points count. Academics are scored automatically from your grades and attendance.</p>
       <div className="grid g2">
-        <Field label="Area"><select className="input" value={f.category} onChange={(e) => setF({ ...f, category: e.target.value, kind: "" })}>
+        <Field label="Area"><select className="input" value={achievementForm.category} onChange={(e) => setAchievementForm({ ...achievementForm, category: e.target.value, kind: "" })}>
           <option value="sports">Sports</option><option value="cultural">Cultural</option><option value="technical">Technical & research</option><option value="leadership">Leadership & service</option></select></Field>
-        {KINDS[f.category] ? (
-          <Field label="Type"><select className="input" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}>
-            <option value="">Choose…</option>{KINDS[f.category].map((k) => <option key={k.value} value={k.value}>{k.label}</option>)}</select></Field>
-        ) : <Field label="Event"><input className="input" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} placeholder="e.g. Basketball, Battle of bands" /></Field>}
+        {KINDS[achievementForm.category] ? (
+          <Field label="Type"><select className="input" value={achievementForm.kind} onChange={(e) => setAchievementForm({ ...achievementForm, kind: e.target.value })}>
+            <option value="">Choose…</option>{KINDS[achievementForm.category].map((k) => <option key={k.value} value={k.value}>{k.label}</option>)}</select></Field>
+        ) : <Field label="Event"><input className="input" value={achievementForm.title} onChange={(e) => setAchievementForm({ ...achievementForm, title: e.target.value })} placeholder="e.g. Basketball, Battle of bands" /></Field>}
       </div>
-      {KINDS[f.category] ? <Field label="Title"><input className="input" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} placeholder="Name of the event, paper or role" /></Field> : null}
+      {KINDS[achievementForm.category] ? <Field label="Title"><input className="input" value={achievementForm.title} onChange={(e) => setAchievementForm({ ...achievementForm, title: e.target.value })} placeholder="Name of the event, paper or role" /></Field> : null}
       {competition ? (
         <div className="grid g2">
-          <Field label="Level"><select className="input" value={f.level} onChange={(e) => setF({ ...f, level: e.target.value })}>
+          <Field label="Level"><select className="input" value={achievementForm.level} onChange={(e) => setAchievementForm({ ...achievementForm, level: e.target.value })}>
             <option value="institute">Institute</option><option value="inter_institute">Inter-institute</option><option value="national">National</option><option value="international">International</option></select></Field>
-          <Field label="Result"><select className="input" value={f.result} onChange={(e) => setF({ ...f, result: e.target.value })}>
+          <Field label="Result"><select className="input" value={achievementForm.result} onChange={(e) => setAchievementForm({ ...achievementForm, result: e.target.value })}>
             <option value="participation">Participation</option><option value="bronze">Third place</option><option value="silver">Second place</option><option value="gold">First place</option></select></Field>
         </div>
       ) : null}
       <div className="grid g2">
-        <Field label="Date"><input className="input" type="date" value={f.occurred_on} max="2026-12-12" onChange={(e) => setF({ ...f, occurred_on: e.target.value })} /></Field>
-        <Field label="Proof" hint="Certificate number or result link"><input className="input" value={f.evidence} onChange={(e) => setF({ ...f, evidence: e.target.value })} /></Field>
+        <Field label="Date"><input className="input" type="date" value={achievementForm.occurred_on} max="2026-12-12" onChange={(e) => setAchievementForm({ ...achievementForm, occurred_on: e.target.value })} /></Field>
+        <Field label="Proof" hint="Certificate number or result link"><input className="input" value={achievementForm.evidence} onChange={(e) => setAchievementForm({ ...achievementForm, evidence: e.target.value })} /></Field>
       </div>
-      <div className="row"><button className="btn primary" disabled={busy || !f.occurred_on || f.evidence.length < 5 || (!f.title && !f.kind) || (!!KINDS[f.category] && !f.kind)} onClick={submit} type="button">Send for verification</button></div>
+      <div className="row"><button className="btn primary" disabled={busy || !achievementForm.occurred_on || achievementForm.evidence.length < 5 || (!achievementForm.title && !achievementForm.kind) || (!!KINDS[achievementForm.category] && !achievementForm.kind)} onClick={submit} type="button">Send for verification</button></div>
     </Modal>
   );
 }

@@ -22,7 +22,7 @@ export default function Admission() {
   const [rank, setRank] = useState("");
   const [category, setCategory] = useState("OPEN");
   const [gender, setGender] = useState("Gender-Neutral");
-  const [res, setRes] = useState<Json>(null);
+  const [chances, setChances] = useState<Json>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -31,7 +31,7 @@ export default function Admission() {
     const r = Number(rank);
     if (!Number.isInteger(r) || r < 1) { setErr("Enter your JEE (Advanced) category rank as a whole number"); return; }
     setBusy(true); setErr("");
-    try { setRes(await api(`/api/public/admissions/campus?rank=${r}&category=${encodeURIComponent(category)}&gender=${encodeURIComponent(gender)}`)); }
+    try { setChances(await api(`/api/public/admissions/campus?rank=${r}&category=${encodeURIComponent(category)}&gender=${encodeURIComponent(gender)}`)); }
     catch (e2) { setErr((e2 as Error).message); } finally { setBusy(false); }
   };
 
@@ -65,7 +65,7 @@ export default function Admission() {
         </form>
 
         <div className="stack">
-          {!res ? (
+          {!chances ? (
             <div className="card">
               <h3>Our programmes</h3>
               <ul className="list" style={{ marginTop: 6 }}>
@@ -76,8 +76,8 @@ export default function Admission() {
             </div>
           ) : (
             <>
-              <p className="text-2">Rank <strong>{fmt.num(res.rank)}</strong> · {res.category} · {res.gender === "Gender-Neutral" ? "gender-neutral" : "female-only"} pool</p>
-              {res.programs.map((p: Json) => {
+              <p className="text-2">Rank <strong>{fmt.num(chances.rank)}</strong> · {chances.category} · {chances.gender === "Gender-Neutral" ? "gender-neutral" : "female-only"} pool</p>
+              {chances.programs.map((p: Json) => {
                 const b = BUCKET[p.bucket];
                 return (
                   <article key={p.code} className="card adm-card">
@@ -105,7 +105,7 @@ export default function Admission() {
                   </article>
                 );
               })}
-              <p className="small muted">{res.note}</p>
+              <p className="small muted">{chances.note}</p>
             </>
           )}
         </div>

@@ -6,7 +6,6 @@ import { api, fmt, post, type Json } from "@/lib/api";
 import { useApi, useAsync } from "@/lib/hooks";
 import { AiMeta, Card, Empty, Field, Meter, PageHead } from "@/components/ui";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /** Voice answers. Preferred: record in the browser and transcribe on the server (works in any modern browser).
  *  Fallback: the browser's own speech recognition (Chrome/Edge). Every failure explains what to do. */
 function useVoice(onText: (t: string) => void) {
@@ -81,23 +80,23 @@ function Interview() {
   const opp = params.get("opportunity");
   const [iv, setIv] = useState<Json>(null);
   const [turns, setTurns] = useState<Json[]>([]);
-  const [q, setQ] = useState<string | null>(null);
+  const [currentQuestion, setCurrentQuestion] = useState<string | null>(null);
   const [answer, setAnswer] = useState("");
-  const [result, setResult] = useState<Json>(null);
+  const [scorecard, setScorecard] = useState<Json>(null);
   const voice = useVoice((t) => setAnswer((a) => (a ? a + " " : "") + t.trim()));
   useEffect(() => { if (!role && car?.roles?.[0]) setRole(car.roles[0].role_id); }, [car, role]);
 
   const start = async () => {
     const extra = resumeId ? { resume_id: Number(resumeId) } : {};
     const r = await run(() => post("/api/student/interview/start", opp ? { opportunity_id: Number(opp), role_id: role || null, ...extra } : { role_id: role, ...extra }));
-    if (r) { setIv(r); setQ(r.question); setTurns([]); setResult(null); setAnswer(""); }
+    if (r) { setIv(r); setCurrentQuestion(r.question); setTurns([]); setScorecard(null); setAnswer(""); }
   };
   const send = async () => {
     if (voice.state === "recording") voice.stop();
     const r = await run(() => post(`/api/student/interview/${iv.interview_id}/answer`, { answer }));
-    if (r) { setTurns([...turns, { q, a: answer, fb: r }]); setQ(r.next_question); setAnswer(""); }
+    if (r) { setTurns([...turns, { q: currentQuestion, a: answer, fb: r }]); setCurrentQuestion(r.next_question); setAnswer(""); }
   };
-  const finish = async () => { const r = await run(() => post(`/api/student/interview/${iv.interview_id}/finish`), "Interview scored"); if (r) { setResult(r); reload(); } };
+  const finish = async () => { const r = await run(() => post(`/api/student/interview/${iv.interview_id}/finish`), "Interview scored"); if (r) { setScorecard(r); reload(); } };
 
   return (
     <>
@@ -129,9 +128,9 @@ function Interview() {
                 <div className="small text-2">{t.fb.acknowledgement} <em>Follow-up to think about:</em> {t.fb.follow_up}</div>
               </div>
             ))}
-            {q && !result ? (
+            {currentQuestion && !scorecard ? (
               <div className="stack">
-                <div className="msg bot" style={{ maxWidth: "100%" }}><strong>Q{turns.length + 1}.</strong> {q}</div>
+                <div className="msg bot" style={{ maxWidth: "100%" }}><strong>Q{turns.length + 1}.</strong> {currentQuestion}</div>
                 <textarea className="input" value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Your answer. Aim for 60–120 words with one concrete example." aria-label="Your answer" />
                 <div className="row">
                   {voice.supported ? (
@@ -147,20 +146,20 @@ function Interview() {
                 {voice.msg ? <p className="small" role="alert" style={{ color: "var(--warning)" }}>{voice.msg}</p> : null}
               </div>
             ) : null}
-            {!q && !result ? <div className="row"><button className="btn primary" disabled={busy} onClick={finish} type="button">Finish and score</button></div> : null}
-            {result ? (
+            {!currentQuestion && !scorecard ? <div className="row"><button className="btn primary" disabled={busy} onClick={finish} type="button">Finish and score</button></div> : null}
+            {scorecard ? (
               <div className="stack">
-                <div className="row"><span className="mono" style={{ fontSize: 36 }}>{result.overall}</span><span className="muted">/100</span><AiMeta ai={result.rubric.ai} /></div>
+                <div className="row"><span className="mono" style={{ fontSize: 36 }}>{scorecard.overall}</span><span className="muted">/100</span><AiMeta ai={scorecard.rubric.ai} /></div>
                 <div className="grid g3">
-                  {[["Communication", result.rubric.communication], ["Technical accuracy", result.rubric.technicalAccuracy], ["Problem solving", result.rubric.problemSolving]].map(([k, v]) => (
+                  {[["Communication", scorecard.rubric.communication], ["Technical accuracy", scorecard.rubric.technicalAccuracy], ["Problem solving", scorecard.rubric.problemSolving]].map(([k, v]) => (
                     <div key={k as string} className="small"><div className="row between"><span>{k}</span><span className="mono">{v}/10</span></div><Meter value={v as number} max={10} /></div>))}
                 </div>
                 <div className="grid g3 small">
-                  <div><span className="label">Strengths</span><ul className="plain">{result.rubric.strengths.map((s: string) => <li key={s}>{s}</li>)}</ul></div>
-                  <div><span className="label">Improve</span><ul className="plain">{result.rubric.improvements.map((s: string) => <li key={s}>{s}</li>)}</ul></div>
-                  <div><span className="label">Next steps</span><ul className="plain">{result.rubric.nextSteps.map((s: string) => <li key={s}>{s}</li>)}</ul></div>
+                  <div><span className="label">Strengths</span><ul className="plain">{scorecard.rubric.strengths.map((s: string) => <li key={s}>{s}</li>)}</ul></div>
+                  <div><span className="label">Improve</span><ul className="plain">{scorecard.rubric.improvements.map((s: string) => <li key={s}>{s}</li>)}</ul></div>
+                  <div><span className="label">Next steps</span><ul className="plain">{scorecard.rubric.nextSteps.map((s: string) => <li key={s}>{s}</li>)}</ul></div>
                 </div>
-                <div className="row"><button className="btn" onClick={() => { setIv(null); setResult(null); }} type="button">Start another</button></div>
+                <div className="row"><button className="btn" onClick={() => { setIv(null); setScorecard(null); }} type="button">Start another</button></div>
               </div>
             ) : null}
           </div>

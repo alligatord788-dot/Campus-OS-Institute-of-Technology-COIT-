@@ -15,7 +15,7 @@ export default function Materials() {
   const { data, error, reload } = useApi<Json>(`/api/faculty/courses/${id}/materials`);
   const { busy, run } = useAsync();
   const toast = useToast();
-  const [f, setF] = useState<Json>(blank);
+  const [materialForm, setMaterialForm] = useState<Json>(blank);
   const [mode, setMode] = useState<"file" | "write">("file");
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -28,17 +28,17 @@ export default function Materials() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const fd = new FormData();
-    fd.append("title", f.title.trim());
-    fd.append("kind", f.kind);
-    fd.append("description", f.description.trim());
-    if (f.week) fd.append("week", String(f.week));
+    fd.append("title", materialForm.title.trim());
+    fd.append("kind", materialForm.kind);
+    fd.append("description", materialForm.description.trim());
+    if (materialForm.week) fd.append("week", String(materialForm.week));
     if (mode === "file" && file) fd.append("file", file);
-    else fd.append("text", f.text);
+    else fd.append("text", materialForm.text);
     setUploading(true);
     try {
       const r = await api<Json>(`/api/faculty/courses/${id}/materials`, { method: "POST", body: fd });
       toast(`Added “${r.title}”. Students can read it now, and the study chat can answer from it.`);
-      setF(blank); setFile(null); if (input.current) input.current.value = "";
+      setMaterialForm(blank); setFile(null); if (input.current) input.current.value = "";
       reload();
     } catch (e2) { toast((e2 as Error).message, "error"); } finally { setUploading(false); }
   };
@@ -52,7 +52,7 @@ export default function Materials() {
   };
   const preview = async (m: Json) => setView(await api(`/api/faculty/courses/${id}/materials/${m.id}`));
 
-  const ready = f.title.trim().length >= 3 && (mode === "file" ? !!file : f.text.trim().length >= 40);
+  const ready = materialForm.title.trim().length >= 3 && (mode === "file" ? !!file : materialForm.text.trim().length >= 40);
   return (
     <div className="grid g3" style={{ alignItems: "start" }}>
       <Card className="span2 flush" title={`${data.materials.length} materials for ${data.course.code}`}>
@@ -75,13 +75,13 @@ export default function Materials() {
 
       <form className="card stack" onSubmit={submit}>
         <h3><Upload size={17} aria-hidden /> Add a material</h3>
-        <Field label="Title"><input className="input" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} placeholder="Lecture 9 – Boiling and condensation" required /></Field>
+        <Field label="Title"><input className="input" value={materialForm.title} onChange={(e) => setMaterialForm({ ...materialForm, title: e.target.value })} placeholder="Lecture 9 – Boiling and condensation" required /></Field>
         <div className="grid g2">
-          <Field label="Type"><select className="input" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}>
+          <Field label="Type"><select className="input" value={materialForm.kind} onChange={(e) => setMaterialForm({ ...materialForm, kind: e.target.value })}>
             {data.kinds.map((k: string) => <option key={k} value={k}>{KIND[k]}</option>)}</select></Field>
-          <Field label="Week (optional)"><input className="input" inputMode="numeric" value={f.week} onChange={(e) => setF({ ...f, week: e.target.value.replace(/\D/g, "").slice(0, 2) })} /></Field>
+          <Field label="Week (optional)"><input className="input" inputMode="numeric" value={materialForm.week} onChange={(e) => setMaterialForm({ ...materialForm, week: e.target.value.replace(/\D/g, "").slice(0, 2) })} /></Field>
         </div>
-        <Field label="Short description (optional)"><input className="input" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} maxLength={500} /></Field>
+        <Field label="Short description (optional)"><input className="input" value={materialForm.description} onChange={(e) => setMaterialForm({ ...materialForm, description: e.target.value })} maxLength={500} /></Field>
         <div className="tabs" role="tablist" aria-label="How to add">
           <button role="tab" aria-selected={mode === "file"} onClick={() => setMode("file")} type="button">Upload a file</button>
           <button role="tab" aria-selected={mode === "write"} onClick={() => setMode("write")} type="button">Write notes</button>
@@ -95,7 +95,7 @@ export default function Materials() {
           </label>
         ) : (
           <Field label="Notes" hint="Start sections with ## so the study chat can cite them, e.g. ## Nucleate boiling">
-            <textarea className="input" rows={8} value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} />
+            <textarea className="input" rows={8} value={materialForm.text} onChange={(e) => setMaterialForm({ ...materialForm, text: e.target.value })} />
           </Field>
         )}
         <button className="btn primary" disabled={!ready || uploading} type="submit">{uploading ? "Adding…" : "Add for students"}</button>

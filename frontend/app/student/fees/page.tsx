@@ -17,17 +17,17 @@ export default function Fees() {
   const [pay, setPay] = useState<Json>(null);
   const [channel, setChannel] = useState("sim_upi");
   const [key, setKey] = useState("");
-  const [result, setResult] = useState<Json>(null);
+  const [paymentOutcome, setPaymentOutcome] = useState<Json>(null);
   const [waiver, setWaiver] = useState(false);
   const [w, setW] = useState({ type: "merit", requested_amount: "", reason: "" });
   if (error) return <ErrorState error={error} />;
   if (!data) return <Loading />;
   const cur = data.invoices[0];
 
-  const open = (inv: Json) => { setPay(inv); setResult(null); setKey(uid()); };
+  const open = (inv: Json) => { setPay(inv); setPaymentOutcome(null); setKey(uid()); };
   const submit = async (outcome: "success" | "failure") => {
     const r = await run(() => post("/api/student/fees/pay", { invoice_id: pay.invoice_id, channel, outcome, idempotency_key: outcome === "success" ? key : uid() }));
-    if (r) { setResult(r); reload(); }
+    if (r) { setPaymentOutcome(r); reload(); }
   };
   const sendWaiver = async () => {
     const r = await run(() => post("/api/student/fees/waivers", { ...w, requested_amount: Number(w.requested_amount) }), "Waiver request submitted");
@@ -77,16 +77,16 @@ export default function Fees() {
 
       {pay ? (
         <Modal title="Pay fees (simulated)" onClose={() => setPay(null)}>
-          {result ? (
+          {paymentOutcome ? (
             <div className="stack">
-              {result.payment.status === "success" ? (
-                <Notice tone="ok">Payment successful. Reference <span className="mono">{result.payment.reference}</span>. Invoice is now <strong>{result.invoice.status}</strong>.</Notice>
+              {paymentOutcome.payment.status === "success" ? (
+                <Notice tone="ok">Payment successful. Reference <span className="mono">{paymentOutcome.payment.reference}</span>. Invoice is now <strong>{paymentOutcome.invoice.status}</strong>.</Notice>
               ) : (
                 <Notice tone="danger">The simulated payment failed. Nothing was charged and your balance is unchanged. You can try again.</Notice>
               )}
               <div className="row">
-                {result.payment.status === "success" ? <a className="btn primary" href={`/api/student/fees/payments/${result.payment.payment_id}/receipt.pdf`}><Download size={16} />Download receipt (test mode)</a>
-                  : <button className="btn primary" onClick={() => { setResult(null); setKey(uid()); }} type="button">Try again</button>}
+                {paymentOutcome.payment.status === "success" ? <a className="btn primary" href={`/api/student/fees/payments/${paymentOutcome.payment.payment_id}/receipt.pdf`}><Download size={16} />Download receipt (test mode)</a>
+                  : <button className="btn primary" onClick={() => { setPaymentOutcome(null); setKey(uid()); }} type="button">Try again</button>}
                 <button className="btn" onClick={() => setPay(null)} type="button">Close</button>
               </div>
             </div>

@@ -13,11 +13,11 @@ function Evaluator() {
   const [rank, setRank] = useState("6500");
   const [cat, setCat] = useState("OPEN");
   const [gender, setGender] = useState("Gender-Neutral");
-  const [res, setRes] = useState<Json>(null);
+  const [candidateChances, setCandidateChances] = useState<Json>(null);
   const [busy, setBusy] = useState(false);
   const run = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true);
-    try { setRes(await api(`/api/public/admissions/campus?rank=${rank}&category=${encodeURIComponent(cat)}&gender=${encodeURIComponent(gender)}`)); }
+    try { setCandidateChances(await api(`/api/public/admissions/campus?rank=${rank}&category=${encodeURIComponent(cat)}&gender=${encodeURIComponent(gender)}`)); }
     finally { setBusy(false); }
   };
   return (
@@ -30,17 +30,17 @@ function Evaluator() {
           <option value="Gender-Neutral">Gender-neutral</option><option value="Female-only (including Supernumerary)">Female-only</option></select></Field>
         <button className="btn primary" disabled={busy || !rank} type="submit">{busy ? "Checking…" : "Check this candidate"}</button>
       </form>
-      {res ? (
-        <Card className="flush" title={`Rank ${fmt.num(res.rank)} · ${res.category}`}>
+      {candidateChances ? (
+        <Card className="flush" title={`Rank ${fmt.num(candidateChances.rank)} · ${candidateChances.category}`}>
           <table className="t">
             <thead><tr><th>Programme</th><th className="num">Seats</th><th className="num">Expected closing</th><th>Chance</th><th /></tr></thead>
-            <tbody>{res.programs.map((p: Json) => (
+            <tbody>{candidateChances.programs.map((p: Json) => (
               <tr key={p.code}><td><strong>B.Tech {p.branch}</strong><div className="small muted">{p.history.map((h: Json) => `${h.year}: ${fmt.num(h.closing)}`).join(" · ")}</div></td>
                 <td className="num">{p.seats}</td><td className="num">{fmt.num(p.expected_closing)}</td>
                 <td style={{ minWidth: 160 }}><Meter value={p.probability * 100} tone={p.bucket === "Reach" ? "danger" : p.bucket === "Target" ? "warn" : undefined} /></td>
                 <td><span className={`chip ${BUCKET[p.bucket].cls}`}>{BUCKET[p.bucket].text} · {Math.round(p.probability * 100)}%</span></td></tr>))}</tbody>
           </table>
-          <p className="small muted" style={{ padding: "10px 16px" }}>{res.note}</p>
+          <p className="small muted" style={{ padding: "10px 16px" }}>{candidateChances.note}</p>
         </Card>
       ) : null}
     </div>

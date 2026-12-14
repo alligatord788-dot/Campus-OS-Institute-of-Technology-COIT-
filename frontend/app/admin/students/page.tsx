@@ -8,19 +8,19 @@ import { Card, ErrorState, Loading, PageHead } from "@/components/ui";
 export default function Students() {
   const [dept, setDept] = useState("");
   const [batch, setBatch] = useState("");
-  const [q, setQ] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const [query, setQuery] = useState("");
   const { data, error } = useApi<Json>(`/api/admin/students?${new URLSearchParams(Object.entries({ dept, batch, q: query }).filter(([, v]) => v)).toString()}`, [dept, batch, query]);
   return (
     <>
       <PageHead title="Students" sub="Master directory. Open a student for their academic profile, forecasts and fees." />
       <Card>
-        <form className="row" onSubmit={(e) => { e.preventDefault(); setQuery(q); }}>
+        <form className="row" onSubmit={(e) => { e.preventDefault(); setQuery(searchTerm); }}>
           <select className="input" style={{ width: 160 }} value={dept} onChange={(e) => setDept(e.target.value)} aria-label="Department">
             <option value="">All departments</option>{["CHE", "CSE", "EE", "ME"].map((d) => <option key={d}>{d}</option>)}</select>
           <select className="input" style={{ width: 140 }} value={batch} onChange={(e) => setBatch(e.target.value)} aria-label="Batch">
             <option value="">All batches</option>{[2023, 2024, 2025, 2026].map((b) => <option key={b}>{b}</option>)}</select>
-          <input className="input" style={{ width: 260 }} placeholder="Name or roll number" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
+          <input className="input" style={{ width: 260 }} placeholder="Name or roll number" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} aria-label="Search" />
           <button className="btn" type="submit">Search</button>
           <span className="spacer" /><span className="small muted">{data?.students.length ?? 0} students</span>
         </form>
