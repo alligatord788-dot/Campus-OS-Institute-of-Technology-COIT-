@@ -13,6 +13,7 @@ secrets/
 .planning/
 examples but have to improve/
 data downloaded by claude/
+STUDY_GUIDE.md
 *.mp4
 *.mov
 # --- environments / builds ---
@@ -26,6 +27,16 @@ node_modules/
 out/
 .pnpm-store/
 *.tsbuildinfo
+build/
+frontend/next-env.d.ts
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+coverage/
+htmlcov/
+.coverage
+npm-debug.log*
+pnpm-debug.log*
 # --- data / models generated at runtime ---
 *.sqlite
 *.sqlite-journal
@@ -39,6 +50,30 @@ dist/
 *.zip
 .DS_Store
 Thumbs.db
+desktop.ini
+# --- editors ---
+.vscode/
+.idea/
+*.swp
 
-# Next.js dev-generated agent notes
+# Next.js dev-generated files (recreated on every run)
 frontend/AGENTS.md
+frontend/next-env.d.ts
+# --- build, test and tool caches ---
+build/
+coverage/
+htmlcov/
+.coverage
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+npm-debug.log*
+pnpm-debug.log*
+# --- editors and OS ---
+.vscode/
+.idea/
+*.swp
+desktop.ini
+# --- personal notes, never pushed ---
+CLAUDE.md
+STUDY_GUIDE.md

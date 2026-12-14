@@ -45,7 +45,11 @@ class Settings:
         if self.demo_password.startswith(placeholder):
             self.demo_password = ""
         if not self.jwt_secret:
-            # Dev convenience: sessions reset on restart. Set JWT_SECRET in .env for stable sessions.
+            if self.app_env == "production":
+                # A per-start random secret would sign everyone out on each restart and
+                # hide a missing setting, so a live deployment must set its own.
+                raise RuntimeError("JWT_SECRET must be set (32+ characters) when APP_ENV=production.")
+            # Development: sessions reset on restart. Set JWT_SECRET in .env for stable sessions.
             self.jwt_secret = secrets.token_urlsafe(48)
         if not self.demo_password:
             self.demo_password = secrets.token_urlsafe(16)
