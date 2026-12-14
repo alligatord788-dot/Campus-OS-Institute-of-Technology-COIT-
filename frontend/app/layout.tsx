@@ -3,6 +3,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/newsreader/opsz.css";
 import "@/styles/globals.css";
 import { ToastProvider } from "@/lib/hooks";
+import { WakeGate } from "@/components/wake";
 
 export const metadata: Metadata = {
   title: "Campus OS",
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main" className="sr-only">Skip to content</a>
         <ToastProvider>{children}</ToastProvider>
+        <WakeGate />
       </body>
     </html>
   );
