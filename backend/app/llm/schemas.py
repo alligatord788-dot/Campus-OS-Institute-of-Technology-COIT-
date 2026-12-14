@@ -11,11 +11,6 @@ class FeedbackSummaryOut(BaseModel):
     one_line: str = ""
 
 
-class RiskExplanationOut(BaseModel):
-    summary: str
-    actions: list[str] = Field(default_factory=list, max_length=5)
-
-
 class ResumeSuggestionsOut(BaseModel):
     rewrites: list[dict] = Field(default_factory=list, max_length=8)  # {before, after, why}
     missing_keywords_tips: list[str] = Field(default_factory=list, max_length=8)

@@ -64,14 +64,3 @@ export function CampusArt({ className }: { className?: string }) {
     </svg>
   );
 }
-
-/* Small open-book doodle for empty states and section breaks. */
-export function BookDoodle({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 120 70" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M10 56c16-7 32-7 50 2 18-9 34-9 50-2V14c-16-7-32-7-50 2-18-9-34-9-50-2v42Z" fill="var(--surface-1)" />
-      <path d="M60 16v42M20 24c10-3 20-3 30 1M20 34c10-3 20-3 30 1M70 25c10-4 20-4 30-1M70 35c10-4 20-4 30-1" opacity="0.55" />
-      <path d="M84 4l4 8M96 8l-6 6" stroke="var(--accent)" />
-    </svg>
-  );
-}

@@ -1,5 +1,4 @@
 // Same-origin API client. /api/* is rewritten to FastAPI by next.config.ts; the session is an httpOnly cookie.
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export type Json = any;
 
 export class ApiError extends Error {

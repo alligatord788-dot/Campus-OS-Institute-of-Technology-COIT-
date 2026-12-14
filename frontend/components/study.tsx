@@ -70,12 +70,10 @@ export function StudyChat({ scope, refId, title, starters, onOpenMaterial, onClo
       setMsgs((m) => m.filter((x) => !String(x.id).startsWith("tmp")));
       setText(question);
     } finally { setBusy(false); }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, busy, web, scope, refId]);
 
   useEffect(() => {
     if (initialAsk && !asked.current) { asked.current = true; newThread().then(() => send(initialAsk)); }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialAsk]);
 
   const remove = async (id: number) => {

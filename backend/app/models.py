@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import date, datetime
 
 from sqlalchemy import (
-    JSON, Boolean, CheckConstraint, Date, DateTime, Float, ForeignKey, Integer, LargeBinary,
+    JSON, Boolean, CheckConstraint, Date, DateTime, Float, ForeignKey, Integer,
     String, Text, UniqueConstraint, func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -169,14 +169,6 @@ class AttendanceRecord(Base):
     status: Mapped[str] = mapped_column(String(8), default="present")
     __table_args__ = (UniqueConstraint("session_id", "student_id"),
                       CheckConstraint("status in ('present','absent','late','excused')", name="ck_att_status"))
-
-
-class FaceDescriptor(Base):
-    __tablename__ = "face_descriptors"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), index=True)
-    descriptor: Mapped[bytes] = mapped_column(LargeBinary)  # 128 x float32, never images
-    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=Now)
 
 
 # ---------------------------------------------------------------- assessment & grading

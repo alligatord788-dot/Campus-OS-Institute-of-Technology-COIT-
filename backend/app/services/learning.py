@@ -1,4 +1,4 @@
-"""Learning paths: long-horizon (role gaps) and short-horizon (a weak course or an opportunity), with a quiz (§10.3)."""
+"""Learning paths: long-horizon (role gaps) and short-horizon (a weak course or an opportunity), with a quiz."""
 from __future__ import annotations
 
 import json

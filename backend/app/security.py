@@ -5,7 +5,7 @@ import time
 
 import jwt
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError
+from argon2.exceptions import InvalidHashError, VerificationError
 
 from .config import settings
 
@@ -21,9 +21,8 @@ def hash_password(raw: str) -> str:
 def verify_password(raw: str, hashed: str) -> bool:
     try:
         return _ph.verify(hashed, raw)
-    except VerifyMismatchError:
-        return False
-    except Exception:
+    except (VerificationError, InvalidHashError):
+        # Wrong password, or a stored hash that is not argon2: either way the sign-in fails.
         return False
 
 

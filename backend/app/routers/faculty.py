@@ -7,7 +7,7 @@ import re
 import secrets
 from datetime import date, datetime, timedelta
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select
@@ -15,13 +15,14 @@ from sqlalchemy.orm import Session
 
 from ..authz.scope import NOT_FOUND, Scope, require_offering, require_posting, require_role
 from ..db import get_db
-from ..models import (Assessment, AssessmentScore, AttendanceRecord, AttendanceSession, CourseFeedback, Faculty, FinalGrade,
-                      GradingCurve, Offering, Opportunity, Student)
+from ..models import (Assessment, AssessmentScore, AttendanceRecord, AttendanceSession, CourseFeedback, CourseMaterial, Faculty,
+                      FinalGrade, GradingCurve, MaterialChunk, Offering, Opportunity, Student)
 from ..services import academics as A
 from ..services import feedback as FB
 from ..services import grading as G
 from ..services import opportunities as OP
 from ..services.audit import audit
+from ..services.retrieval import extract_upload, index_material
 from ..services.students import class_means, course_features, forecast, offering_ctx, offering_forecasts
 
 router = APIRouter(prefix="/api/faculty", tags=["faculty"])
@@ -623,11 +624,6 @@ def application_status(app_id: int, body: AppStatusIn, scope: Scope = Depends(fa
 
 
 # ------------------------------------------------------------------ study materials
-from fastapi import Form  # noqa: E402
-
-from ..models import CourseMaterial, MaterialChunk  # noqa: E402
-from ..services.retrieval import extract_upload, index_material  # noqa: E402
-
 MAT_KINDS = ("lecture", "tutorial", "practice", "pyq", "reference", "lab")
 
 

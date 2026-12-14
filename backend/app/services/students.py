@@ -1,4 +1,4 @@
-"""Per-student computations: current offerings, forecasts, skill vector, Unified Context Layer (§10.6)."""
+"""Per-student computations: current offerings, forecasts, skill vector, Unified Context Layer."""
 from __future__ import annotations
 
 from sqlalchemy import select

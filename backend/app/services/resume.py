@@ -1,13 +1,11 @@
 """Resume parsing, deterministic ATS score and AI rewrite suggestions."""
 from __future__ import annotations
 
-import io
 import re
-
-from fastapi import HTTPException
 
 from ..llm.router import data_block, get_router
 from ..llm.schemas import ResumeSuggestionsOut
+from .documents import UploadRules, read_document
 from .skills import extract_skills, label, taxonomy
 
 MAX_BYTES = 2 * 1024 * 1024
@@ -19,30 +17,17 @@ ACTION_VERBS = {"built", "designed", "developed", "led", "implemented", "optimis
 WEAK = ["responsible for", "worked on", "helped with", "involved in", "various", "etc"]
 
 
+RESUME_UPLOAD = UploadRules(
+    max_bytes=MAX_BYTES, too_large="Files up to 2 MB are supported", max_pdf_pages=6,
+    unsupported="Upload a PDF, DOCX or TXT resume",
+    unreadable="Could not read this file. Try exporting it again as PDF or DOCX.",
+    min_chars=80, too_little_text="Very little text was found. Scanned resumes are not supported; upload a text-based PDF.",
+    max_chars=20_000,
+)
+
+
 def extract_text(filename: str, data: bytes) -> str:
-    if len(data) > MAX_BYTES:
-        raise HTTPException(413, "Files up to 2 MB are supported")
-    name = filename.lower()
-    try:
-        if name.endswith(".pdf") or data[:4] == b"%PDF":
-            from pypdf import PdfReader
-            reader = PdfReader(io.BytesIO(data))
-            text = "\n".join((p.extract_text() or "") for p in reader.pages[:6])
-        elif name.endswith(".docx"):
-            from docx import Document
-            text = "\n".join(p.text for p in Document(io.BytesIO(data)).paragraphs)
-        elif name.endswith((".txt", ".md")):
-            text = data.decode("utf-8", errors="ignore")
-        else:
-            raise HTTPException(415, "Upload a PDF, DOCX or TXT resume")
-    except HTTPException:
-        raise
-    except Exception:
-        raise HTTPException(422, "Could not read this file. Try exporting it again as PDF or DOCX.")
-    text = re.sub(r"[ \t]+", " ", text).strip()
-    if len(text) < 80:
-        raise HTTPException(422, "Very little text was found. Scanned resumes are not supported; upload a text-based PDF.")
-    return text[:20000]
+    return read_document(filename, data, RESUME_UPLOAD)
 
 
 def bullets(text: str) -> list[str]:

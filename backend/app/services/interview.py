@@ -1,4 +1,4 @@
-"""Mock interview: question selection from the bank (or LLM), turn-by-turn follow-ups, rubric scoring (§10.3)."""
+"""Mock interview: question selection from the bank (or LLM), turn-by-turn follow-ups, rubric scoring."""
 from __future__ import annotations
 
 import random

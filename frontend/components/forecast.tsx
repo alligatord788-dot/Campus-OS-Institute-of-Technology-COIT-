@@ -2,7 +2,7 @@
 import type { Json } from "@/lib/api";
 import { BandChip } from "./ui";
 
-/** Risk card: predicted score, band and top factors as plain sentences (DESIGN_SYSTEM §6). */
+/** Risk card: predicted score, band and top factors as plain sentences. */
 export function FactorList({ factors }: { factors: Json[] }) {
   if (!factors?.length) return <p className="small muted">No factors yet — the forecast will sharpen as assessments are recorded.</p>;
   return (

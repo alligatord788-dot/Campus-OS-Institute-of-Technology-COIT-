@@ -14,6 +14,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from ..models import CourseMaterial, MaterialChunk
+from .documents import UploadRules, read_document
 
 STOP = set("""a an and are as at be by for from has have how i in into is it its of on or that the this to was what when
 where which who why will with you your can do does did not we our use used using than then so if""".split())
@@ -104,37 +105,15 @@ def search(db: Session, course_id: int, query: str, k: int = 5) -> list[dict]:
              "text": c.text, "score": round(s, 2), "strong": s >= 0.45 * best and s >= 2.0} for s, c, title, kind in top]
 
 
-def extract_upload(filename: str, data: bytes, max_bytes: int = 15 * 1024 * 1024) -> str:
-    """Text from an uploaded study material: PDF, DOCX, Markdown or plain text."""
-    import io
+MATERIAL_UPLOAD = UploadRules(
+    max_bytes=15 * 1024 * 1024, too_large="Files up to 15 MB are supported", max_pdf_pages=200,
+    unsupported="Upload a PDF, Word (.docx), Markdown or text file. Export slides as PDF first.",
+    unreadable="Could not read this file. Try exporting it again as PDF.",
+    min_chars=40, too_little_text="No text was found in this file. Scanned pages need OCR first; upload a text-based PDF.",
+    max_chars=400_000, keep_structure=True,
+)
 
-    from fastapi import HTTPException
-    if len(data) > max_bytes:
-        raise HTTPException(413, "Files up to 15 MB are supported")
-    name = filename.lower()
-    try:
-        if name.endswith(".pdf") or data[:4] == b"%PDF":
-            from pypdf import PdfReader
-            reader = PdfReader(io.BytesIO(data))
-            pages = [(p.extract_text() or "").strip() for p in reader.pages[:200]]
-            text = "\n\n".join(f"## Page {i + 1}\n{t}" for i, t in enumerate(pages) if t)
-        elif name.endswith(".docx"):
-            from docx import Document
-            doc = Document(io.BytesIO(data))
-            lines = []
-            for p in doc.paragraphs:
-                style = (p.style.name or "").lower() if p.style is not None else ""
-                lines.append(("## " + p.text) if style.startswith("heading") and p.text.strip() else p.text)
-            text = "\n".join(lines)
-        elif name.endswith((".txt", ".md")):
-            text = data.decode("utf-8", errors="ignore")
-        else:
-            raise HTTPException(415, "Upload a PDF, Word (.docx), Markdown or text file. Export slides as PDF first.")
-    except HTTPException:
-        raise
-    except Exception:
-        raise HTTPException(422, "Could not read this file. Try exporting it again as PDF.")
-    text = re.sub(r"[ \t]+", " ", text).strip()
-    if len(text) < 40:
-        raise HTTPException(422, "No text was found in this file. Scanned pages need OCR first; upload a text-based PDF.")
-    return text[:400_000]
+
+def extract_upload(filename: str, data: bytes) -> str:
+    """Text from an uploaded study material, with "## " section marks for chunking."""
+    return read_document(filename, data, MATERIAL_UPLOAD)

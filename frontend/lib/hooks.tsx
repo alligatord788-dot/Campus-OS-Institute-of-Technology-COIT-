@@ -20,7 +20,6 @@ export function useApi<T = Json>(path: string | null, deps: unknown[] = []) {
     } finally {
       if (n === seq.current) setLoading(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path, ...deps]);
   useEffect(() => { load(); }, [load]);
   return { data, error, loading, reload: load, setData };
