@@ -16,21 +16,6 @@ Built for SVC Buildathon 2026, Problem Statement 01: *AI-Powered Education & Car
 | **Admin / placement cell** | Institute KPIs · student and faculty directories · course assignment · invoices, offline payments with a verification step, simulated payments, waiver queue with mandatory remarks · admissions: this cycle's applicants and a candidate check against the institute's own JoSAA closing ranks · corporate drives and applicant status · placement funnel · MLOps (registry, champion/challenger, drift, rollback, external benchmark) · AI reliability panel with a chaos switch · audit log · **institute website** editor (details, rankings, news, calendar) · verification of students' sports, cultural, technical and leadership claims |
 | **Everywhere** | A Copilot panel (Ctrl+K) whose context is built only from what the signed-in user may see |
 
-## Architecture
-
-```
-Browser ── Next.js 16 (App Router, client pages) ──rewrite /api/*──► FastAPI ──► SQLite (WAL)
-                    proxy.ts: role-tree redirects (UX)          │  scope resolver (single source of isolation)
-                                                                 ├─ services: grading, matching, fees, feedback, admission …
-                                                                 ├─ ML: scikit-learn pipeline + model registry
-                                                                 └─ LLMRouter: Gemini → Groq → NVIDIA → OpenRouter → Anthropic → Ollama → offline fallback
-```
-
-- **Isolation:** every faculty and student query goes through `backend/app/authz/scope.py`. Out-of-scope objects return **404**, wrong roles **403**, anonymous **401**. `backend/tests/test_isolation.py` proves it.
-- **Reliable AI:** one router for every AI feature, with key rotation and cool-downs, Pydantic validation with one repair retry, a response cache and a rule-based fallback. The whole app works with **no API keys**, and the UI labels backup answers.
-- **Explainable forecasts:** ridge, decision tree, random forest and gradient boosting are compared by 5-fold CV. The winner is tuned, scored on a frozen evaluation set, and promoted only if it beats the current champion. Each prediction shows its top factors relative to the class average.
-- **Privacy:** feedback content has no student link and needs at least five responses. Payments are simulated, with no card, UPI or bank fields. The session is an httpOnly cookie, and the browser never sees a backend URL or key.
-
 ## Quick start (Windows)
 
 Double-click **`scripts\setup.cmd`** once, then **`scripts\run.cmd`** to start. Setup finds Python 3.12+ and Node.js 20.9+ and offers to install them with winget if missing. It also creates the virtual environment, installs packages, generates `backend\.env` secrets and enables the git hooks. Run opens two windows (API on :8000, web on :3000) and launches the browser when both are ready.
@@ -51,9 +36,9 @@ The first start seeds deterministic demo data and trains the models (about 10 s)
 
 **macOS / Linux:** `python -m venv backend/.venv && backend/.venv/bin/pip install -r backend/requirements.txt`, copy `backend/.env.example` to `backend/.env` (set `JWT_SECRET`), then `cd backend && .venv/bin/uvicorn app.main:app --port 8000` and `cd frontend && pnpm install && pnpm dev`.
 
-## Putting it online
+## Documents
 
-See **[docs/DEPLOY.md](docs/DEPLOY.md)**: a free route (API on Render, web app on Vercel) and an always-on route (one server with Docker Compose), plus the checklist for a real institute.
+- **[docs/DOCUMENTATION.md](docs/DOCUMENTATION.md):** the full write-up: architecture, AI and ML, datasets, and how Campus OS compares with existing campus platforms and what it adds.
 
 ## Checks
 

@@ -33,6 +33,55 @@ Students, professors and administrators work from disconnected tools, and each g
 
 AI tools exist, but they are single-purpose, unaware of institutional data, and often unsafe with it: one user can see another's records, and features fail when a model API is down.
 
+### What existing campus platforms already cover
+
+Many of the operational gaps above are already addressed by campus platforms sold in India. We read the public product pages of five of them on 14 December 2026:
+
+| Platform | What it already covers |
+|---|---|
+| **CampusOS** (campusos.in) | One system from admissions to alumni: attendance, timetable, exams and grading, an LMS, fees with a payment gateway, a placement CRM with student readiness scoring, a resume builder and mock tests, at-risk alerts on attendance and grade thresholds, feedback, sports and activities, a parent portal, NAAC/NEP reports and audit trails |
+| **Campx** (campx.in) | Academics, finance, operations, an enrolment CRM and HR on one data layer, with Medha, a permission-aware AI assistant for students, faculty and administrators (chat, voice, one-click analysis of results tables, workflow agents) |
+| **Camu** | A unified student information system and LMS, with an AI content studio that turns a professor's reference material into courses, quizzes, flashcards and study aids; online exams with proctoring; outcome-based education |
+| **Creatrix Campus** | A student-success module that ranks risk with its reasons attached, gives each alert an owner and a due date, and tracks advising and interventions |
+| **MasterSoft** | A college ERP with 25+ modules, biometrics, BI dashboards and outcome-based education |
+
+Standalone tools also exist outside these platforms: JEE (Advanced) college predictors built on past JoSAA closing ranks (for example Collegedunia, Cracku and MathonGo), and AI mock-interview services sold to colleges (for example PrepFree and MockLingo).
+
+So one student record, attendance, fees, placement tracking, threshold alerts, a permission-aware AI assistant and AI-generated course content are no longer new on their own. Campus OS has them too, but they are not where it is different.
+
+### The gaps that remain
+
+- **Aspirants** check their chances on third-party predictor sites that cover every IIT from outside. The institute itself has no view of how this cycle's applicants compare with its own closing ranks.
+- **Students' achievements outside the classroom** (hackathons, sports, cultural events, leadership) sit in separate activity registers. Nothing turns them, together with academics, into a fair, transparent standing on campus.
+- **Studying** happens in general-purpose chatbots that know nothing about the course's own notes, and nothing tells the student when an answer is not from the syllabus.
+- **Exam and interview preparation** lives in separate tools that do not see the student's marks, weak topics or resume.
+- **Risk predictions** go to advisors; the student rarely sees their own forecast or what would change it.
+
+### What Campus OS adds
+
+These are the features we did not find described on the platforms above:
+
+1. **Admission chances on the institute's own site.** An aspirant enters a JEE (Advanced) category rank, category and seat pool and sees, for each of the institute's B.Tech programmes, the expected closing rank, a probability, a Safe / Target / Reach label and the seats, from three years of the institute's own JoSAA closing ranks and their trend. The same model shows the admin how this cycle's applicant pool sits against those cutoffs. Predictor sites work from outside the institute; the admissions modules of campus platforms manage enquiries and applications but do not estimate a candidate's chances.
+2. **A campus-wide competitive score.** One score out of 1000 combines academics (CGPA, attendance and study activity) with verified technical, sports, cultural and leadership achievements. The rules are published on the page: points by level (institute to international) and result (participation to gold), area weights, and ranks from Novice to Grandmaster. Students claim an achievement with proof; an admin verifies it. Overall and activity rankings are institute-wide, and the department filter applies to academics only. Existing platforms record activities and score placement readiness, but we found no published, rules-based all-round ranking.
+3. **Study chat that answers from the course's own notes.** For each course, the chat searches the material that course's professor uploaded and cites the exact passages as [M1], [M2], which open the note. When the topic is not in the notes, it says so before answering, and web search is used only when the student allows it, with sources shown. Without AI keys it still quotes the closest passage. Existing assistants answer questions over institutional records or help professors generate content; we found none that grounds and cites student answers in one course's own notes.
+4. **Exam preparation from the student's own results.** Every assessment opens a question-wise review: marks per question against the class average, the topic, a model answer and the common mistake. Learning plans start from a weak course, a target opportunity or a custom goal (topics, duration, focus) and include quizzes that count towards the study streak.
+5. **Interview practice inside the platform, from the student's own resume.** The mock interview takes questions for the target role and from the student's uploaded resume, asks follow-ups, scores the answers with a rubric and accepts spoken answers. Standalone interview services exist; here the practice uses the resume, skills and target role the platform already holds, with no separate account.
+6. **Forecasts the student can see and act on.** Each student sees a predicted score for every current course and which factors (attendance, early marks, internal marks, preparation, prior CGPA) move it, compared with the class average. The model is governed: a frozen evaluation set, champion/challenger promotion, rollback and drift checks.
+7. **AI that keeps working when a provider fails.** Every AI answer is checked against a schema, falls over across six providers, and ends in a cached or rule-based answer if all of them fail. The admin can switch a provider off live to watch the next one answer.
+
+For professors, relative grading in the IIT style (percentile bands with a live histogram, an absolute fail floor and a rule that equal totals always get the same grade) is built in, where the platforms above describe grading only in general terms.
+
+This comparison uses public product pages only; vendors may offer more than they publish.
+
+Sources (public pages read on 14 December 2026):
+- CampusOS: https://campusos.in
+- Campx and Medha: https://campx.in and https://campx.in/platform/medha
+- Camu LMS: https://camudigitalcampus.com/learning-management-system/
+- Creatrix Campus, student success: https://www.creatrixcampus.com/solutions/student-success
+- MasterSoft college ERP: https://iitms.co.in/college-erp
+- JEE (Advanced) college predictors: https://collegedunia.com/jee-advanced-college-predictor, https://cracku.in/jee-advanced-college-predictor/, https://tools.mathongo.com/jee-advanced-college-predictor
+- AI mock-interview services for colleges: https://www.prepfree.in/, https://mocklingo.com/business-solutions/colleges
+
 ## 03 · Solution
 
 | Portal | What it gives |
@@ -235,7 +284,7 @@ See `docs/challenges.log`. Highlights:
 ## 12 · Future work
 
 - Question-wise mark entry for instructors, so the review uses recorded marks everywhere.
-- Importers for an institute's real records, and PostgreSQL for large deployments (see `docs/DEPLOY.md`).
+- Importers for an institute's real records, and PostgreSQL for large deployments.
 
 
 - Webcam face check-in, with on-device embeddings and consent.
