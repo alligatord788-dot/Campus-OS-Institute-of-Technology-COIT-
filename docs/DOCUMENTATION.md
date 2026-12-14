@@ -35,7 +35,7 @@ AI tools exist, but they are single-purpose, unaware of institutional data, and 
 
 ### What existing campus platforms already cover
 
-Many of the operational gaps above are already addressed by campus platforms sold in India. We read the public product pages of five of them on 14 December 2026:
+Many of the operational gaps above are already addressed by campus platforms sold in India:
 
 | Platform | What it already covers |
 |---|---|
@@ -73,7 +73,7 @@ For professors, relative grading in the IIT style (percentile bands with a live 
 
 This comparison uses public product pages only; vendors may offer more than they publish.
 
-Sources (public pages read on 14 December 2026):
+Sources:
 - CampusOS: https://campusos.in
 - Campx and Medha: https://campx.in and https://campx.in/platform/medha
 - Camu LMS: https://camudigitalcampus.com/learning-management-system/
