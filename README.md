@@ -4,6 +4,10 @@
 
 Built for SVC Buildathon 2026, Problem Statement 01: *AI-Powered Education & Career Intelligence Platform*.
 
+**Live demo: [campus-os-institute-of-technology-c.vercel.app](https://campus-os-institute-of-technology-c.vercel.app)**
+
+Click **Sign in to your portal**, choose Student, Professor or Admin, and enter any email and password to open the sample account for that role. All people and records are synthetic. The demo runs on free hosting: if nobody has used it for a while, a "Starting Campus OS" screen appears for about a minute while the server wakes, then the page opens by itself.
+
 ---
 
 ## What it does

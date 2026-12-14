@@ -1,8 +1,12 @@
 # Campus OS — Project documentation
 
+**Live demo:** https://campus-os-institute-of-technology-c.vercel.app
+
 SVC Buildathon 2026 · Problem Statement 01: AI-Powered Education & Career Intelligence Platform
 
-> Draft written from the repository's own facts (code, tests, model registry, data sources). Export to DOCX/PDF for submission. Screenshots live in `docs/screenshots/` in light and dark versions.
+Sign in to any portal (Student, Professor or Admin) with any email and password to open the sample account for that role. All people and records are synthetic. On free hosting the server sleeps when idle; the first visit after a quiet spell shows a "Starting Campus OS" screen for about a minute.
+
+**Source code:** https://github.com/alligatord788-dot/Campus-OS-Institute-of-Technology-COIT-
 
 ---
 
