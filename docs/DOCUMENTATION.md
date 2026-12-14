@@ -1,10 +1,10 @@
-# Campus OS — Project documentation
+# CampusOS Institute of Technology (COIT) — Project documentation
 
 **Live demo:** https://campus-os-institute-of-technology-c.vercel.app
 
 SVC Buildathon 2026 · Problem Statement 01: AI-Powered Education & Career Intelligence Platform
 
-Sign in to any portal (Student, Professor or Admin) with any email and password to open the sample account for that role. All people and records are synthetic. On free hosting the server sleeps when idle; the first visit after a quiet spell shows a "Starting Campus OS" screen for about a minute.
+Sign in to any portal (Student, Professor or Admin) with any email and password to open the sample account for that role. All people and records are synthetic. On free hosting the server sleeps when idle; the first visit after a quiet spell shows a starting screen for about a minute.
 
 **Source code:** https://github.com/alligatord788-dot/Campus-OS-Institute-of-Technology-COIT-
 
@@ -12,7 +12,7 @@ Sign in to any portal (Student, Professor or Admin) with any email and password 
 
 ## 01 · Overview
 
-Campus OS is one platform with three strictly separated portals:
+CampusOS Institute of Technology (COIT) is one platform with three strictly separated portals:
 - **Student:** a personal academic and career hub.
 - **Professor:** a course-scoped teaching workspace.
 - **Admin / placement cell:** institute operations and intelligence.
@@ -39,7 +39,7 @@ AI tools exist, but they are single-purpose, unaware of institutional data, and 
 
 ### What existing campus platforms already cover
 
-Many of the operational gaps above are already addressed by campus platforms sold in India:
+Many of the operational gaps above are already addressed by campus platforms sold in India (CampusOS at campusos.in, in the first row, is an unrelated company; COIT is not affiliated with it):
 
 | Platform | What it already covers |
 |---|---|
@@ -51,7 +51,7 @@ Many of the operational gaps above are already addressed by campus platforms sol
 
 Standalone tools also exist outside these platforms: JEE (Advanced) college predictors built on past JoSAA closing ranks (for example Collegedunia, Cracku and MathonGo), and AI mock-interview services sold to colleges (for example PrepFree and MockLingo).
 
-So one student record, attendance, fees, placement tracking, threshold alerts, a permission-aware AI assistant and AI-generated course content are no longer new on their own. Campus OS has them too, but they are not where it is different.
+So one student record, attendance, fees, placement tracking, threshold alerts, a permission-aware AI assistant and AI-generated course content are no longer new on their own. COIT has them too, but they are not where it is different.
 
 ### The gaps that remain
 
@@ -61,7 +61,7 @@ So one student record, attendance, fees, placement tracking, threshold alerts, a
 - **Exam and interview preparation** lives in separate tools that do not see the student's marks, weak topics or resume.
 - **Risk predictions** go to advisors; the student rarely sees their own forecast or what would change it.
 
-### What Campus OS adds
+### What COIT adds
 
 These are the features we did not find described on the platforms above:
 
@@ -151,9 +151,9 @@ Exact versions are pinned in `backend/requirements.txt` and `frontend/pnpm-lock.
   - Playwright crawls every screen as every role in both themes, failing on any console or API error.
   - A scripted run walks the full demo through the real UI.
 
-### How Campus OS was built
+### How COIT was built
 
-Campus OS was built during SVC Buildathon 2026 by Abhijit Das, working with an AI coding assistant (Claude, by Anthropic). The division of work:
+COIT was built during SVC Buildathon 2026 by Abhijit Das, working with an AI coding assistant (Claude, by Anthropic). The division of work:
 
 **My work.** I chose the problem (Problem Statement 01) and defined the product: three role-based portals (admin, professor, student) on one shared data model, with strict access isolation. I set the institute model, an IIT-style institute that uses real JoSAA closing ranks for admission chances, and the rules for the campus score (academics weighted highest; sports and cultural ranks institute-wide; department ranks on academics only). I wrote the security policy the project follows (no secrets in code, server-side AI calls only, secret scanning before every commit). I chose the visual direction and wrote the feature brief for the second version: course pages, study chat, learning paths, interview practice and the public institute site. I tested the platform through structured test plans and screen recordings, reported the failures, and decided what to fix, cut or keep.
 
@@ -189,7 +189,7 @@ Every number in the docs comes from the running system or the test suite, and al
 | UCI benchmark, with period grades | Random forest | 4.29 | 0.855 | 84.3% | 95.6% | — |
 | UCI benchmark, early features only | Random forest | 10.84 | 0.319 | 70.6% | 53.3% | — |
 
-The UCI rows show the same pipeline on real public data (Cortez & Silva, 2008): strong once interim grades exist, weak from demographics alone. This is why Campus OS surfaces the early model's forecasts as "watch" signals, not verdicts.
+The UCI rows show the same pipeline on real public data (Cortez & Silva, 2008): strong once interim grades exist, weak from demographics alone. This is why COIT surfaces the early model's forecasts as "watch" signals, not verdicts.
 
 ### Relative grading
 

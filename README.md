@@ -1,12 +1,12 @@
-# Campus OS
+# CampusOS Institute of Technology (COIT)
 
 **One platform for students, professors and the admin office — academics, careers, fees and AI guidance, with strict data isolation.**
 
-Built for SVC Buildathon 2026, Problem Statement 01: *AI-Powered Education & Career Intelligence Platform*.
+Built for SVC Buildathon 2026, Problem Statement 01: *AI-Powered Education & Career Intelligence Platform*. COIT is a student project and is not affiliated with CampusOS (campusos.in).
 
 **Live demo: [campus-os-institute-of-technology-c.vercel.app](https://campus-os-institute-of-technology-c.vercel.app)**
 
-Click **Sign in to your portal**, choose Student, Professor or Admin, and enter any email and password to open the sample account for that role. All people and records are synthetic. The demo runs on free hosting: if nobody has used it for a while, a "Starting Campus OS" screen appears for about a minute while the server wakes, then the page opens by itself.
+Click **Sign in to your portal**, choose Student, Professor or Admin, and enter any email and password to open the sample account for that role. All people and records are synthetic. The demo runs on free hosting: if nobody has used it for a while, a starting screen appears for about a minute while the server wakes, then the page opens by itself.
 
 ---
 
@@ -42,7 +42,7 @@ The first start seeds deterministic demo data and trains the models (about 10 s)
 
 ## Documents
 
-- **[docs/DOCUMENTATION.md](docs/DOCUMENTATION.md):** the full write-up: architecture, AI and ML, datasets, and how Campus OS compares with existing campus platforms and what it adds.
+- **[docs/DOCUMENTATION.md](docs/DOCUMENTATION.md):** the full write-up: architecture, AI and ML, datasets, and how COIT compares with existing campus platforms and what it adds.
 
 ## Checks
 

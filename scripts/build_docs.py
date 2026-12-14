@@ -1,7 +1,7 @@
 """Build the submission documentation (DOCX) from docs/DOCUMENTATION.md and docs/screenshots/.
 
 Usage (from the repo root, with the backend venv):  python scripts/build_docs.py [out.docx]
-Then export to PDF from Word (File > Save as > PDF) or:  soffice --headless --convert-to pdf dist/Campus_OS_Documentation.docx
+Then export to PDF from Word (File > Save as > PDF) or:  soffice --headless --convert-to pdf dist/COIT_Documentation.docx
 Supports the Markdown subset used in DOCUMENTATION.md: #/##/### headings, paragraphs, "- " bullets,
 "1. " numbered items, pipe tables, ``` code blocks, **bold** and `code` spans, and > quotes.
 """
@@ -172,6 +172,6 @@ def build(out: Path) -> Path:
 
 
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / "Campus_OS_Documentation.docx"
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / "COIT_Documentation.docx"
     p = build(target)
     print(f"[build_docs] {p} ({p.stat().st_size / 1e6:.1f} MB)")

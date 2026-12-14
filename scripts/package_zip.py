@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def main() -> int:
-    out = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "dist" / "campus-os-submission.zip")
+    out = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "dist" / "coit-submission.zip")
     out.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["git", "archive", "--format=zip", "-o", str(out), "HEAD"], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp:
