@@ -244,7 +244,7 @@ Each conducted assessment has a question paper with marks, a model answer and th
 |---|---|---|
 | JoSAA opening/closing ranks, 2024–2026 final rounds | Official JoSAA portal (collected through its own web form) | 36,141 rows · 138 institutes |
 | Career roles | Curated, with O*NET references, plus 3 core-engineering roles | 21 roles · 59 skills |
-| Learning resources | Free public material, every link checked on 11 Dec 2026 | 99 |
+| Learning resources | Free public material, every link checked | 99 |
 | Interview questions | Written for the project | 106 |
 | UCI Student Performance; UCI Dropout | CC BY 4.0 | 649 + 4,424 rows |
 | Institute data | Synthetic, deterministic (seed 42) | 160 students, 12 faculty, 192 offerings, 1,440 historical grades, 300 applicants |
