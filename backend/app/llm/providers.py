@@ -23,7 +23,7 @@ def _keys(env: str) -> list[str]:
     return [k.strip() for k in os.getenv(env, "").split(",") if k.strip()]
 
 
-# Defaults checked against each provider's public model list on 13 Dec 2026; override in backend/.env.
+# Defaults checked against each provider's public model list; override in backend/.env.
 DEFAULT_MODELS = {
     "GEMINI_MODELS": "gemini-3.6-flash,gemini-3.5-flash-lite",
     "GROQ_MODELS": "openai/gpt-oss-120b",

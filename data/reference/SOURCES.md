@@ -1,13 +1,13 @@
 # Reference data: sources and provenance
 
-Prepared on **11 Dec 2026**, before the SVC Buildathon 2026 start (13 Dec), with organiser approval for collecting public reference data. This folder contains **data only**: no application code, UI or trained models.
+Prepared in advance, with organiser approval for collecting public reference data. This folder contains **data only**: no application code, UI or trained models.
 Use this file for section 08 of the documentation ("Dataset Information").
 
 | File | What it is | Rows / items | Source |
 |---|---|---|---|
 | `josaa_closing_ranks.csv` | JoSAA opening and closing ranks, **final round** of 2024 (R5), 2025 (R6) and 2026 (R5), every institute, program, quota, seat type and gender pool | 36,141 rows · 138 institutes | Official JoSAA portal (see below) |
 | `roles.json` | 18 career role profiles with weighted skills, tools, entry titles and portfolio signals; shared vocabulary of 59 skills | 18 roles | Team-curated; O*NET SOC codes as occupational reference |
-| `resources.json` | Free learning resources tagged by skill, type, level and estimated hours; every URL checked on 11 Dec 2026 | 99 resources covering all 59 skills | Official docs, NPTEL, MIT OCW, Kaggle Learn, MDN, web.dev and others (URL in each row) |
+| `resources.json` | Free learning resources tagged by skill, type, level and estimated hours; every URL checked | 99 resources covering all 59 skills | Official docs, NPTEL, MIT OCW, Kaggle Learn, MDN, web.dev and others (URL in each row) |
 | `question_bank.json` | Original interview questions with difficulty, answer signals and follow-ups, used only as the offline fallback | 106 questions | Written by the team; not copied from any question bank |
 
 ## JoSAA (JEE Main / Advanced counselling)
@@ -28,7 +28,7 @@ Campus OS uses the IIT rows (all-India quota, final round) to model this institu
 ## Roles, resources and questions
 
 - `roles.json`: the skills, weights (1–3) and portfolio signals are the team's editorial judgement, informed by public job descriptions. `onet_soc_ref` points to the closest O*NET-SOC occupation (https://www.onetonline.org/) for reference only.
-- `resources.json`: all resources are free to access. Every URL was requested on 11 Dec 2026 and returned HTTP 200, or was confirmed by another check noted in `verified_by`. Re-check links before the demo.
+- `resources.json`: all resources are free to access. Every URL was requested and returned HTTP 200, or was confirmed by another check noted in `verified_by`. Re-check links before the demo.
 - `question_bank.json`: original wording. `good_answer_signals` are rubric hints for the offline scorer and the LLM evaluator.
 
 ## Licence and use

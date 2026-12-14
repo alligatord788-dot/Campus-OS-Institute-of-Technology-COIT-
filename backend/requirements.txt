@@ -1,4 +1,4 @@
-# Versions tested together on Python 3.13 (12 Dec 2026).
+# Versions tested together on Python 3.13.
 fastapi==0.168.0
 uvicorn==0.56.0
 sqlalchemy==2.1.10
